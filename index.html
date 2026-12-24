@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>강태양과장 정산서 </title>
+  <title>LX지인 인테리어 자동 정산서 (v12 웹앱)</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -383,6 +383,206 @@
       font-variant-numeric: tabular-nums;
       font-weight: 600;
     }
+    .date-picker-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 2px;
+    }
+    .date-picker-row input[type="date"] {
+      flex: 1;
+      min-width: 0;
+      padding: 2px 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      background: #FFFFFF;
+      font-size: 11px;
+    }
+    .date-add-btn {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-accent);
+      border-radius: 4px;
+      background: var(--header-bg);
+      color: var(--title-txt);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .date-add-btn:hover {
+      background: var(--title-bg);
+    }
+    .date-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 3px 2px 2px;
+    }
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #E8EFF7;
+      border: 1px solid var(--border-accent);
+      color: var(--title-txt);
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .date-chip button {
+      border: none;
+      background: transparent;
+      color: #9B2C2C;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 1px;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* 드래그 달력 모달 */
+    .cal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 62, 80, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+    .cal-overlay.open { display: flex; }
+    .cal-modal {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-accent);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 32px rgba(44, 62, 80, 0.2);
+      overflow: hidden;
+      user-select: none;
+    }
+    .cal-header {
+      background: var(--title-bg);
+      color: var(--title-txt);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-accent);
+    }
+    .cal-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cal-nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .cal-nav button {
+      border: 1px solid var(--border-accent);
+      background: #FFFFFF;
+      color: var(--title-txt);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-nav button:hover { background: var(--header-bg); }
+    .cal-body { padding: 12px 14px; }
+    .cal-tip {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--zebra-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-weekdays div {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--header-txt);
+      padding: 4px 0;
+    }
+    .cal-weekdays div:first-child { color: #C0392B; }
+    .cal-weekdays div:last-child { color: #2980B9; }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      touch-action: none;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .cal-day:hover { background: var(--zebra-bg); }
+    .cal-day.empty {
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+    }
+    .cal-day.sun { color: #C0392B; }
+    .cal-day.sat { color: #2980B9; }
+    .cal-day.today {
+      border-color: #5B8DEF;
+      box-shadow: inset 0 0 0 1px #5B8DEF;
+    }
+    .cal-day.selected {
+      background: var(--title-bg);
+      color: var(--title-txt);
+      border-color: #7E9AC0;
+      font-weight: 700;
+    }
+    .cal-day.preview-add {
+      background: #DCE7F5;
+      border-color: #5B8DEF;
+    }
+    .cal-day.preview-rem {
+      background: #FDE8E8;
+      border-color: #E2B4B4;
+      color: #9B2C2C;
+    }
+    .cal-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #EEF4FC;
+      border: 1px solid #C8D5E8;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--title-txt);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cal-preview strong { font-size: 12px; }
+    .cal-footer {
+      padding: 10px 14px;
+      background: var(--zebra-bg);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .photo-box {
       margin: 8px;
       border: 1.5px dashed var(--photo-border);
@@ -478,8 +678,8 @@
   <div class="container">
     <header class="app-header">
       <div>
-        <h1>강태양 과장 정산서</h1>
-        <div class="sub"></div>
+        <h1>LX지인 인테리어 자동 정산서</h1>
+        <div class="sub">v12 기준 · 영수증 비용구분(자재비/인건비) 자동 연동 · 천 단위 콤마(,) · 인센티브 7%</div>
       </div>
       <div class="header-actions no-print">
         <button class="btn btn-primary" onclick="exportJSON()">JSON 백업 저장</button>
@@ -624,6 +824,37 @@
 
   <div id="toast" class="modal-toast"></div>
 
+  <!-- 드래그 작업일자 선택 달력 모달 -->
+  <div id="calOverlay" class="cal-overlay no-print" onclick="if(event.target===this) closeCalendarModal()">
+    <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+      <div class="cal-header">
+        <div class="cal-title" id="calTitle">2026년 12월</div>
+        <div class="cal-nav">
+          <button type="button" onclick="shiftCalendarMonth(-1)">&lt;</button>
+          <button type="button" onclick="goCalendarToday()">이번 달</button>
+          <button type="button" onclick="shiftCalendarMonth(1)">&gt;</button>
+        </div>
+      </div>
+      <div class="cal-body">
+        <div class="cal-tip">날짜를 <strong>클릭</strong>해서 여러 일자를 선택/해제하세요.</div>
+        <div class="cal-weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div id="calDays" class="cal-days"></div>
+        <div class="cal-preview">
+          <span>선택: <strong id="calPreviewText">없음</strong></span>
+        </div>
+      </div>
+      <div class="cal-footer">
+        <button type="button" class="btn btn-danger" onclick="clearCalendarSelection()">선택 초기화</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" onclick="closeCalendarModal()">취소</button>
+          <button type="button" class="btn btn-primary" onclick="applyCalendarSelection()">적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const ESTIMATE_TRADES = [
       "준비공사","확장","철거","창호","설비","목공","도어/중문","도장/필름",
@@ -656,11 +887,75 @@
         id: i + 1,
         trade: "",
         costType: "",
+        worker: "",
+        dates: [],
         info: "",
         amount: 0,
         amountFormula: "",
         image: ""
       }));
+    }
+
+    function normalizeReceipt(r) {
+      if (r.worker === undefined) {
+        r.worker = r.info ? String(r.info) : "";
+      }
+      if (!Array.isArray(r.dates)) {
+        r.dates = [];
+      }
+      return r;
+    }
+
+    function formatShortDate(isoDate) {
+      const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return String(isoDate || "");
+      return `${Number(m[2])}/${Number(m[3])}`;
+    }
+
+    function parseIsoDateUTC(isoDate) {
+      const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return {
+        iso: isoDate,
+        y: Number(m[1]),
+        m: Number(m[2]),
+        d: Number(m[3]),
+        ms: Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+      };
+    }
+
+    function formatDateRanges(dates) {
+      if (!Array.isArray(dates) || dates.length === 0) return "";
+      const unique = [...new Set(dates)].sort();
+      const parsed = unique.map(parseIsoDateUTC).filter(Boolean);
+      if (parsed.length === 0) return unique.join(", ");
+
+      const groups = [];
+      let start = parsed[0];
+      let end = parsed[0];
+      const ONE_DAY_MS = 86400000;
+
+      for (let i = 1; i < parsed.length; i++) {
+        const cur = parsed[i];
+        if (Math.round((cur.ms - end.ms) / ONE_DAY_MS) === 1) {
+          end = cur;
+        } else {
+          groups.push([start, end]);
+          start = cur;
+          end = cur;
+        }
+      }
+      groups.push([start, end]);
+
+      return groups.map(([s, e]) => {
+        if (s.iso === e.iso) return `${s.m}월 ${s.d}일`;
+        if (s.y === e.y && s.m === e.m) return `${s.m}월 ${s.d}일~${e.d}일`;
+        return `${s.m}월 ${s.d}일~${e.m}월 ${e.d}일`;
+      }).join(", ");
+    }
+
+    function formatReceiptDates(dates) {
+      return formatDateRanges(dates);
     }
 
     function createSiteObject(name, cloneEstimate = null) {
@@ -900,7 +1195,8 @@
     function computeTradeReceipts(site) {
       const map = {};
       ALL_TRADES.forEach(t => map[t] = { mat: 0, lab: 0, notes: [] });
-      site.receipts.forEach(r => {
+      site.receipts.forEach(raw => {
+        const r = normalizeReceipt(raw);
         if (!r.trade || !map[r.trade]) return;
         const amt = Number(r.amount) || 0;
         if (r.costType === "자재비") map[r.trade].mat += amt;
@@ -908,7 +1204,9 @@
 
         const parts = [];
         if (r.costType) parts.push(`[${r.costType}]`);
-        if (r.info) parts.push(r.info);
+        if (r.worker) parts.push(r.worker);
+        const dateStr = formatReceiptDates(r.dates);
+        if (dateStr) parts.push(`(${dateStr})`);
         if (amt !== 0) parts.push(`(${Math.round(amt).toLocaleString("ko-KR")}원)`);
         if (parts.length > 0) map[r.trade].notes.push(parts.join(" "));
       });
@@ -1108,7 +1406,9 @@
     function renderReceipts() {
       const site = getSite();
       const grid = document.getElementById("receiptGrid");
-      grid.innerHTML = site.receipts.map((r, idx) => {
+      grid.innerHTML = site.receipts.map((raw, idx) => {
+        const r = normalizeReceipt(raw);
+        const sortedDates = [...r.dates].sort();
         const badge = r.costType === "자재비"
           ? `<span class="badge badge-mat">자재비</span>`
           : (r.costType === "인건비" ? `<span class="badge badge-lab">인건비</span>` : "");
@@ -1139,15 +1439,28 @@
                 </td>
               </tr>
               <tr>
-                <th>작업자 / 일자</th>
+                <th>작업자</th>
                 <td>
-                  <input type="text" value="${escapeHtml(r.info)}" placeholder="예: 김반장 / 12.24" onchange="updateReceipt(${idx}, 'info', this.value)" />
+                  <input type="text" value="${escapeHtml(r.worker)}" placeholder="예: 김반장" onchange="updateReceipt(${idx}, 'worker', this.value)" />
+                </td>
+              </tr>
+              <tr>
+                <th>작업 일자</th>
+                <td>
+                  <div class="date-picker-row no-print">
+                    <button type="button" class="date-add-btn" style="width:100%; padding:4px 8px;" onclick="openCalendarModal(${idx})">📅 달력 선택</button>
+                  </div>
+                  ${sortedDates.length > 0
+                    ? `<div class="date-chips">${sortedDates.map(d =>
+                        `<span class="date-chip">${escapeHtml(d)}<button type="button" class="no-print" title="일자 삭제" onclick="removeReceiptDate(${idx}, '${escapeHtml(d)}')">&times;</button></span>`
+                      ).join("")}</div>`
+                    : `<div style="font-size:10.5px; color:#8A98A8; padding:2px 4px;">선택된 일자 없음</div>`}
                 </td>
               </tr>
               <tr>
                 <th>금액 (원)</th>
                 <td>
-                  <input class="amt" type="text" value="${r.amount ? Number(r.amount).toLocaleString("ko-KR") : ""}" placeholder="0 또는 =1000+2000" title="${r.amountFormula ? escapeHtml(r.amountFormula) : '숫자 또는 수식(=10000+5000) 입력 가능'}" onkeydown="if(event.key==='Enter'){event.preventDefault();updateReceipt(${idx},'amount',this.value);this.blur();}" onblur="updateReceipt(${idx}, 'amount', this.value)" onfocus="this.value = ${JSON.stringify(r.amountFormula || '')} || (this.value ? this.value.replace(/,/g,'') : '')" />
+                  <input class="amt" type="text" value="${r.amount ? Number(r.amount).toLocaleString("ko-KR") : ""}" placeholder="0" title="${r.amountFormula ? escapeHtml(r.amountFormula) : '숫자 또는 수식(=10000+5000) 입력 가능'}" onkeydown="if(event.key==='Enter'){event.preventDefault();updateReceipt(${idx},'amount',this.value);this.blur();}" onblur="updateReceipt(${idx}, 'amount', this.value)" onfocus="this.value = ${JSON.stringify(r.amountFormula || '')} || (this.value ? this.value.replace(/,/g,'') : '')" />
                 </td>
               </tr>
             </table>
@@ -1174,7 +1487,7 @@
     let activeReceiptIdx = 0;
 
     function updateReceipt(idx, field, val) {
-      const r = getSite().receipts[idx];
+      const r = normalizeReceipt(getSite().receipts[idx]);
       if (field === "amount") {
         const norm = normalizeFormulaExpr(val);
         const stripped = norm.startsWith("=") ? norm.slice(1) : norm;
@@ -1189,9 +1502,235 @@
       renderSettle();
     }
 
+    function addReceiptDate(idx, dateVal) {
+      const d = String(dateVal || "").trim();
+      if (!d) return;
+      const r = normalizeReceipt(getSite().receipts[idx]);
+      if (!r.dates.includes(d)) {
+        r.dates.push(d);
+        r.dates.sort();
+        saveState();
+        renderReceipts();
+        renderSettle();
+      }
+    }
+
+    function addReceiptDateFromInput(idx) {
+      const el = document.getElementById("date-input-" + idx);
+      if (!el || !el.value) {
+        showToast("추가할 작업 일자를 먼저 선택하세요.");
+        return;
+      }
+      addReceiptDate(idx, el.value);
+    }
+
+    function removeReceiptDate(idx, dateVal) {
+      const r = normalizeReceipt(getSite().receipts[idx]);
+      r.dates = r.dates.filter(d => d !== dateVal);
+      saveState();
+      renderReceipts();
+      renderSettle();
+    }
+
+    // ---- 드래그 작업일자 선택 달력 모달 로직 ----
+    const calState = {
+      receiptIdx: -1,
+      year: new Date().getFullYear(),
+      month: new Date().getMonth(), // 0-11
+      selected: new Set(),
+      dragging: false,
+      dragMode: "add", // "add" | "rem"
+      dragStartIso: "",
+      dragEndIso: ""
+    };
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function toIso(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
+
+    function openCalendarModal(idx) {
+      const r = normalizeReceipt(getSite().receipts[idx]);
+      calState.receiptIdx = idx;
+      calState.selected = new Set(r.dates || []);
+      if (r.dates && r.dates.length > 0) {
+        const first = parseIsoDateUTC([...r.dates].sort()[0]);
+        if (first) {
+          calState.year = first.y;
+          calState.month = first.m - 1;
+        }
+      } else {
+        const now = new Date();
+        calState.year = now.getFullYear();
+        calState.month = now.getMonth();
+      }
+      calState.dragging = false;
+      calState.dragStartIso = "";
+      calState.dragEndIso = "";
+      renderCalendarModal();
+      document.getElementById("calOverlay").classList.add("open");
+    }
+
+    function closeCalendarModal() {
+      calState.dragging = false;
+      document.getElementById("calOverlay").classList.remove("open");
+    }
+
+    function shiftCalendarMonth(delta) {
+      const d = new Date(calState.year, calState.month + delta, 1);
+      calState.year = d.getFullYear();
+      calState.month = d.getMonth();
+      renderCalendarModal();
+    }
+
+    function goCalendarToday() {
+      const now = new Date();
+      calState.year = now.getFullYear();
+      calState.month = now.getMonth();
+      renderCalendarModal();
+    }
+
+    function clearCalendarSelection() {
+      calState.selected.clear();
+      renderCalendarModal();
+    }
+
+    function applyCalendarSelection() {
+      if (calState.receiptIdx >= 0) {
+        const r = normalizeReceipt(getSite().receipts[calState.receiptIdx]);
+        r.dates = [...calState.selected].sort();
+        saveState();
+        renderReceipts();
+        renderSettle();
+      }
+      closeCalendarModal();
+    }
+
+    function getDragRangeSet() {
+      const set = new Set();
+      if (!calState.dragging || !calState.dragStartIso || !calState.dragEndIso) return set;
+      const a = parseIsoDateUTC(calState.dragStartIso);
+      const b = parseIsoDateUTC(calState.dragEndIso);
+      if (!a || !b) return set;
+      const minMs = Math.min(a.ms, b.ms);
+      const maxMs = Math.max(a.ms, b.ms);
+      const ONE_DAY_MS = 86400000;
+      for (let ms = minMs; ms <= maxMs; ms += ONE_DAY_MS) {
+        const dt = new Date(ms);
+        set.add(toIso(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
+      }
+      return set;
+    }
+
+    function updateCalendarPreview() {
+      const merged = new Set(calState.selected);
+      if (calState.dragging) {
+        const range = getDragRangeSet();
+        range.forEach(iso => {
+          if (calState.dragMode === "add") merged.add(iso);
+          else merged.delete(iso);
+        });
+      }
+      const arr = [...merged].sort();
+      const text = arr.length > 0 ? formatDateRanges(arr) : "없음";
+      document.getElementById("calPreviewText").textContent = text;
+    }
+
+    function renderCalendarModal() {
+      document.getElementById("calTitle").textContent = `${calState.year}년 ${calState.month + 1}월`;
+      const container = document.getElementById("calDays");
+      const firstDay = new Date(calState.year, calState.month, 1).getDay();
+      const lastDate = new Date(calState.year, calState.month + 1, 0).getDate();
+      const todayIso = toIso(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+      const rangeSet = getDragRangeSet();
+
+      let html = "";
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+      for (let d = 1; d <= lastDate; d++) {
+        const iso = toIso(calState.year, calState.month, d);
+        const dow = (firstDay + d - 1) % 7;
+        const classes = ["cal-day"];
+        if (dow === 0) classes.push("sun");
+        if (dow === 6) classes.push("sat");
+        if (iso === todayIso) classes.push("today");
+        if (calState.selected.has(iso)) classes.push("selected");
+        if (rangeSet.has(iso)) {
+          classes.push(calState.dragMode === "add" ? "preview-add" : "preview-rem");
+        }
+        html += `<div class="${classes.join(" ")}" data-iso="${iso}">${d}</div>`;
+      }
+      container.innerHTML = html;
+      updateCalendarPreview();
+    }
+
+    function finishCalendarDrag() {
+      if (!calState.dragging) return;
+      const range = getDragRangeSet();
+      range.forEach(iso => {
+        if (calState.dragMode === "add") calState.selected.add(iso);
+        else calState.selected.delete(iso);
+      });
+      calState.dragging = false;
+      calState.dragStartIso = "";
+      calState.dragEndIso = "";
+      renderCalendarModal();
+    }
+
+    (function bindCalendarDragEvents() {
+      const container = document.getElementById("calDays");
+      container.addEventListener("mousedown", (e) => {
+        const cell = e.target.closest(".cal-day[data-iso]");
+        if (!cell) return;
+        e.preventDefault();
+        const iso = cell.getAttribute("data-iso");
+        calState.dragging = true;
+        calState.dragMode = calState.selected.has(iso) ? "rem" : "add";
+        calState.dragStartIso = iso;
+        calState.dragEndIso = iso;
+        renderCalendarModal();
+      });
+      container.addEventListener("mouseenter", (e) => {
+        if (!calState.dragging) return;
+        const cell = e.target.closest(".cal-day[data-iso]");
+        if (!cell) return;
+        const iso = cell.getAttribute("data-iso");
+        if (iso !== calState.dragEndIso) {
+          calState.dragEndIso = iso;
+          renderCalendarModal();
+        }
+      }, true);
+      window.addEventListener("mouseup", finishCalendarDrag);
+
+      container.addEventListener("touchstart", (e) => {
+        const touch = e.touches[0];
+        const cell = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".cal-day[data-iso]");
+        if (!cell) return;
+        e.preventDefault();
+        const iso = cell.getAttribute("data-iso");
+        calState.dragging = true;
+        calState.dragMode = calState.selected.has(iso) ? "rem" : "add";
+        calState.dragStartIso = iso;
+        calState.dragEndIso = iso;
+        renderCalendarModal();
+      }, { passive: false });
+      container.addEventListener("touchmove", (e) => {
+        if (!calState.dragging) return;
+        const touch = e.touches[0];
+        const cell = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".cal-day[data-iso]");
+        if (!cell) return;
+        e.preventDefault();
+        const iso = cell.getAttribute("data-iso");
+        if (iso !== calState.dragEndIso) {
+          calState.dragEndIso = iso;
+          renderCalendarModal();
+        }
+      }, { passive: false });
+      window.addEventListener("touchend", finishCalendarDrag);
+    })();
+
     function addReceiptCard() {
       const list = getSite().receipts;
-      list.push({ id: Date.now(), trade: "", costType: "", info: "", amount: 0, amountFormula: "", image: "" });
+      list.push({ id: Date.now(), trade: "", costType: "", worker: "", dates: [], info: "", amount: 0, amountFormula: "", image: "" });
       saveState();
       renderReceipts();
       showToast("영수증 카드를 추가했습니다.");
@@ -1366,10 +1905,10 @@
         const l = Number(site.estimate[t]?.lab) || 0;
         inputRows.push([t, m, l, m + l]);
       });
-
-      const receiptRows = [["번호", "공종", "비용구분", "작업자/일자", "금액(원)"]];
-      site.receipts.forEach((r, i) => {
-        receiptRows.push([i + 1, r.trade, r.costType, r.info, Number(r.amount) || 0]);
+      const receiptRows = [["번호", "공종", "비용구분", "작업자", "작업일자", "금액(원)"]];
+      site.receipts.forEach((raw, i) => {
+        const r = normalizeReceipt(raw);
+        receiptRows.push([i + 1, r.trade, r.costType, r.worker, formatDateRanges(r.dates), Number(r.amount) || 0]);
       });
 
       const wb = XLSX.utils.book_new();
