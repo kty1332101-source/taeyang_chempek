@@ -7,24 +7,24 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --title-bg: #C8D5E8;
-      --title-txt: #2C3E50;
-      --header-bg: #E8EFF7;
-      --header-txt: #34495E;
-      --zebra-bg: #F7F9FC;
-      --input-bg: #FFFDF0;
-      --total-bg: #EBF0F5;
-      --incentive-bg: #E8F5E9;
-      --incentive-txt: #2E5D3B;
-      --border-soft: #D5DCE6;
-      --border-accent: #9BB0C9;
-      --border-green: #81C784;
-      --photo-bg: #FAFBFD;
-      --photo-border: #B8C5D6;
-      --page-bg: #F2F5F9;
+      --title-bg: #F5E1A4;
+      --title-txt: #4A3B18;
+      --header-bg: #FAF0CA;
+      --header-txt: #52421C;
+      --zebra-bg: #FFFDF2;
+      --input-bg: #FFFDF5;
+      --total-bg: #F7ECC2;
+      --incentive-bg: #EEF4D4;
+      --incentive-txt: #3B4D1B;
+      --border-soft: #EFE3B8;
+      --border-accent: #D9B650;
+      --border-green: #A7BC6A;
+      --photo-bg: #FFFDF5;
+      --photo-border: #DFC983;
+      --page-bg: #FCF8E8;
       --card-bg: #FFFFFF;
-      --text-main: #2D3748;
-      --text-muted: #5A6A7E;
+      --text-main: #4A3B18;
+      --text-muted: #7C6834;
     }
 
     * { box-sizing: border-box; }
@@ -61,7 +61,7 @@
     }
     .app-header .sub {
       font-size: 12px;
-      color: #415568;
+      color: #6B5828;
       margin-top: 4px;
     }
     .header-actions {
@@ -84,16 +84,17 @@
     }
     .btn:hover { background: var(--header-bg); }
     .btn-primary {
-      background: #DCE7F5;
-      border-color: #8EA6C4;
+      background: #FAF0CA;
+      border-color: #D9B650;
+      color: #4A3B18;
     }
-    .btn-primary:hover { background: #C8D5E8; }
+    .btn-primary:hover { background: #F5E1A4; }
     .btn-green {
       background: var(--incentive-bg);
       border-color: var(--border-green);
       color: var(--incentive-txt);
     }
-    .btn-green:hover { background: #D7EED9; }
+    .btn-green:hover { background: #E3ECC0; }
     .btn-danger {
       background: #FDF2F2;
       border-color: #E2B4B4;
@@ -146,8 +147,8 @@
     .tab-btn {
       padding: 9px 18px;
       border: 1px solid var(--border-soft);
-      background: #E9EEF5;
-      color: #4A5568;
+      background: #F6ECC8;
+      color: #6B5828;
       border-radius: 9px 9px 0 0;
       font-size: 13px;
       font-weight: 700;
@@ -204,12 +205,35 @@
       user-select: none;
     }
     .filter-chip input { margin: 0; }
-
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
+    .filter-toggle-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--border-accent);
+      background: #FFFFFF;
+      color: var(--title-txt);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .filter-toggle-btn:hover {
+      background: var(--header-bg);
+    }
+    .filter-toggle-btn.active {
+      background: var(--title-bg);
+      border-color: #D9B650;
+      color: var(--title-txt);
+      font-weight: 700;
+    }
+    .filter-count-badge {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: 12px;
     }
     th, td {
       border: 1px solid var(--border-soft);
@@ -304,6 +328,93 @@
       font-weight: 700;
     }
     .summary-box tr.incentive .val {
+      font-size: 15px;
+    }
+    .summary-box tr.site-incentive td {
+      background: #FAF0CA;
+      color: #4A3B18;
+      border: 2px solid #D9B650;
+      font-weight: 700;
+    }
+    .summary-box tr.site-incentive .val {
+      font-size: 15px;
+      padding: 4px 6px;
+    }
+    .summary-box tr.site-incentive input.site-incentive-input {
+      width: 100%;
+      border: 1px solid #DFC983;
+      background: #FFFDF5;
+      border-radius: 5px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #4A3B18;
+      padding: 4px 6px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .summary-box tr.site-incentive input.site-incentive-input:focus {
+      background: #FFFFFF;
+      border-color: #C9A23C;
+    }
+    .summary-box tr.site-incentive input.site-incentive-note-input {
+      width: 100%;
+      border: 1px solid #DFC983;
+      background: #FFFDF5;
+      border-radius: 5px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A3B18;
+      padding: 4px 6px;
+      outline: none;
+    }
+    .summary-box tr.site-incentive input.site-incentive-note-input:focus {
+      background: #FFFFFF;
+      border-color: #C9A23C;
+    }
+    .summary-box tr.site-incentive .val {
+      font-size: 15px;
+      padding: 4px 6px;
+    }
+    .summary-box tr.site-incentive input.site-incentive-input {
+      width: 100%;
+      border: 1px solid #C9AD5E;
+      background: #FFFDF6;
+      border-radius: 5px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #4A390E;
+      padding: 4px 6px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .summary-box tr.site-incentive input.site-incentive-input:focus {
+      background: #FFFFFF;
+      border-color: #A68635;
+    }
+    .summary-box tr.site-incentive input.site-incentive-note-input {
+      width: 100%;
+      border: 1px solid #C9AD5E;
+      background: #FFFDF6;
+      border-radius: 5px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A390E;
+      padding: 4px 6px;
+      outline: none;
+    }
+    .summary-box tr.site-incentive input.site-incentive-note-input:focus {
+      background: #FFFFFF;
+      border-color: #A68635;
+    }
+    .summary-box tr.site-incentive .val {
       font-size: 15px;
     }
 
@@ -422,7 +533,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      background: #E8EFF7;
+      background: #FFF8DC;
       border: 1px solid var(--border-accent);
       color: var(--title-txt);
       border-radius: 10px;
@@ -459,7 +570,7 @@
       border-radius: 12px;
       width: 100%;
       max-width: 380px;
-      box-shadow: 0 12px 32px rgba(44, 62, 80, 0.2);
+      box-shadow: 0 12px 32px rgba(74, 59, 24, 0.18);
       overflow: hidden;
       user-select: none;
     }
@@ -541,18 +652,18 @@
     .cal-day.sun { color: #C0392B; }
     .cal-day.sat { color: #2980B9; }
     .cal-day.today {
-      border-color: #5B8DEF;
-      box-shadow: inset 0 0 0 1px #5B8DEF;
+      border-color: #D9B650;
+      box-shadow: inset 0 0 0 1px #D9B650;
     }
     .cal-day.selected {
       background: var(--title-bg);
       color: var(--title-txt);
-      border-color: #7E9AC0;
+      border-color: #D9B650;
       font-weight: 700;
     }
     .cal-day.preview-add {
-      background: #DCE7F5;
-      border-color: #5B8DEF;
+      background: #FCE8A6;
+      border-color: #D9B650;
     }
     .cal-day.preview-rem {
       background: #FDE8E8;
@@ -562,8 +673,8 @@
     .cal-preview {
       margin-top: 10px;
       padding: 8px 10px;
-      background: #EEF4FC;
-      border: 1px solid #C8D5E8;
+      background: #FFFDF2;
+      border: 1px solid #EFE3B8;
       border-radius: 8px;
       font-size: 12px;
       color: var(--title-txt);
@@ -603,8 +714,8 @@
     }
     .photo-box:focus,
     .photo-box.drag-over {
-      border-color: #5B8DEF;
-      background: #EEF4FC;
+      border-color: #D9B650;
+      background: #FAF0CA;
     }
     .photo-box img {
       max-width: 100%;
@@ -614,7 +725,7 @@
     }
     .photo-placeholder {
       font-size: 11px;
-      color: #7F8C8D;
+      color: #7C6834;
       line-height: 1.5;
     }
     .photo-remove {
@@ -623,8 +734,8 @@
       right: 6px;
       font-size: 11px;
       padding: 2px 7px;
-      background: rgba(255,255,255,0.9);
-      border: 1px solid #D5DCE6;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #E2B4B4;
       border-radius: 4px;
       cursor: pointer;
       color: #9B2C2C;
@@ -638,19 +749,19 @@
       font-weight: 700;
       margin-left: 4px;
     }
-    .badge-mat { background: #E3EEFA; color: #2B4C7E; }
-    .badge-lab { background: #F5E6D8; color: #7C4A1F; }
+    .badge-mat { background: #FAF0CA; color: #52421C; }
+    .badge-lab { background: #FCE8D2; color: #6E471B; }
 
     .modal-toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #2C3E50;
+      background: #5C4A1E;
       color: #FFFFFF;
       padding: 10px 16px;
       border-radius: 8px;
       font-size: 12.5px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(92, 74, 30, 0.2);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -713,18 +824,13 @@
 
     <!-- 1. 정산서 -->
     <section id="panel-settle" class="panel active">
-      <p class="note">
-        ※ <strong>영수증_사진첨부</strong> 탭에서 [공종]과 [비용구분(자재비/인건비)], [금액]을 입력하면 아래 <strong>실공사금액</strong> 및 <strong>비고</strong>란에 자동 합산·연동됩니다.
-        (공과잡비: 4천만 미만 4.5% 최대 140만 / 4천만~8천만 3.5% 최대 200만 / 8천만 이상 2.5% 최대 300만)
-      </p>
-
       <div class="filter-bar no-print" id="filterBar"></div>
 
       <div class="table-wrap">
         <table id="settleTable">
           <thead>
             <tr>
-              <th rowspan="2" style="width:110px;">공종</th>
+              <th rowspan="2" style="width:110px;">공정</th>
               <th colspan="2">계약금 (자동연동)</th>
               <th rowspan="2" style="width:110px;">추가금</th>
               <th colspan="2">실공사금액 (영수증 자동연동)</th>
@@ -766,15 +872,26 @@
             <td class="val" id="sumIncentive">0</td>
             <td class="desc" style="color:var(--incentive-txt); font-weight:700;">총 마진금액 × 7%</td>
           </tr>
+          <tr class="site-incentive">
+            <td class="lbl" style="background:transparent;">현장인센 (10%)</td>
+            <td class="val">
+              <input id="sumSiteIncentiveInput" class="site-incentive-input" type="text" placeholder=""
+                onkeydown="if(event.key==='Enter'){event.preventDefault();updateFieldIncentive(this.value);this.blur();}"
+                onblur="updateFieldIncentive(this.value)"
+                onfocus="focusFieldIncentive(this)" />
+            </td>
+            <td class="desc" style="color:#4A3B18; font-weight:700; padding:4px 6px;">
+              <input id="sumSiteIncentiveNoteInput" class="site-incentive-note-input" type="text" placeholder=""
+                onkeydown="if(event.key==='Enter'){event.preventDefault();updateSiteIncentiveNote(this.value);this.blur();}"
+                onblur="updateSiteIncentiveNote(this.value)" />
+            </td>
+          </tr>
         </table>
       </div>
     </section>
 
     <!-- 2. 견적서_입력 -->
     <section id="panel-input" class="panel">
-      <p class="note">
-        ※ 엑셀 집계표에서 <strong>[명칭 | 자재비 | 인건비]</strong> 3열을 복사(Ctrl+C)한 뒤 아래 상자에 붙여넣기(Ctrl+V)하고 <strong>[붙여넣기 적용]</strong>을 누르세요. (워터마크 <code>1 페이지</code>, 하이픈 <code>-</code>, 쉼표 자동 정리)
-      </p>
       <div class="no-print" style="margin-bottom:14px;">
         <textarea id="pasteBox" class="paste-area" placeholder="예:&#10;준비공사	100,000	220,000&#10;확장	-	-&#10;철거	440,000	11,959,000"></textarea>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -812,10 +929,7 @@
 
     <!-- 3. 영수증_사진첨부 -->
     <section id="panel-receipt" class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <p class="note" style="margin:0; flex:1;">
-          ※ 각 카드의 <strong>공종</strong>, <strong>비용구분(자재비/인건비)</strong>, <strong>금액</strong>(수식 예: <code>=100000+50000</code> 가능)을 입력하면 정산서 <strong>실공사금액</strong>에 자동 합산됩니다. 사진 박스를 클릭 후 <strong>Ctrl+V로 이미지 붙여넣기</strong>하거나 파일을 끌어다 놓으세요.
-        </p>
+      <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:10px;">
         <button class="btn btn-primary no-print" onclick="addReceiptCard()">+ 영수증 카드 추가</button>
       </div>
       <div id="receiptGrid" class="receipt-grid"></div>
@@ -982,6 +1096,10 @@
         discount: { mat: 0, lab: 0 },
         extra,
         visible,
+        hideZero: false,
+        fieldIncentive: null,
+        fieldIncentiveFormula: "",
+        siteIncentiveNote: "",
         receipts: makeEmptyReceipts(15)
       };
     }
@@ -1164,22 +1282,22 @@
       document.getElementById("panel-" + tab).classList.add("active");
       if (tab === "settle") renderSettle();
     }
-
-    function renderFilterBar() {
+    function renderFilterBar(shownCount, totalCount) {
       const site = getSite();
+      const hideZero = Boolean(site.hideZero);
       const bar = document.getElementById("filterBar");
-      bar.innerHTML = `<strong style="font-size:11.5px; margin-right:4px;">표시 공종:</strong>` +
-        ALL_TRADES.map(t => `
-          <label class="filter-chip">
-            <input type="checkbox" ${site.visible[t] !== false ? "checked" : ""} onchange="toggleTrade('${t}', this.checked)" />
-            ${t}
-          </label>
-        `).join("") +
-        `<button class="btn" style="padding:3px 8px; font-size:11px; margin-left:auto;" onclick="setAllTradesVisible(true)">전체 표시</button>`;
+      const sCount = typeof shownCount === "number" ? shownCount : ALL_TRADES.length;
+      const tCount = typeof totalCount === "number" ? totalCount : ALL_TRADES.length;
+      bar.innerHTML = `
+        <strong style="font-size:12px; margin-right:6px;">표시 공정:</strong>
+        <button type="button" class="filter-toggle-btn ${!hideZero ? "active" : ""}" onclick="setHideZero(false)">전체 표시</button>
+        <button type="button" class="filter-toggle-btn ${hideZero ? "active" : ""}" onclick="setHideZero(true)">빈공정 닫기</button>
+        <span class="filter-count-badge" id="filterCountBadge">표시 중: ${sCount} / ${tCount}개</span>
+      `;
     }
 
-    function toggleTrade(trade, checked) {
-      getSite().visible[trade] = checked;
+    function setHideZero(flag) {
+      getSite().hideZero = Boolean(flag);
       saveState();
       renderSettle();
     }
@@ -1224,11 +1342,12 @@
       const overhead = calcOverhead(totalEstimate);
 
       let totConMat = 0, totConLab = 0, totExtra = 0, totActMat = 0, totActLab = 0, totMargin = 0;
+      let shownCount = 0;
+      const hideZero = Boolean(site.hideZero);
       const tbody = document.getElementById("settleBody");
       const rows = [];
 
       ALL_TRADES.forEach(t => {
-        if (site.visible[t] === false) return;
         let conMat = 0, conLab = 0;
         if (t === "공과잡비") {
           conMat = overhead;
@@ -1243,6 +1362,10 @@
         const extra = Number(site.extra?.[t]) || 0;
         const actMat = recMap[t].mat;
         const actLab = recMap[t].lab;
+        const isAllZero = (conMat + conLab + extra + actMat + actLab) === 0;
+        if (hideZero && isAllZero) return;
+
+        shownCount++;
         const margin = (conMat + conLab + extra) - (actMat + actLab);
         const bigo = recMap[t].notes.join(", ");
 
@@ -1279,6 +1402,7 @@
       });
 
       tbody.innerHTML = rows.join("");
+      renderFilterBar(shownCount, ALL_TRADES.length);
       document.getElementById("totConMat").textContent = fmtZero(totConMat);
       document.getElementById("totConLab").textContent = fmtZero(totConLab);
       document.getElementById("totExtra").textContent = fmtZero(totExtra);
@@ -1287,10 +1411,46 @@
       document.getElementById("totMargin").textContent = fmtZero(totMargin);
       document.getElementById("sumMargin").textContent = fmtZero(totMargin);
       document.getElementById("sumIncentive").textContent = fmtZero(Math.round(totMargin * 0.07));
+      const fiInput = document.getElementById("sumSiteIncentiveInput");
+      if (fiInput) {
+        const hasVal = site.fieldIncentive !== null && site.fieldIncentive !== undefined && site.fieldIncentive !== "";
+        fiInput.value = hasVal ? Number(site.fieldIncentive).toLocaleString("ko-KR") : "";
+        fiInput.title = site.fieldIncentiveFormula || "";
+      }
+      const fiNoteInput = document.getElementById("sumSiteIncentiveNoteInput");
+      if (fiNoteInput) {
+        fiNoteInput.value = site.siteIncentiveNote || "";
+      }
     }
 
-    function updateExtra(trade, val) {
-      getSite().extra[trade] = parseNum(val);
+    function updateSiteIncentiveNote(val) {
+      const site = getSite();
+      site.siteIncentiveNote = String(val || "").trim();
+      saveState();
+    }
+
+    function focusFieldIncentive(el) {
+      const site = getSite();
+      if (site.fieldIncentiveFormula) {
+        el.value = site.fieldIncentiveFormula;
+      } else if (el.value) {
+        el.value = el.value.replace(/,/g, "");
+      }
+    }
+
+    function updateFieldIncentive(val) {
+      const site = getSite();
+      const trimmed = String(val || "").trim();
+      if (!trimmed) {
+        site.fieldIncentive = null;
+        site.fieldIncentiveFormula = "";
+      } else {
+        const norm = normalizeFormulaExpr(trimmed);
+        const stripped = norm.startsWith("=") ? norm.slice(1) : norm;
+        const isFormula = norm.startsWith("=") || /[+\-*/()]/.test(stripped.replace(/^-/, ""));
+        site.fieldIncentiveFormula = isFormula ? ("=" + stripped) : "";
+        site.fieldIncentive = evalFormula(norm);
+      }
       saveState();
       renderSettle();
     }
@@ -1348,7 +1508,14 @@
 
       lines.forEach(line => {
         const cleaned = line.replace(/1\s*페\s*이\s*지/g, "").trim();
-        const cols = cleaned.split(/\t|,|\s{2,}/).map(c => c.trim()).filter(c => c !== "");
+        let cols;
+        if (cleaned.includes("\t")) {
+          cols = cleaned.split("\t").map(c => c.trim()).filter(c => c !== "");
+        } else if (/\s{2,}/.test(cleaned)) {
+          cols = cleaned.split(/\s{2,}/).map(c => c.trim()).filter(c => c !== "");
+        } else {
+          cols = cleaned.split(/\s+/).map(c => c.trim()).filter(c => c !== "");
+        }
         if (cols.length >= 2) {
           const name = cols[0].replace(/\s+/g, "");
           const matched = ESTIMATE_TRADES.find(t => t.replace(/\s+/g, "") === name);
@@ -1363,7 +1530,7 @@
       saveState();
       renderEstimateInput();
       renderSettle();
-      showToast(`${applied}개 공종이 반영되었습니다.`);
+      showToast(`${applied}개 공정이 반영되었습니다.`);
     }
 
     function importEstimateFile(event) {
@@ -1388,7 +1555,7 @@
         saveState();
         renderEstimateInput();
         renderSettle();
-        showToast(`파일에서 ${applied}개 공종을 불러왔습니다.`);
+        showToast(`파일에서 ${applied}개 공정을 불러왔습니다.`);
       };
       reader.readAsArrayBuffer(file);
       event.target.value = "";
@@ -1420,7 +1587,7 @@
             </div>
             <table class="receipt-fields">
               <tr>
-                <th>공종</th>
+                <th>공정</th>
                 <td>
                   <select onchange="updateReceipt(${idx}, 'trade', this.value)">
                     <option value="">선택</option>
@@ -1881,7 +2048,7 @@
 
       const settleRows = [
         ["정 산 서", "", "", "", "현장명", site.name, "", ""],
-        ["공종", "계약금(자재비)", "계약금(인건비)", "추가금", "실공사(자재비)", "실공사(인건비)", "마진금액", "비고"]
+        ["공정", "계약금(자재비)", "계약금(인건비)", "추가금", "실공사(자재비)", "실공사(인건비)", "마진금액", "비고"]
       ];
       let tcM=0, tcL=0, te=0, taM=0, taL=0, tm=0;
       ALL_TRADES.forEach(t => {
@@ -1898,6 +2065,9 @@
       settleRows.push([]);
       settleRows.push(["", "", "", "", "총 마진금액", "", tm, "정산서 합계 기준"]);
       settleRows.push(["", "", "", "", "인센티브 (7%)", "", Math.round(tm * 0.07), "총 마진금액 × 7%"]);
+      const hasFI = site.fieldIncentive !== null && site.fieldIncentive !== undefined && site.fieldIncentive !== "";
+      const fiNote = site.siteIncentiveNote || "";
+      settleRows.push(["", "", "", "", "현장인센 (10%)", "", hasFI ? Number(site.fieldIncentive) : "", fiNote]);
 
       const inputRows = [["명칭", "자재비", "인건비", "총계"]];
       ESTIMATE_TRADES.forEach(t => {
@@ -1905,7 +2075,7 @@
         const l = Number(site.estimate[t]?.lab) || 0;
         inputRows.push([t, m, l, m + l]);
       });
-      const receiptRows = [["번호", "공종", "비용구분", "작업자", "작업일자", "금액(원)"]];
+      const receiptRows = [["번호", "공정", "비용구분", "작업자", "작업일자", "금액(원)"]];
       site.receipts.forEach((raw, i) => {
         const r = normalizeReceipt(raw);
         receiptRows.push([i + 1, r.trade, r.costType, r.worker, formatDateRanges(r.dates), Number(r.amount) || 0]);
