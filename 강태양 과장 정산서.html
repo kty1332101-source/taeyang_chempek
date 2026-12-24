@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인테리어 자동 정산서 (무료 웹앱)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              sky: '#C8D5E8',
+              blue: '#E8EFF7',
+              cream: '#FFFDF0',
+              mint: '#E8F5E9',
+              cool: '#F7F9FC',
+              slate: '#2C3E50',
+              sage: '#2E5D3B',
+              border: '#CBD5E1'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F9FC;
+      color: #2C3E50;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+    .num-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .receipt-dropzone.dragover {
+      border-color: #2E5D3B;
+      background-color: #E8F5E9;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .tab-panel {
+        display: block !important;
+      }
+      .tab-panel:not(.active-print) {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- 토스트 / 알림 배너 -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-[#2C3E50] px-4 py-3 text-sm text-white shadow-lg transition-opacity"></div>
+
+  <!-- 상단 파스텔 헤더 -->
+  <header class="no-print sticky top-0 z-30 border-b border-[#CBD5E1] bg-[#C8D5E8]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8EFF7] text-[#2C3E50] shadow-sm border border-[#9BB0C9]">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-[#2C3E50] sm:text-lg">인테리어 자동 정산서</h1>
+          <p class="text-xs text-[#2C3E50]/75"></p>
+        </div>
+      </div>
+
+      <!-- 백업/내보내기 버튼 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportJSON()" class="rounded-lg border border-[#9BB0C9] bg-[#E8EFF7] px-3 py-1.5 text-xs font-semibold text-[#2C3E50] hover:bg-white transition">
+          JSON 백업
+        </button>
+        <label class="cursor-pointer rounded-lg border border-[#9BB0C9] bg-[#E8EFF7] px-3 py-1.5 text-xs font-semibold text-[#2C3E50] hover:bg-white transition">
+          JSON 복원
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+        </label>
+        <button onclick="exportCSV()" class="rounded-lg border border-[#81C784] bg-[#E8F5E9] px-3 py-1.5 text-xs font-semibold text-[#2E5D3B] hover:bg-[#d8eed9] transition">
+          CSV 다운로드
+        </button>
+        <button onclick="window.print()" class="rounded-lg bg-[#2C3E50] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1e2b38] transition">
+          인쇄 / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6">
+    <!-- 첫 화면: 중복/일괄 입력(다중 현장·동시 작성) 바 -->
+    <section class="no-print rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-sm sm:p-5">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center rounded-md bg-[#E8EFF7] px-2 py-0.5 text-xs font-semibold text-[#2C3E50]">다중 현장 · 중복 작성</span>
+            <h2 class="text-sm font-bold text-[#2C3E50] sm:text-base">현장 목록 &amp; 일괄 복제</h2>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">새 현장을 추가해 정산서를 작성하세요.</p>
+        </div>
+
+        <!-- 빠른 추가 / 중복 생성 폼 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="quickSiteName"
+            type="text"
+            placeholder="새 현장명 또는 중복 복사할 이름"
+            class="w-full rounded-lg border border-[#CBD5E1] bg-[#FFFDF0] px-3 py-2 text-sm text-[#2C3E50] focus:border-[#2C3E50] focus:outline-none sm:w-64"
+          />
+          <button onclick="addNewSite()" class="rounded-lg bg-[#2C3E50] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1e2b38] transition">
+            + 새 현장 추가
+          </button>
+          <button onclick="duplicateCurrentSite()" class="rounded-lg border border-[#9BB0C9] bg-[#E8EFF7] px-3.5 py-2 text-xs font-semibold text-[#2C3E50] hover:bg-[#dce6f2] transition">
+            현장 복제(중복)
+          </button>
+          <button onclick="openBatchModal()" class="rounded-lg border border-[#81C784] bg-[#E8F5E9] px-3.5 py-2 text-xs font-semibold text-[#2E5D3B] hover:bg-[#d6edd7] transition">
+            일괄 중복 생성
+          </button>
+        </div>
+      </div>
+
+      <!-- 현장 탭 목록 -->
+      <div id="siteTabsContainer" class="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E8EFF7] pt-3"></div>
+    </section>
+
+    <!-- 현재 현장 정보 & 요약 KPI -->
+    <section class="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-sm sm:p-5">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-5">
+          <label class="block text-xs font-semibold text-slate-600">현장명 (정산서 제출용)</label>
+          <input
+            id="siteTitleInput"
+            type="text"
+            oninput="updateCurrentSiteMeta('name', this.value)"
+            class="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#FFFDF0] px-3.5 py-2.5 text-sm font-semibold text-[#2C3E50] focus:border-[#2C3E50] focus:outline-none"
+          />
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-600">작성일 / 정산기준</label>
+          <input
+            id="siteDateInput"
+            type="date"
+            oninput="updateCurrentSiteMeta('date', this.value)"
+            class="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#FFFDF0] px-3.5 py-2.5 text-sm text-[#2C3E50] focus:border-[#2C3E50] focus:outline-none"
+          />
+        </div>
+        <div class="md:col-span-4 flex items-center justify-between rounded-xl border border-[#81C784] bg-[#E8F5E9] px-4 py-2.5">
+          <div>
+            <div class="text-[11px] font-semibold text-[#2E5D3B]">현장 인센티브 (총 마진 × 7%)</div>
+            <div id="kpiIncentive" class="text-lg font-bold text-[#2E5D3B]">₩0</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-semibold text-[#2E5D3B]">총 마진금액</div>
+            <div id="kpiMargin" class="text-sm font-bold text-[#2C3E50]">₩0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3개 탭 내비게이션 -->
+    <nav class="no-print flex flex-wrap gap-2">
+      <button id="tab-btn-settlement" onclick="switchTab('settlement')" class="tab-btn rounded-xl border border-[#9BB0C9] bg-[#C8D5E8] px-4 py-2.5 text-sm font-bold text-[#2C3E50] shadow-sm transition">
+        1. 정산서
+      </button>
+      <button id="tab-btn-quote" onclick="switchTab('quote')" class="tab-btn rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-[#E8EFF7] transition">
+        2. 견적서_입력
+      </button>
+      <button id="tab-btn-receipts" onclick="switchTab('receipts')" class="tab-btn rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-[#E8EFF7] transition">
+        3. 영수증_사진첨부
+      </button>
+    </nav>
+
+    <!-- ==================== 탭 1: 정산서 ==================== -->
+    <section id="panel-settlement" class="tab-panel active-print space-y-4">
+      <div class="print-card rounded-2xl border border-[#CBD5E1] bg-white shadow-sm overflow-hidden">
+        <!-- 정산서 툴바 -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#CBD5E1] bg-[#E8EFF7] px-4 py-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleHideZero()" id="hideZeroBtn" class="rounded-lg border border-[#9BB0C9] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C3E50] hover:bg-[#F7F9FC] transition">
+              미진행 숨기기
+            </button>
+            <button onclick="setAllVisible(true)" class="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-[#F7F9FC] transition">
+              전체 표시
+            </button>
+            <button onclick="toggleChecklistDrawer()" class="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-[#F7F9FC] transition">
+              공종별 숨김/표시 선택
+            </button>
+          </div>
+          <div class="text-xs text-[#2C3E50]/80">
+            
+          </div>
+        </div>
+
+        <!-- 공종 숨김/표시 체크박스 패널 -->
+        <div id="visibilityPanel" class="no-print hidden border-b border-[#CBD5E1] bg-[#F7F9FC] px-4 py-3">
+          <div class="mb-2 text-xs font-semibold text-[#2C3E50]">정산서에서 표시할 공종 선택</div>
+          <div id="visibilityCheckboxes" class="grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9"></div>
+        </div>
+
+        <!-- 정산서 테이블 -->
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[980px] border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#C8D5E8] text-[#2C3E50]">
+                <th rowspan="2" class="w-10 border border-[#9BB0C9] px-2 py-2 text-center">표시</th>
+                <th rowspan="2" class="w-32 border border-[#9BB0C9] px-2 py-2 text-center">공종</th>
+                <th colspan="2" class="border border-[#9BB0C9] px-2 py-1.5 text-center">계약금 (견적서 연동)</th>
+                <th rowspan="2" class="w-28 border border-[#9BB0C9] px-2 py-2 text-center">추가금</th>
+                <th colspan="2" class="border border-[#9BB0C9] px-2 py-1.5 text-center">실공사금액</th>
+                <th rowspan="2" class="w-32 border border-[#9BB0C9] px-2 py-2 text-center">마진금액</th>
+                <th rowspan="2" class="min-w-[210px] border border-[#9BB0C9] px-2 py-2 text-center">비고 (작업자/일자 · 영수증 연동)</th>
+              </tr>
+              <tr class="bg-[#E8EFF7] text-[#2C3E50]">
+                <th class="w-28 border border-[#9BB0C9] px-2 py-1.5 text-center">자재비</th>
+                <th class="w-28 border border-[#9BB0C9] px-2 py-1.5 text-center">인건비</th>
+                <th class="w-28 border border-[#9BB0C9] px-2 py-1.5 text-center">자재비</th>
+                <th class="w-28 border border-[#9BB0C9] px-2 py-1.5 text-center">인건비</th>
+              </tr>
+            </thead>
+            <tbody id="settlementBody"></tbody>
+            <tfoot id="settlementFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 하단 총 마진 & 인센티브 (7%) 박스 -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="print-card rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">계약금 합계 (자재+인건+공과잡비-할인)</div>
+          <div id="sumContract" class="mt-1 text-xl font-bold text-[#2C3E50]">₩0</div>
+        </div>
+        <div class="print-card rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">실공사금액 + 추가금 반영 총 마진금액</div>
+          <div id="sumMarginBox" class="mt-1 text-xl font-bold text-[#2C3E50]">₩0</div>
+        </div>
+        <div class="print-card rounded-2xl border border-[#81C784] bg-[#E8F5E9] p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#2E5D3B]">인센티브 (7%)</span>
+            <span class="rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-[#2E5D3B]">총 마진 × 0.07</span>
+          </div>
+          <div id="sumIncentiveBox" class="mt-1 text-2xl font-extrabold text-[#2E5D3B]">₩0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 탭 2: 견적서_입력 ==================== -->
+    <section id="panel-quote" class="tab-panel space-y-4 hidden">
+      <div class="print-card rounded-2xl border border-[#CBD5E1] bg-white shadow-sm overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#CBD5E1] bg-[#E8EFF7] px-4 py-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#2C3E50] sm:text-base">집계표</h2>
+            <p class="text-xs text-slate-600"></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button onclick="openPasteModal()" class="rounded-lg bg-[#2C3E50] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1e2b38] transition">
+              집계표 붙여넣기 (Ctrl+V)
+            </button>
+            <button onclick="loadSampleQuote()" class="rounded-lg border border-[#9BB0C9] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C3E50] hover:bg-[#F7F9FC] transition">
+              샘플 데이터 로드
+            </button>
+            <button onclick="clearQuote()" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">
+              금액 초기화
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#C8D5E8] text-[#2C3E50]">
+                <th class="w-14 border border-[#9BB0C9] px-2 py-2 text-center">구분</th>
+                <th class="border border-[#9BB0C9] px-3 py-2 text-left">공종 명칭</th>
+                <th class="w-40 border border-[#9BB0C9] px-3 py-2 text-right">자재비</th>
+                <th class="w-40 border border-[#9BB0C9] px-3 py-2 text-right">인건비</th>
+                <th class="w-44 border border-[#9BB0C9] px-3 py-2 text-right">공종 총계</th>
+              </tr>
+            </thead>
+            <tbody id="quoteBody"></tbody>
+            <tfoot id="quoteFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 탭 3: 영수증_사진첨부 ==================== -->
+    <section id="panel-receipts" class="tab-panel space-y-4 hidden">
+      <div class="print-card rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8EFF7] pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#2C3E50] sm:text-base">영수증 · 세금계산서 사진 첨부</h2>
+            <p class="text-xs text-slate-600"></p>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button onclick="addReceiptCard()" class="rounded-lg bg-[#2E5D3B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#23482d] transition">
+              + 카드 추가
+            </button>
+          </div>
+        </div>
+
+        <div id="receiptGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 모달: 집계표 붙여넣기 -->
+  <div id="pasteModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-2xl rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#E8EFF7] pb-3">
+        <h3 class="text-base font-bold text-[#2C3E50]">엑셀 집계표 붙여넣기 (TSV / CSV)</h3>
+        <button onclick="closePasteModal()" class="rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="mt-3 text-xs text-slate-600">
+        엑셀 집계표에서 <strong>공종명, 자재비, 인건비</strong>(또는 <strong>자재비, 인건비</strong> 두 열)를 복사해 아래에 붙여넣으세요.
+      </p>
+      <textarea
+        id="pasteTextarea"
+        rows="10"
+        placeholder="예시:&#10;준비공사	100000	220000&#10;철거	440000	11959000&#10;설비	1807000	3488000"
+        class="mt-3 w-full rounded-xl border border-[#CBD5E1] bg-[#FFFDF0] p-3 font-mono text-xs text-[#2C3E50] focus:border-[#2C3E50] focus:outline-none"
+      ></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="closePasteModal()" class="rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-slate-600">취소</button>
+        <button onclick="applyPastedQuote()" class="rounded-lg bg-[#2C3E50] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1e2b38]">적용하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 일괄 중복 생성 -->
+  <div id="batchModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#E8EFF7] pb-3">
+        <h3 class="text-base font-bold text-[#2C3E50]">현장 일괄 중복 생성</h3>
+        <button onclick="closeBatchModal()" class="rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="mt-3 text-xs text-slate-600">
+        현재 선택된 현장의 견적·정산 구조를 바탕으로 여러 현장을 한 번에 생성합니다. (한 줄에 한 현장명)
+      </p>
+      <textarea
+        id="batchTextarea"
+        rows="6"
+        placeholder="예시:&#10;신영 지웰 푸르지오 104동 1204호 35A&#10;사직두산위브 더제니스 B2803&#10;힐스테이트 201동 502호 34B"
+        class="mt-3 w-full rounded-xl border border-[#CBD5E1] bg-[#FFFDF0] p-3 text-xs text-[#2C3E50] focus:border-[#2C3E50] focus:outline-none"
+      ></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="closeBatchModal()" class="rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-slate-600">취소</button>
+        <button onclick="applyBatchSites()" class="rounded-lg bg-[#2E5D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#23482d]">일괄 생성</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'interior_settlement_app_v1';
+    const TRADES = [
+      '준비공사', '확장', '철거', '창호', '설비',
+      '목공', '도어/중문', '도장/필름', '욕실', '타일',
+      '도배', '바닥', '주방/가구', '조명', '기타'
+    ];
+
+    const SAMPLE_QUOTE = {
+      '준비공사': { mat: 100000, lab: 220000 },
+      '확장': { mat: 0, lab: 0 },
+      '철거': { mat: 440000, lab: 11959000 },
+      '창호': { mat: 0, lab: 0 },
+      '설비': { mat: 1807000, lab: 3488000 },
+      '목공': { mat: 3599500, lab: 4100000 },
+      '도어/중문': { mat: 3960000, lab: 1160000 },
+      '도장/필름': { mat: 1584000, lab: 5685000 },
+      '욕실': { mat: 5355400, lab: 700000 },
+      '타일': { mat: 3320000, lab: 5445000 },
+      '도배': { mat: 2556125, lab: 4200000 },
+      '바닥': { mat: 6921200, lab: 1372800 },
+      '주방/가구': { mat: 22050000, lab: 3590000 },
+      '조명': { mat: 3185200, lab: 2860000 },
+      '기타': { mat: 1150000, lab: 0 }
+    };
+
+    function createSite(name, copyFrom = null) {
+      const quote = {};
+      const settlement = {};
+      TRADES.forEach((t) => {
+        quote[t] = copyFrom?.quote?.[t]
+          ? { mat: Number(copyFrom.quote[t].mat) || 0, lab: Number(copyFrom.quote[t].lab) || 0 }
+          : { mat: 0, lab: 0 };
+        settlement[t] = copyFrom?.settlement?.[t]
+          ? {
+              visible: copyFrom.settlement[t].visible !== false,
+              extra: Number(copyFrom.settlement[t].extra) || 0,
+              actualMat: Number(copyFrom.settlement[t].actualMat) || 0,
+              actualLab: Number(copyFrom.settlement[t].actualLab) || 0,
+              note: copyFrom.settlement[t].note || ''
+            }
+          : { visible: true, extra: 0, actualMat: 0, actualLab: 0, note: '' };
+      });
+
+      const receipts = copyFrom?.receipts
+        ? copyFrom.receipts.map((r, idx) => ({ ...r, id: `${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}` }))
+        : Array.from({ length: 9 }, (_, i) => ({
+            id: `r_${Date.now()}_${i}`,
+            trade: TRADES[i % TRADES.length],
+            workerDate: '',
+            amount: '',
+            image: ''
+          }));
+
+      return {
+        id: `site_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name: name || '새 현장',
+        date: new Date().toISOString().slice(0, 10),
+        discount: copyFrom ? Number(copyFrom.discount) || 0 : 0,
+        quote,
+        settlement,
+        receipts
+      };
+    }
+
+    function getDefaultState() {
+      const defaultSite = createSite('신영 지웰 푸르지오 테크노폴리스 104동 1104호 35A');
+      TRADES.forEach((t) => {
+        defaultSite.quote[t] = { ...SAMPLE_QUOTE[t] };
+      });
+      return {
+        activeTab: 'settlement',
+        hideZero: false,
+        activeSiteId: defaultSite.id,
+        sites: [defaultSite]
+      };
+    }
+
+    let state = loadState();
+    let activePasteCardId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.sites) || parsed.sites.length === 0) return getDefaultState();
+        return parsed;
+      } catch (err) {
+        console.error('저장 데이터 로드 실패:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('저장 용량 한도(사진 크기 등)를 확인해 주세요.');
+      }
+    }
+
+    function getCurrentSite() {
+      return state.sites.find((s) => s.id === state.activeSiteId) || state.sites[0];
+    }
+
+    function formatKRW(num) {
+      const n = Math.round(Number(num) || 0);
+      return '₩' + n.toLocaleString('ko-KR');
+    }
+
+    function parseNum(val) {
+      const cleaned = String(val ?? '').replace(/[^0-9.-]/g, '');
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function calcOverhead(quoteTotal) {
+      if (quoteTotal <= 0) return 0;
+      if (quoteTotal < 40000000) return Math.round(Math.min(quoteTotal * 0.045, 1400000));
+      if (quoteTotal < 80000000) return Math.round(Math.min(quoteTotal * 0.035, 2000000));
+      return Math.round(Math.min(quoteTotal * 0.025, 3000000));
+    }
+
+    function getReceiptNotesByTrade(site) {
+      const map = {};
+      TRADES.forEach((t) => (map[t] = []));
+      (site.receipts || []).forEach((r) => {
+        if (!r.trade || !map[r.trade]) return;
+        const parts = [];
+        if (r.workerDate && r.workerDate.trim()) parts.push(r.workerDate.trim());
+        const amt = parseNum(r.amount);
+        if (amt > 0) parts.push(`(${amt.toLocaleString('ko-KR')}원)`);
+        if (parts.length > 0) map[r.trade].push(parts.join(' '));
+      });
+      return map;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== 다중 현장 / 중복 작성 ====================
+    function renderSiteTabs() {
+      const container = document.getElementById('siteTabsContainer');
+      const current = getCurrentSite();
+      container.innerHTML = state.sites
+        .map((s) => {
+          const isActive = s.id === current.id;
+          return `
+            <div class="flex items-center rounded-xl border ${isActive ? 'border-[#2C3E50] bg-[#C8D5E8] text-[#2C3E50] font-bold shadow-xs' : 'border-[#CBD5E1] bg-[#F7F9FC] text-slate-600 hover:bg-[#E8EFF7]'}">
+              <button onclick="selectSite('${s.id}')" class="px-3 py-1.5 text-xs sm:text-sm truncate max-w-[220px]">
+                ${escapeHtml(s.name)}
+              </button>
+              ${state.sites.length > 1 ? `
+                <button onclick="deleteSite('${s.id}')" title="현장 삭제" class="pr-2 pl-1 text-xs opacity-60 hover:opacity-100 hover:text-rose-700">✕</button>
+              ` : ''}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function selectSite(id) {
+      state.activeSiteId = id;
+      saveState();
+      renderAll();
+    }
+
+    function addNewSite() {
+      const input = document.getElementById('quickSiteName');
+      const name = input.value.trim() || `현장 ${state.sites.length + 1}`;
+      const site = createSite(name);
+      state.sites.push(site);
+      state.activeSiteId = site.id;
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`"${name}" 현장이 추가되었습니다.`);
+    }
+
+    function duplicateCurrentSite() {
+      const current = getCurrentSite();
+      const input = document.getElementById('quickSiteName');
+      const name = input.value.trim() || `${current.name} (복사)`;
+      const copy = createSite(name, current);
+      state.sites.push(copy);
+      state.activeSiteId = copy.id;
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`"${name}"으로 중복 생성되었습니다.`);
+    }
+
+    function deleteSite(id) {
+      if (state.sites.length <= 1) return;
+      state.sites = state.sites.filter((s) => s.id !== id);
+      if (state.activeSiteId === id) state.activeSiteId = state.sites[0].id;
+      saveState();
+      renderAll();
+      showToast('현장이 삭제되었습니다.');
+    }
+
+    function openBatchModal() {
+      document.getElementById('batchModal').classList.remove('hidden');
+      document.getElementById('batchModal').classList.add('flex');
+    }
+
+    function closeBatchModal() {
+      document.getElementById('batchModal').classList.add('hidden');
+      document.getElementById('batchModal').classList.remove('flex');
+    }
+
+    function applyBatchSites() {
+      const current = getCurrentSite();
+      const lines = document.getElementById('batchTextarea').value
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (!lines.length) {
+        showToast('생성할 현장명을 한 줄 이상 입력하세요.');
+        return;
+      }
+      let lastId = current.id;
+      lines.forEach((name) => {
+        const copy = createSite(name, current);
+        state.sites.push(copy);
+        lastId = copy.id;
+      });
+      state.activeSiteId = lastId;
+      document.getElementById('batchTextarea').value = '';
+      closeBatchModal();
+      saveState();
+      renderAll();
+      showToast(`${lines.length}개 현장이 일괄 복제되었습니다.`);
+    }
+
+    function updateCurrentSiteMeta(field, value) {
+      const site = getCurrentSite();
+      site[field] = value;
+      saveState();
+      if (field === 'name') renderSiteTabs();
+    }
+
+    // ==================== 탭 전환 ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.add('hidden');
+        p.classList.remove('active-print');
+      });
+      const panel = document.getElementById(`panel-${tab}`);
+      panel.classList.remove('hidden');
+      panel.classList.add('active-print');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.className = 'tab-btn rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-[#E8EFF7] transition';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      activeBtn.className = 'tab-btn rounded-xl border border-[#9BB0C9] bg-[#C8D5E8] px-4 py-2.5 text-sm font-bold text-[#2C3E50] shadow-sm transition';
+    }
+
+    // ==================== 렌더링 ====================
+    function renderAll() {
+      const site = getCurrentSite();
+      document.getElementById('siteTitleInput').value = site.name;
+      document.getElementById('siteDateInput').value = site.date || '';
+      renderSiteTabs();
+      renderVisibilityPanel(site);
+      renderQuote(site);
+      renderSettlement(site);
+      renderReceipts(site);
+      switchTab(state.activeTab || 'settlement');
+    }
+
+    function toggleChecklistDrawer() {
+      document.getElementById('visibilityPanel').classList.toggle('hidden');
+    }
+
+    function toggleHideZero() {
+      state.hideZero = !state.hideZero;
+      saveState();
+      renderSettlement(getCurrentSite());
+    }
+
+    function setAllVisible(val) {
+      const site = getCurrentSite();
+      TRADES.forEach((t) => (site.settlement[t].visible = val));
+      state.hideZero = false;
+      saveState();
+      renderAll();
+    }
+
+    function renderVisibilityPanel(site) {
+      const box = document.getElementById('visibilityCheckboxes');
+      box.innerHTML = TRADES.map((t) => {
+        const checked = site.settlement[t].visible !== false;
+        return `
+          <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-2 py-1.5 text-xs">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTradeVisible('${t}', this.checked)" class="rounded accent-[#2C3E50]" />
+            <span class="truncate">${t}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleTradeVisible(trade, checked) {
+      const site = getCurrentSite();
+      site.settlement[trade].visible = checked;
+      saveState();
+      renderSettlement(site);
+    }
+
+    function renderQuote(site) {
+      const body = document.getElementById('quoteBody');
+      let sumMat = 0;
+      let sumLab = 0;
+
+      body.innerHTML = TRADES.map((t, idx) => {
+        const q = site.quote[t] || { mat: 0, lab: 0 };
+        const mat = parseNum(q.mat);
+        const lab = parseNum(q.lab);
+        const total = mat + lab;
+        sumMat += mat;
+        sumLab += lab;
+        const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F9FC]';
+        return `
+          <tr class="${rowBg}">
+            <td class="border border-[#CBD5E1] px-2 py-2 text-center text-slate-500">${idx + 1}</td>
+            <td class="border border-[#CBD5E1] px-3 py-2 font-medium text-[#2C3E50]">${t}</td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#FFFDF0]">
+              <input type="number" min="0" step="1000" value="${mat}" onchange="updateQuote('${t}', 'mat', this.value)" class="num-input w-full rounded bg-transparent px-2 py-1 focus:bg-white focus:outline-none" />
+            </td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#FFFDF0]">
+              <input type="number" min="0" step="1000" value="${lab}" onchange="updateQuote('${t}', 'lab', this.value)" class="num-input w-full rounded bg-transparent px-2 py-1 focus:bg-white focus:outline-none" />
+            </td>
+            <td class="border border-[#CBD5E1] px-3 py-2 text-right font-semibold text-[#2C3E50]">${total.toLocaleString('ko-KR')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const grandTotal = sumMat + sumLab;
+      const overhead = calcOverhead(grandTotal);
+
+      document.getElementById('quoteFoot').innerHTML = `
+        <tr class="bg-[#E8EFF7] font-bold text-[#2C3E50]">
+          <td colspan="2" class="border border-[#9BB0C9] px-3 py-2 text-center">합 계</td>
+          <td class="border border-[#9BB0C9] px-3 py-2 text-right">${sumMat.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-3 py-2 text-right">${sumLab.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-3 py-2 text-right">${grandTotal.toLocaleString('ko-KR')}</td>
+        </tr>
+        <tr class="bg-[#E8F5E9] font-semibold text-[#2E5D3B]">
+          <td colspan="4" class="border border-[#81C784] px-3 py-2 text-right">공과잡비 (구간별 자동 산식)</td>
+          <td class="border border-[#81C784] px-3 py-2 text-right">${overhead.toLocaleString('ko-KR')}</td>
+        </tr>
+      `;
+    }
+
+    function updateQuote(trade, field, value) {
+      const site = getCurrentSite();
+      site.quote[trade][field] = parseNum(value);
+      saveState();
+      renderQuote(site);
+      renderSettlement(site);
+    }
+
+    function loadSampleQuote() {
+      const site = getCurrentSite();
+      TRADES.forEach((t) => {
+        site.quote[t] = { ...SAMPLE_QUOTE[t] };
+      });
+      saveState();
+      renderAll();
+      showToast('샘플 견적 데이터가 로드되었습니다.');
+    }
+
+    function clearQuote() {
+      const site = getCurrentSite();
+      TRADES.forEach((t) => {
+        site.quote[t] = { mat: 0, lab: 0 };
+      });
+      saveState();
+      renderAll();
+      showToast('견적 금액이 초기화되었습니다.');
+    }
+
+    function openPasteModal() {
+      document.getElementById('pasteModal').classList.remove('hidden');
+      document.getElementById('pasteModal').classList.add('flex');
+    }
+
+    function closePasteModal() {
+      document.getElementById('pasteModal').classList.add('hidden');
+      document.getElementById('pasteModal').classList.remove('flex');
+    }
+
+    function applyPastedQuote() {
+      const site = getCurrentSite();
+      const raw = document.getElementById('pasteTextarea').value.trim();
+      if (!raw) return;
+
+      const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
+      let matched = 0;
+
+      lines.forEach((line, idx) => {
+        const cols = line.split(/\t|,/).map((c) => c.trim());
+        const tradeMatch = TRADES.find((t) => cols[0] && (cols[0].includes(t) || t.includes(cols[0])));
+        if (tradeMatch && cols.length >= 3) {
+          site.quote[tradeMatch] = { mat: parseNum(cols[1]), lab: parseNum(cols[2]) };
+          matched++;
+        } else if (cols.length >= 2 && idx < TRADES.length) {
+          const trade = TRADES[idx];
+          site.quote[trade] = { mat: parseNum(cols[0]), lab: parseNum(cols[1]) };
+          matched++;
+        }
+      });
+
+      closePasteModal();
+      document.getElementById('pasteTextarea').value = '';
+      saveState();
+      renderAll();
+      showToast(`${matched}개 공종 데이터가 반영되었습니다.`);
+    }
+
+    function renderSettlement(site) {
+      const body = document.getElementById('settlementBody');
+      const receiptNotes = getReceiptNotesByTrade(site);
+      const hideZeroBtn = document.getElementById('hideZeroBtn');
+      hideZeroBtn.className = state.hideZero
+        ? 'rounded-lg border border-[#2E5D3B] bg-[#E8F5E9] px-3 py-1.5 text-xs font-bold text-[#2E5D3B]'
+        : 'rounded-lg border border-[#9BB0C9] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C3E50] hover:bg-[#F7F9FC]';
+
+      let cMatSum = 0, cLabSum = 0, extraSum = 0, aMatSum = 0, aLabSum = 0, marginSum = 0;
+      let quoteTotalAll = 0;
+
+      TRADES.forEach((t) => {
+        quoteTotalAll += parseNum(site.quote[t]?.mat) + parseNum(site.quote[t]?.lab);
+      });
+
+      const rowsHtml = TRADES.map((t, idx) => {
+        const q = site.quote[t] || { mat: 0, lab: 0 };
+        const s = site.settlement[t] || { visible: true, extra: 0, actualMat: 0, actualLab: 0, note: '' };
+        const cMat = parseNum(q.mat);
+        const cLab = parseNum(q.lab);
+        const extra = parseNum(s.extra);
+        const aMat = parseNum(s.actualMat);
+        const aLab = parseNum(s.actualLab);
+        const margin = (cMat + cLab + extra) - (aMat + aLab);
+
+        cMatSum += cMat;
+        cLabSum += cLab;
+        extraSum += extra;
+        aMatSum += aMat;
+        aLabSum += aLab;
+        marginSum += margin;
+
+        const isZero = (cMat + cLab + extra + aMat + aLab) === 0;
+        const hiddenByToggle = s.visible === false || (state.hideZero && isZero);
+        if (hiddenByToggle) return '';
+
+        const autoNotes = receiptNotes[t] || [];
+        const combinedNote = autoNotes.length
+          ? `${autoNotes.join(', ')}${s.note ? ' / ' + s.note : ''}`
+          : (s.note || '');
+
+        return `
+          <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F9FC]'}">
+            <td class="border border-[#CBD5E1] px-2 py-1.5 text-center">
+              <input type="checkbox" checked onchange="toggleTradeVisible('${t}', this.checked)" class="accent-[#2C3E50]" />
+            </td>
+            <td class="border border-[#CBD5E1] px-2.5 py-1.5 font-semibold text-[#2C3E50]">${t}</td>
+            <td class="border border-[#CBD5E1] px-2 py-1.5 text-right text-slate-700">${cMat.toLocaleString('ko-KR')}</td>
+            <td class="border border-[#CBD5E1] px-2 py-1.5 text-right text-slate-700">${cLab.toLocaleString('ko-KR')}</td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#FFFDF0]">
+              <input type="number" step="1000" value="${extra}" onchange="updateSettlement('${t}', 'extra', this.value)" class="num-input w-full rounded bg-transparent px-1.5 py-1 focus:bg-white focus:outline-none" />
+            </td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#FFFDF0]">
+              <input type="number" min="0" step="1000" value="${aMat}" onchange="updateSettlement('${t}', 'actualMat', this.value)" class="num-input w-full rounded bg-transparent px-1.5 py-1 focus:bg-white focus:outline-none" />
+            </td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#FFFDF0]">
+              <input type="number" min="0" step="1000" value="${aLab}" onchange="updateSettlement('${t}', 'actualLab', this.value)" class="num-input w-full rounded bg-transparent px-1.5 py-1 focus:bg-white focus:outline-none" />
+            </td>
+            <td class="border border-[#CBD5E1] px-2.5 py-1.5 text-right font-bold ${margin < 0 ? 'text-rose-600' : 'text-[#2C3E50]'}">${margin.toLocaleString('ko-KR')}</td>
+            <td class="border border-[#CBD5E1] p-1 bg-[#F7F9FC]">
+              <input
+                type="text"
+                value="${escapeAttr(combinedNote)}"
+                placeholder="영수증 탭 공종 선택 시 자동 연동"
+                onchange="updateManualNote('${t}', this.value, '${escapeAttr(autoNotes.join(', '))}')"
+                class="w-full rounded bg-transparent px-2 py-1 text-xs text-[#2C3E50] focus:bg-white focus:outline-none"
+              />
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const overhead = calcOverhead(quoteTotalAll);
+      const discount = parseNum(site.discount);
+      const extraTotalMargin = overhead - discount;
+      const totalMargin = marginSum + extraTotalMargin;
+      const incentive7 = Math.round(totalMargin * 0.07);
+      const contractGrand = cMatSum + cLabSum + overhead - discount;
+
+      body.innerHTML = rowsHtml || `
+        <tr><td colspan="9" class="border border-[#CBD5E1] py-8 text-center text-slate-400">표시할 공종이 없습니다. 상단에서 전체 표시를 눌러주세요.</td></tr>
+      `;
+
+      document.getElementById('settlementFoot').innerHTML = `
+        <tr class="bg-[#E8EFF7] font-bold text-[#2C3E50]">
+          <td colspan="2" class="border border-[#9BB0C9] px-2 py-2 text-center">공종 합계</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${cMatSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${cLabSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${extraSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${aMatSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${aLabSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-right">${marginSum.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#9BB0C9] px-2 py-2 text-xs text-slate-600">공종별 계약·실투입·마진 합계</td>
+        </tr>
+        <tr class="bg-white text-[#2C3E50]">
+          <td colspan="2" class="border border-[#CBD5E1] px-2 py-2 font-semibold">공과잡비</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right font-semibold">${overhead.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right font-semibold">${overhead.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-xs text-slate-500">견적 총액 기준 자동 산식</td>
+        </tr>
+        <tr class="bg-[#FFFDF0] text-[#2C3E50]">
+          <td colspan="2" class="border border-[#CBD5E1] px-2 py-2 font-semibold">할인</td>
+          <td class="border border-[#CBD5E1] p-1">
+            <input type="number" step="1000" value="${discount}" onchange="updateDiscount(this.value)" class="num-input w-full rounded bg-transparent px-1.5 py-1 focus:bg-white focus:outline-none" />
+          </td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right text-slate-400">-</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-right font-semibold text-rose-600">${(-discount).toLocaleString('ko-KR')}</td>
+          <td class="border border-[#CBD5E1] px-2 py-2 text-xs text-slate-500">계약 할인 금액 입력</td>
+        </tr>
+        <tr class="bg-[#E8F5E9] font-extrabold text-[#2E5D3B]">
+          <td colspan="7" class="border border-[#81C784] px-3 py-2.5 text-right">총 마진금액</td>
+          <td class="border border-[#81C784] px-2 py-2.5 text-right text-base">${totalMargin.toLocaleString('ko-KR')}</td>
+          <td class="border border-[#81C784] px-2 py-2.5 text-xs">인센티브 (7%): ${formatKRW(incentive7)}</td>
+        </tr>
+      `;
+
+      document.getElementById('sumContract').textContent = formatKRW(contractGrand);
+      document.getElementById('sumMarginBox').textContent = formatKRW(totalMargin);
+      document.getElementById('sumIncentiveBox').textContent = formatKRW(incentive7);
+      document.getElementById('kpiMargin').textContent = formatKRW(totalMargin);
+      document.getElementById('kpiIncentive').textContent = formatKRW(incentive7);
+    }
+
+    function updateSettlement(trade, field, value) {
+      const site = getCurrentSite();
+      site.settlement[trade][field] = parseNum(value);
+      saveState();
+      renderSettlement(site);
+    }
+
+    function updateDiscount(value) {
+      const site = getCurrentSite();
+      site.discount = parseNum(value);
+      saveState();
+      renderSettlement(site);
+    }
+
+    function updateManualNote(trade, value, autoPrefix) {
+      const site = getCurrentSite();
+      let manual = value;
+      if (autoPrefix && value.startsWith(autoPrefix)) {
+        manual = value.slice(autoPrefix.length).replace(/^\s*\/\s*/, '').trim();
+      }
+      site.settlement[trade].note = manual;
+      saveState();
+      renderSettlement(site);
+    }
+
+    // ==================== 영수증_사진첨부 (3열 그리드) ====================
+    function renderReceipts(site) {
+      const grid = document.getElementById('receiptGrid');
+      const tradeOptions = TRADES.map((t) => `<option value="${t}">${t}</option>`).join('');
+
+      grid.innerHTML = (site.receipts || []).map((r, idx) => `
+        <div
+          tabindex="0"
+          onfocus="activePasteCardId='${r.id}'"
+          class="receipt-dropzone flex flex-col justify-between rounded-2xl border border-[#CBD5E1] bg-[#F7F9FC] p-3.5 transition hover:border-[#9BB0C9]"
+          ondragover="event.preventDefault(); this.classList.add('dragover')"
+          ondragleave="this.classList.remove('dragover')"
+          ondrop="handleReceiptDrop(event, '${r.id}')"
+        >
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="rounded-md bg-[#E8EFF7] px-2 py-0.5 text-[11px] font-bold text-[#2C3E50]">영수증 #${idx + 1}</span>
+              <button onclick="removeReceiptCard('${r.id}')" class="text-xs text-slate-400 hover:text-rose-600">삭제</button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <select onchange="updateReceipt('${r.id}', 'trade', this.value)" class="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1.5 text-xs font-semibold text-[#2C3E50]">
+                ${TRADES.map((t) => `<option value="${t}" ${r.trade === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+              <input
+                type="number"
+                min="0"
+                step="1000"
+                value="${r.amount || ''}"
+                placeholder="금액 (원)"
+                oninput="updateReceipt('${r.id}', 'amount', this.value)"
+                class="num-input rounded-lg border border-[#CBD5E1] bg-[#FFFDF0] px-2 py-1.5 text-xs text-[#2C3E50]"
+              />
+            </div>
+
+            <input
+              type="text"
+              value="${escapeAttr(r.workerDate || '')}"
+              placeholder="작업자 / 일자 (예: 김목수 12/23)"
+              oninput="updateReceipt('${r.id}', 'workerDate', this.value)"
+              class="mt-2 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFDF0] px-2.5 py-1.5 text-xs text-[#2C3E50]"
+            />
+          </div>
+
+          <div class="mt-3">
+            ${r.image ? `
+              <div class="relative overflow-hidden rounded-xl border border-[#CBD5E1] bg-white">
+                <img src="${r.image}" alt="영수증 사진" class="h-44 w-full object-contain" />
+                <button onclick="clearReceiptImage('${r.id}')" class="no-print absolute top-2 right-2 rounded-md bg-slate-900/70 px-2 py-0.5 text-[11px] text-white hover:bg-rose-600">사진 제거</button>
+              </div>
+            ` : `
+              <label class="flex h-44 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#9BB0C9] bg-white px-3 text-center hover:bg-[#E8EFF7]/50">
+                <span class="text-xs font-semibold text-[#2C3E50]">사진 업로드 / 드래그 / Ctrl+V</span>
+                <span class="mt-1 text-[11px] text-slate-400">JPG, PNG, WEBP 지원</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleReceiptFile(event, '${r.id}')" />
+              </label>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addReceiptCard() {
+      const site = getCurrentSite();
+      site.receipts.push({
+        id: `r_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        trade: TRADES[0],
+        workerDate: '',
+        amount: '',
+        image: ''
+      });
+      saveState();
+      renderReceipts(site);
+      showToast('영수증 카드가 추가되었습니다.');
+    }
+
+    function removeReceiptCard(id) {
+      const site = getCurrentSite();
+      site.receipts = site.receipts.filter((r) => r.id !== id);
+      saveState();
+      renderReceipts(site);
+      renderSettlement(site);
+    }
+
+    function updateReceipt(id, field, value) {
+      const site = getCurrentSite();
+      const r = site.receipts.find((item) => item.id === id);
+      if (!r) return;
+      r[field] = value;
+      saveState();
+      renderSettlement(site);
+    }
+
+    function clearReceiptImage(id) {
+      updateReceipt(id, 'image', '');
+      renderReceipts(getCurrentSite());
+    }
+
+    function readImageFile(file, cardId) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          updateReceipt(cardId, 'image', dataUrl);
+          renderReceipts(getCurrentSite());
+          showToast('영수증 사진이 첨부되었습니다.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleReceiptFile(event, cardId) {
+      const file = event.target.files?.[0];
+      if (file) readImageFile(file, cardId);
+    }
+
+    function handleReceiptDrop(event, cardId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('dragover');
+      const file = event.dataTransfer?.files?.[0];
+      if (file) readImageFile(file, cardId);
+    }
+
+    window.addEventListener('paste', (event) => {
+      if (state.activeTab !== 'receipts') return;
+      const items = event.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          const site = getCurrentSite();
+          const targetId = activePasteCardId || site.receipts?.[0]?.id;
+          if (file && targetId) {
+            readImageFile(file, targetId);
+            event.preventDefault();
+          }
+          break;
+        }
+      }
+    });
+
+    // ==================== 백업 / 내보내기 ====================
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `정산서_백업_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.sites) || parsed.sites.length === 0) {
+            showToast('올바른 백업 파일이 아닙니다.');
+            return;
+          }
+          state = parsed;
+          saveState();
+          renderAll();
+          showToast('백업 데이터가 복원되었습니다.');
+        } catch {
+          showToast('JSON 파싱 중 오류가 발생했습니다.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const site = getCurrentSite();
+      const receiptNotes = getReceiptNotesByTrade(site);
+      const rows = [
+        ['현장명', site.name, '작성일', site.date || ''],
+        ['공종', '계약_자재비', '계약_인건비', '추가금', '실공사_자재비', '실공사_인건비', '마진금액', '비고']
+      ];
+      let quoteTotal = 0;
+      let marginSum = 0;
+
+      TRADES.forEach((t) => {
+        const q = site.quote[t] || { mat: 0, lab: 0 };
+        const s = site.settlement[t] || { extra: 0, actualMat: 0, actualLab: 0, note: '' };
+        const cMat = parseNum(q.mat);
+        const cLab = parseNum(q.lab);
+        const extra = parseNum(s.extra);
+        const aMat = parseNum(s.actualMat);
+        const aLab = parseNum(s.actualLab);
+        const margin = (cMat + cLab + extra) - (aMat + aLab);
+        quoteTotal += cMat + cLab;
+        marginSum += margin;
+        const autoNote = (receiptNotes[t] || []).join(', ');
+        const note = autoNote ? `${autoNote}${s.note ? ' / ' + s.note : ''}` : (s.note || '');
+        rows.push([t, cMat, cLab, extra, aMat, aLab, margin, note]);
+      });
+
+      const overhead = calcOverhead(quoteTotal);
+      const discount = parseNum(site.discount);
+      const totalMargin = marginSum + overhead - discount;
+      const incentive7 = Math.round(totalMargin * 0.07);
+
+      rows.push(['공과잡비', overhead, 0, 0, 0, 0, overhead, '자동 산식']);
+      rows.push(['할인', -discount, 0, 0, 0, 0, -discount, '']);
+      rows.push(['총 마진금액', '', '', '', '', '', totalMargin, '']);
+      rows.push(['인센티브 (7%)', '', '', '', '', '', incentive7, '']);
+
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${site.name}_정산서.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV 파일이 다운로드되었습니다.');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // 초기 렌더
+    renderAll();
+  </script>
+</body>
+</html>
