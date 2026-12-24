@@ -4,21 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강과장 정산서</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --title-bg: #F5E1A4;
-      --title-txt: #4A3B18;
+      --title-txt: #2D2618;
       --header-bg: #FAF0CA;
-      --header-txt: #52421C;
+      --header-txt: #3A301B;
       --zebra-bg: #FFFDF2;
       --input-bg: #FFFDF5;
       --total-bg: #F7ECC2;
       --incentive-bg: #EEF4D4;
-      --incentive-txt: #3B4D1B;
+      --incentive-txt: #2E3D12;
       --border-soft: #EFE3B8;
       --border-accent: #D9B650;
       --border-green: #A7BC6A;
@@ -26,16 +24,18 @@
       --photo-border: #DFC983;
       --page-bg: #FCF8E8;
       --card-bg: #FFFFFF;
-      --text-main: #4A3B18;
-      --text-muted: #7C6834;
+      --text-main: #2D2618;
+      --text-muted: #5C4E30;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 16px;
-      font-family: "Noto Sans KR", "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-weight: 300;
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
       background: var(--page-bg);
       color: var(--text-main);
     }
@@ -60,9 +60,9 @@
     }
     .app-header h1 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
     .header-actions {
       display: flex;
@@ -75,10 +75,11 @@
       border: 1px solid var(--border-accent);
       background: #FFFFFF;
       color: var(--title-txt);
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 400;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       transition: background 0.15s;
     }
@@ -121,20 +122,25 @@
       gap: 8px;
     }
     .site-select {
-      padding: 6px 10px;
+      padding: 7px 12px;
       border: 1px solid var(--border-accent);
       border-radius: 7px;
       background: var(--input-bg);
-      font-size: 13px;
-      font-weight: 400;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text-main);
       min-width: 240px;
     }
     .site-name-input {
-      padding: 6px 10px;
+      padding: 7px 12px;
       border: 1px solid var(--border-soft);
       border-radius: 7px;
       background: var(--input-bg);
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text-main);
       min-width: 280px;
     }
 
@@ -145,13 +151,14 @@
       flex-wrap: wrap;
     }
     .tab-btn {
-      padding: 9px 18px;
+      padding: 10px 20px;
       border: 1px solid var(--border-soft);
       background: #F6ECC8;
-      color: #6B5828;
+      color: #5C4E30;
       border-radius: 9px 9px 0 0;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -206,13 +213,14 @@
     }
     .filter-chip input { margin: 0; }
     .filter-toggle-btn {
-      padding: 5px 12px;
+      padding: 6px 14px;
       border: 1px solid var(--border-accent);
       background: #FFFFFF;
       color: var(--title-txt);
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 400;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
@@ -223,47 +231,58 @@
       background: var(--title-bg);
       border-color: #D9B650;
       color: var(--title-txt);
-      font-weight: 500;
+      font-weight: 600;
     }
     .filter-count-badge {
       margin-left: auto;
-      font-size: 11.5px;
-      font-weight: 400;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-muted);
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
     }
     th, td {
       border: 1px solid var(--border-soft);
-      padding: 6px 8px;
+      padding: 7px 10px;
     }
     thead th {
       background: var(--header-bg);
       color: var(--header-txt);
-      font-weight: 500;
+      font-weight: 700;
       text-align: center;
       border-top: 2px solid var(--border-accent);
     }
     tbody tr:nth-child(even) { background: var(--zebra-bg); }
     td.center { text-align: center; }
-    td.right { text-align: right; font-variant-numeric: tabular-nums; }
+    td.right {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
     td.input-cell {
       background: var(--input-bg);
       padding: 3px 4px;
     }
     td.trade-name {
-      font-weight: 500;
+      font-weight: 600;
       text-align: center;
       white-space: nowrap;
     }
     td.bigo {
-      font-size: 11px;
-      color: #4A5568;
+      font-size: 12.5px;
+      color: #4A3F2B;
       text-align: left;
       min-width: 200px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     input.num-input {
       width: 100%;
@@ -271,9 +290,11 @@
       border: 1px solid transparent;
       background: transparent;
       text-align: right;
-      font-size: 12.5px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-main);
       font-family: inherit;
-      padding: 3px 4px;
+      padding: 4px 6px;
       font-variant-numeric: tabular-nums;
       outline: none;
     }
@@ -285,10 +306,11 @@
     tfoot td {
       background: var(--total-bg);
       color: var(--title-txt);
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 700;
       border-top: 2px solid var(--border-accent);
       border-bottom: 3px double var(--border-accent);
-      padding: 8px;
+      padding: 9px 10px;
     }
 
     .summary-box-wrap {
@@ -298,26 +320,28 @@
     }
     .summary-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       border-collapse: collapse;
     }
     .summary-box td {
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 14px;
     }
     .summary-box .lbl {
       background: var(--header-bg);
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       text-align: center;
       width: 42%;
     }
     .summary-box .val {
       text-align: right;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
     .summary-box .desc {
-      font-size: 11px;
+      font-size: 12.5px;
       color: var(--text-muted);
       width: 28%;
     }
@@ -325,19 +349,20 @@
       background: var(--incentive-bg);
       color: var(--incentive-txt);
       border: 2px solid var(--border-green);
-      font-weight: 500;
+      font-weight: 700;
     }
     .summary-box tr.incentive .val {
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 700;
     }
     .summary-box tr.site-incentive td {
       background: #FAF0CA;
-      color: #4A3B18;
+      color: var(--text-main);
       border: 2px solid #D9B650;
-      font-weight: 500;
+      font-weight: 600;
     }
     .summary-box tr.site-incentive .val {
-      font-size: 15px;
+      font-size: 16px;
       padding: 4px 6px;
     }
     .summary-box tr.site-incentive input.site-incentive-input {
@@ -347,10 +372,10 @@
       border-radius: 5px;
       text-align: right;
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 500;
-      color: #4A3B18;
-      padding: 4px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 5px 7px;
       font-variant-numeric: tabular-nums;
       outline: none;
     }
@@ -365,10 +390,10 @@
       border-radius: 5px;
       text-align: left;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 400;
-      color: #4A3B18;
-      padding: 4px 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      padding: 5px 7px;
       outline: none;
     }
     .summary-box tr.site-incentive input.site-incentive-note-input:focus {
@@ -453,9 +478,9 @@
     .receipt-card-header {
       background: var(--header-bg);
       color: var(--header-txt);
-      font-weight: 500;
-      font-size: 12.5px;
-      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -464,19 +489,20 @@
     .receipt-fields {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 13px;
     }
     .receipt-fields th {
       width: 34%;
       background: var(--zebra-bg);
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       text-align: center;
-      padding: 5px 6px;
+      padding: 6px 6px;
       border: 1px solid var(--border-soft);
     }
     .receipt-fields td {
       background: var(--input-bg);
-      padding: 2px 4px;
+      padding: 3px 5px;
       border: 1px solid var(--border-soft);
     }
     .receipt-fields select,
@@ -485,46 +511,15 @@
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 400;
+      color: var(--text-main);
       padding: 4px;
       outline: none;
     }
     .receipt-fields input.amt {
       text-align: right;
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-    }
-    .receipt-fields {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    .receipt-fields th {
-      width: 34%;
-      background: var(--zebra-bg);
-      font-weight: 700;
-      text-align: center;
-      padding: 5px 6px;
-      border: 1px solid var(--border-soft);
-    }
-    .receipt-fields td {
-      background: var(--input-bg);
-      padding: 2px 4px;
-      border: 1px solid var(--border-soft);
-    }
-    .receipt-fields select,
-    .receipt-fields input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      padding: 4px;
-      outline: none;
-    }
-    .receipt-fields input.amt {
-      text-align: right;
+      font-size: 13.5px;
       font-variant-numeric: tabular-nums;
       font-weight: 600;
     }
@@ -618,7 +613,7 @@
       border-bottom: 1px solid var(--border-accent);
     }
     .cal-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
     }
     .cal-nav {
@@ -655,8 +650,8 @@
     }
     .cal-weekdays div {
       text-align: center;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--header-txt);
       padding: 4px 0;
     }
@@ -670,8 +665,8 @@
       border-radius: 8px;
       border: 1px solid var(--border-soft);
       background: #FFFFFF;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-main);
       cursor: pointer;
       touch-action: none;
@@ -758,8 +753,8 @@
       border-radius: 4px;
     }
     .photo-placeholder {
-      font-size: 11px;
-      color: #7C6834;
+      font-size: 12.5px;
+      color: #5C4E30;
       line-height: 1.5;
     }
     .photo-remove {
@@ -1071,34 +1066,46 @@
       };
     }
 
-    function formatDateRanges(dates) {
-      if (!Array.isArray(dates) || dates.length === 0) return "";
+    function getDateRangeGroups(dates) {
+      if (!Array.isArray(dates) || dates.length === 0) return [];
       const unique = [...new Set(dates)].sort();
       const parsed = unique.map(parseIsoDateUTC).filter(Boolean);
-      if (parsed.length === 0) return unique.join(", ");
+      if (parsed.length === 0) {
+        return unique.map(u => ({ label: u, isos: [u] }));
+      }
 
       const groups = [];
       let start = parsed[0];
       let end = parsed[0];
+      let isos = [parsed[0].iso];
       const ONE_DAY_MS = 86400000;
 
       for (let i = 1; i < parsed.length; i++) {
         const cur = parsed[i];
         if (Math.round((cur.ms - end.ms) / ONE_DAY_MS) === 1) {
           end = cur;
+          isos.push(cur.iso);
         } else {
-          groups.push([start, end]);
+          groups.push({ start, end, isos });
           start = cur;
           end = cur;
+          isos = [cur.iso];
         }
       }
-      groups.push([start, end]);
+      groups.push({ start, end, isos });
 
-      return groups.map(([s, e]) => {
-        if (s.iso === e.iso) return `${s.m}월 ${s.d}일`;
-        if (s.y === e.y && s.m === e.m) return `${s.m}월 ${s.d}일~${e.d}일`;
-        return `${s.m}월 ${s.d}일~${e.m}월 ${e.d}일`;
-      }).join(", ");
+      return groups.map(({ start: s, end: e, isos: groupIsos }) => {
+        let label;
+        if (s.iso === e.iso) label = `${s.m}월 ${s.d}일`;
+        else if (s.y === e.y && s.m === e.m) label = `${s.m}월 ${s.d}일~${e.d}일`;
+        else if (s.y === e.y) label = `${s.m}월 ${s.d}일~${e.m}월 ${e.d}일`;
+        else label = `${s.iso}~${e.iso}`;
+        return { label, isos: groupIsos };
+      });
+    }
+
+    function formatDateRanges(dates) {
+      return getDateRangeGroups(dates).map(g => g.label).join(", ");
     }
 
     function formatReceiptDates(dates) {
@@ -1608,7 +1615,7 @@
       const grid = document.getElementById("receiptGrid");
       grid.innerHTML = site.receipts.map((raw, idx) => {
         const r = normalizeReceipt(raw);
-        const sortedDates = [...r.dates].sort();
+        const dateGroups = getDateRangeGroups(r.dates);
         const badge = r.costType === "자재비"
           ? `<span class="badge badge-mat">자재비</span>`
           : (r.costType === "인건비" ? `<span class="badge badge-lab">인건비</span>` : "");
@@ -1650,10 +1657,11 @@
                   <div class="date-picker-row no-print">
                     <button type="button" class="date-add-btn" style="width:100%; padding:4px 8px;" onclick="openCalendarModal(${idx})">📅 달력 선택</button>
                   </div>
-                  ${sortedDates.length > 0
-                    ? `<div class="date-chips">${sortedDates.map(d =>
-                        `<span class="date-chip">${escapeHtml(d)}<button type="button" class="no-print" title="일자 삭제" onclick="removeReceiptDate(${idx}, '${escapeHtml(d)}')">&times;</button></span>`
-                      ).join("")}</div>`
+                  ${dateGroups.length > 0
+                    ? `<div class="date-chips">${dateGroups.map(g => {
+                        const encoded = escapeHtml(g.isos.join(","));
+                        return `<span class="date-chip">${escapeHtml(g.label)}<button type="button" class="no-print" title="일자 삭제" onclick="removeReceiptDateRange(${idx}, '${encoded}')">&times;</button></span>`;
+                      }).join("")}</div>`
                     : `<div style="font-size:10.5px; color:#8A98A8; padding:2px 4px;">선택된 일자 없음</div>`}
                 </td>
               </tr>
@@ -1732,27 +1740,33 @@
       renderSettle();
     }
 
-    // ---- 드래그 작업일자 선택 달력 모달 로직 ----
-    const calState = {
-      receiptIdx: -1,
+    function removeReceiptDateRange(idx, csvDates) {
+      const toRemove = new Set(String(csvDates || "").split(",").filter(Boolean));
+      const r = normalizeReceipt(getSite().receipts[idx]);
+      r.dates = r.dates.filter(d => !toRemove.has(d));
+      saveState();
+      renderReceipts();
+      renderSettle();
+    }
+
+    // 달력 모달 상태 및 제어 함수
+    let calState = {
+      idx: 0,
       year: new Date().getFullYear(),
-      month: new Date().getMonth(), // 0-11
-      selected: new Set(),
-      dragging: false,
-      dragMode: "add", // "add" | "rem"
-      dragStartIso: "",
-      dragEndIso: ""
+      month: new Date().getMonth(),
+      selected: new Set()
     };
 
-    function pad2(n) { return String(n).padStart(2, "0"); }
-    function toIso(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
+    function toIsoDate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
 
     function openCalendarModal(idx) {
       const r = normalizeReceipt(getSite().receipts[idx]);
-      calState.receiptIdx = idx;
+      calState.idx = idx;
       calState.selected = new Set(r.dates || []);
       if (r.dates && r.dates.length > 0) {
-        const first = parseIsoDateUTC([...r.dates].sort()[0]);
+        const first = parseIsoDateUTC(r.dates[0]);
         if (first) {
           calState.year = first.y;
           calState.month = first.m - 1;
@@ -1762,187 +1776,78 @@
         calState.year = now.getFullYear();
         calState.month = now.getMonth();
       }
-      calState.dragging = false;
-      calState.dragStartIso = "";
-      calState.dragEndIso = "";
-      renderCalendarModal();
+      renderCalendar();
       document.getElementById("calOverlay").classList.add("open");
     }
 
     function closeCalendarModal() {
-      calState.dragging = false;
       document.getElementById("calOverlay").classList.remove("open");
     }
 
     function shiftCalendarMonth(delta) {
-      const d = new Date(calState.year, calState.month + delta, 1);
-      calState.year = d.getFullYear();
-      calState.month = d.getMonth();
-      renderCalendarModal();
+      const dt = new Date(calState.year, calState.month + delta, 1);
+      calState.year = dt.getFullYear();
+      calState.month = dt.getMonth();
+      renderCalendar();
     }
 
     function goCalendarToday() {
       const now = new Date();
       calState.year = now.getFullYear();
       calState.month = now.getMonth();
-      renderCalendarModal();
+      renderCalendar();
+    }
+
+    function toggleCalendarDate(iso) {
+      if (calState.selected.has(iso)) {
+        calState.selected.delete(iso);
+      } else {
+        calState.selected.add(iso);
+      }
+      renderCalendar();
     }
 
     function clearCalendarSelection() {
       calState.selected.clear();
-      renderCalendarModal();
+      renderCalendar();
     }
 
     function applyCalendarSelection() {
-      if (calState.receiptIdx >= 0) {
-        const r = normalizeReceipt(getSite().receipts[calState.receiptIdx]);
-        r.dates = [...calState.selected].sort();
-        saveState();
-        renderReceipts();
-        renderSettle();
-      }
+      const r = normalizeReceipt(getSite().receipts[calState.idx]);
+      r.dates = [...calState.selected].sort();
+      saveState();
+      renderReceipts();
+      renderSettle();
       closeCalendarModal();
     }
 
-    function getDragRangeSet() {
-      const set = new Set();
-      if (!calState.dragging || !calState.dragStartIso || !calState.dragEndIso) return set;
-      const a = parseIsoDateUTC(calState.dragStartIso);
-      const b = parseIsoDateUTC(calState.dragEndIso);
-      if (!a || !b) return set;
-      const minMs = Math.min(a.ms, b.ms);
-      const maxMs = Math.max(a.ms, b.ms);
-      const ONE_DAY_MS = 86400000;
-      for (let ms = minMs; ms <= maxMs; ms += ONE_DAY_MS) {
-        const dt = new Date(ms);
-        set.add(toIso(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
-      }
-      return set;
-    }
+    function renderCalendar() {
+      const { year, month, selected } = calState;
+      document.getElementById("calTitle").textContent = `${year}년 ${month + 1}월`;
 
-    function updateCalendarPreview() {
-      const merged = new Set(calState.selected);
-      if (calState.dragging) {
-        const range = getDragRangeSet();
-        range.forEach(iso => {
-          if (calState.dragMode === "add") merged.add(iso);
-          else merged.delete(iso);
-        });
-      }
-      const arr = [...merged].sort();
-      const text = arr.length > 0 ? formatDateRanges(arr) : "없음";
-      document.getElementById("calPreviewText").textContent = text;
-    }
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const now = new Date();
+      const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
 
-    function renderCalendarModal() {
-      document.getElementById("calTitle").textContent = `${calState.year}년 ${calState.month + 1}월`;
-      const container = document.getElementById("calDays");
-      const firstDay = new Date(calState.year, calState.month, 1).getDay();
-      const lastDate = new Date(calState.year, calState.month + 1, 0).getDate();
-      const todayIso = toIso(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-      const rangeSet = getDragRangeSet();
-
-      let html = "";
+      const cells = [];
       for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
+        cells.push(`<div class="cal-day empty"></div>`);
       }
       for (let d = 1; d <= lastDate; d++) {
-        const iso = toIso(calState.year, calState.month, d);
+        const iso = toIsoDate(year, month, d);
         const dow = (firstDay + d - 1) % 7;
         const classes = ["cal-day"];
         if (dow === 0) classes.push("sun");
         if (dow === 6) classes.push("sat");
         if (iso === todayIso) classes.push("today");
-        if (calState.selected.has(iso)) classes.push("selected");
-        if (rangeSet.has(iso)) {
-          classes.push(calState.dragMode === "add" ? "preview-add" : "preview-rem");
-        }
-        html += `<div class="${classes.join(" ")}" data-iso="${iso}">${d}</div>`;
+        if (selected.has(iso)) classes.push("selected");
+        cells.push(`<div class="${classes.join(" ")}" onclick="toggleCalendarDate('${iso}')">${d}</div>`);
       }
-      container.innerHTML = html;
-      updateCalendarPreview();
-    }
 
-    function finishCalendarDrag() {
-      if (!calState.dragging) return;
-      const range = getDragRangeSet();
-      range.forEach(iso => {
-        if (calState.dragMode === "add") calState.selected.add(iso);
-        else calState.selected.delete(iso);
-      });
-      calState.dragging = false;
-      calState.dragStartIso = "";
-      calState.dragEndIso = "";
-      renderCalendarModal();
-    }
-
-    (function bindCalendarDragEvents() {
-      const container = document.getElementById("calDays");
-      container.addEventListener("mousedown", (e) => {
-        const cell = e.target.closest(".cal-day[data-iso]");
-        if (!cell) return;
-        e.preventDefault();
-        const iso = cell.getAttribute("data-iso");
-        calState.dragging = true;
-        calState.dragMode = calState.selected.has(iso) ? "rem" : "add";
-        calState.dragStartIso = iso;
-        calState.dragEndIso = iso;
-        renderCalendarModal();
-      });
-      container.addEventListener("mouseenter", (e) => {
-        if (!calState.dragging) return;
-        const cell = e.target.closest(".cal-day[data-iso]");
-        if (!cell) return;
-        const iso = cell.getAttribute("data-iso");
-        if (iso !== calState.dragEndIso) {
-          calState.dragEndIso = iso;
-          renderCalendarModal();
-        }
-      }, true);
-      window.addEventListener("mouseup", finishCalendarDrag);
-
-      container.addEventListener("touchstart", (e) => {
-        const touch = e.touches[0];
-        const cell = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".cal-day[data-iso]");
-        if (!cell) return;
-        e.preventDefault();
-        const iso = cell.getAttribute("data-iso");
-        calState.dragging = true;
-        calState.dragMode = calState.selected.has(iso) ? "rem" : "add";
-        calState.dragStartIso = iso;
-        calState.dragEndIso = iso;
-        renderCalendarModal();
-      }, { passive: false });
-      container.addEventListener("touchmove", (e) => {
-        if (!calState.dragging) return;
-        const touch = e.touches[0];
-        const cell = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".cal-day[data-iso]");
-        if (!cell) return;
-        e.preventDefault();
-        const iso = cell.getAttribute("data-iso");
-        if (iso !== calState.dragEndIso) {
-          calState.dragEndIso = iso;
-          renderCalendarModal();
-        }
-      }, { passive: false });
-      window.addEventListener("touchend", finishCalendarDrag);
-    })();
-
-    function addReceiptCard() {
-      const list = getSite().receipts;
-      list.push({ id: Date.now(), trade: "", costType: "", worker: "", dates: [], info: "", amount: 0, amountFormula: "", image: "" });
-      saveState();
-      renderReceipts();
-      showToast("영수증 카드를 추가했습니다.");
-    }
-
-    function removeReceiptCard(idx) {
-      const list = getSite().receipts;
-      if (list.length <= 1) return;
-      list.splice(idx, 1);
-      saveState();
-      renderReceipts();
-      renderSettle();
+      document.getElementById("calDays").innerHTML = cells.join("");
+      const sorted = [...selected].sort();
+      document.getElementById("calPreviewText").textContent = sorted.length > 0 ? formatDateRanges(sorted) : "없음";
     }
 
     function triggerPhoto(idx) {
