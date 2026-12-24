@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강과장 정산서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -31,7 +34,8 @@
     body {
       margin: 0;
       padding: 16px;
-      font-family: "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Noto Sans KR", "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 300;
       background: var(--page-bg);
       color: var(--text-main);
     }
@@ -57,12 +61,8 @@
     .app-header h1 {
       margin: 0;
       font-size: 20px;
-      font-weight: 700;
-    }
-    .app-header .sub {
-      font-size: 12px;
-      color: #6B5828;
-      margin-top: 4px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
     .header-actions {
       display: flex;
@@ -78,7 +78,7 @@
       padding: 7px 12px;
       border-radius: 8px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 400;
       cursor: pointer;
       transition: background 0.15s;
     }
@@ -126,7 +126,7 @@
       border-radius: 7px;
       background: var(--input-bg);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 400;
       min-width: 240px;
     }
     .site-name-input {
@@ -151,7 +151,7 @@
       color: #6B5828;
       border-radius: 9px 9px 0 0;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -212,7 +212,7 @@
       color: var(--title-txt);
       border-radius: 8px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 400;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
@@ -223,12 +223,12 @@
       background: var(--title-bg);
       border-color: #D9B650;
       color: var(--title-txt);
-      font-weight: 700;
+      font-weight: 500;
     }
     .filter-count-badge {
       margin-left: auto;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--text-muted);
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -242,7 +242,7 @@
     thead th {
       background: var(--header-bg);
       color: var(--header-txt);
-      font-weight: 700;
+      font-weight: 500;
       text-align: center;
       border-top: 2px solid var(--border-accent);
     }
@@ -254,7 +254,7 @@
       padding: 3px 4px;
     }
     td.trade-name {
-      font-weight: 700;
+      font-weight: 500;
       text-align: center;
       white-space: nowrap;
     }
@@ -285,7 +285,7 @@
     tfoot td {
       background: var(--total-bg);
       color: var(--title-txt);
-      font-weight: 700;
+      font-weight: 500;
       border-top: 2px solid var(--border-accent);
       border-bottom: 3px double var(--border-accent);
       padding: 8px;
@@ -307,13 +307,13 @@
     }
     .summary-box .lbl {
       background: var(--header-bg);
-      font-weight: 700;
+      font-weight: 500;
       text-align: center;
       width: 42%;
     }
     .summary-box .val {
       text-align: right;
-      font-weight: 700;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
     .summary-box .desc {
@@ -325,7 +325,7 @@
       background: var(--incentive-bg);
       color: var(--incentive-txt);
       border: 2px solid var(--border-green);
-      font-weight: 700;
+      font-weight: 500;
     }
     .summary-box tr.incentive .val {
       font-size: 15px;
@@ -334,7 +334,7 @@
       background: #FAF0CA;
       color: #4A3B18;
       border: 2px solid #D9B650;
-      font-weight: 700;
+      font-weight: 500;
     }
     .summary-box tr.site-incentive .val {
       font-size: 15px;
@@ -348,7 +348,7 @@
       text-align: right;
       font-family: inherit;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 500;
       color: #4A3B18;
       padding: 4px 6px;
       font-variant-numeric: tabular-nums;
@@ -366,7 +366,7 @@
       text-align: left;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 400;
       color: #4A3B18;
       padding: 4px 6px;
       outline: none;
@@ -453,13 +453,47 @@
     .receipt-card-header {
       background: var(--header-bg);
       color: var(--header-txt);
-      font-weight: 700;
+      font-weight: 500;
       font-size: 12.5px;
       padding: 7px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-soft);
+    }
+    .receipt-fields {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .receipt-fields th {
+      width: 34%;
+      background: var(--zebra-bg);
+      font-weight: 500;
+      text-align: center;
+      padding: 5px 6px;
+      border: 1px solid var(--border-soft);
+    }
+    .receipt-fields td {
+      background: var(--input-bg);
+      padding: 2px 4px;
+      border: 1px solid var(--border-soft);
+    }
+    .receipt-fields select,
+    .receipt-fields input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 400;
+      padding: 4px;
+      outline: none;
+    }
+    .receipt-fields input.amt {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
     }
     .receipt-fields {
       width: 100%;
@@ -790,7 +824,6 @@
     <header class="app-header">
       <div>
         <h1>강과장 정산서</h1>
-        <div class="sub"></div>
       </div>
       <div class="header-actions no-print">
         <button class="btn btn-primary" onclick="exportJSON()">JSON 백업 저장</button>
