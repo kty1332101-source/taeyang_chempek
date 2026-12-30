@@ -1502,6 +1502,47 @@
       renderSettle();
     }
 
+    function updateExtra(trade, val) {
+      const site = getSite();
+      if (!site.extra) site.extra = {};
+      site.extra[trade] = parseNum(val);
+      saveState();
+      renderSettle();
+    }
+
+    function addReceiptCard() {
+      const site = getSite();
+      if (!Array.isArray(site.receipts)) site.receipts = [];
+      const nextId = site.receipts.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
+      site.receipts.push({
+        id: nextId,
+        trade: "",
+        costType: "",
+        worker: "",
+        dates: [],
+        info: "",
+        amount: 0,
+        amountFormula: "",
+        image: ""
+      });
+      saveState();
+      renderReceipts();
+      showToast(`영수증 #${site.receipts.length} 카드가 추가되었습니다.`);
+    }
+
+    function removeReceiptCard(idx) {
+      const site = getSite();
+      if (!Array.isArray(site.receipts) || site.receipts.length <= 1) {
+        showToast("최소 1개의 영수증 카드는 유지해야 합니다.");
+        return;
+      }
+      site.receipts.splice(idx, 1);
+      saveState();
+      renderReceipts();
+      renderSettle();
+      showToast("영수증 카드를 삭제했습니다.");
+    }
+
     function renderEstimateInput() {
       const site = getSite();
       let sumMat = 0, sumLab = 0;
@@ -1977,7 +2018,10 @@
       let updatedCount = 0;
 
       for (const site of incomingSites) {
-        if (!site || !site.id) continue;
+        if (!site) continue;
+        if (!site.id) {
+          site.id = "site_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        }
         if (siteMap.has(site.id)) {
           siteMap.set(site.id, site);
           updatedCount++;
