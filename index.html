@@ -848,6 +848,7 @@
       <button class="tab-btn active" onclick="switchTab('settle', this)">1. 정산서</button>
       <button class="tab-btn" onclick="switchTab('input', this)">2. 견적서_입력</button>
       <button class="tab-btn" onclick="switchTab('receipt', this)">3. 영수증_사진첨부</button>
+      <button class="tab-btn" onclick="switchTab('payment', this)">4. 계약_입금관리</button>
     </div>
 
     <!-- 1. 정산서 -->
@@ -962,6 +963,54 @@
       </div>
       <div id="receiptGrid" class="receipt-grid"></div>
     </section>
+
+    <!-- 4. 계약_입금관리 -->
+    <section id="panel-payment" class="panel">
+      <div class="note no-print">계약금, 중도금, 잔금 및 추가금 입금 내역을 관리합니다. 총 계약금액은 1. 정산서의 계약금(자재비+인건비) 및 추가금 합계와 자동 연동됩니다.</div>
+
+      <div class="summary-box-wrap" style="justify-content:flex-start; margin-top:0; margin-bottom:14px;">
+        <table class="summary-box" style="max-width:100%;">
+          <tr>
+            <td class="lbl" style="width:16%;">총 계약금액</td>
+            <td class="val" id="payTotalContract" style="width:17%;">0</td>
+            <td class="lbl" style="width:16%;">총 입금액</td>
+            <td class="val" id="payTotalPaid" style="width:17%; color:#2E3D12;">0</td>
+            <td class="lbl" style="width:16%;">미수금 (잔액)</td>
+            <td class="val" id="payTotalRemain" style="width:18%; color:#9B2C2C;">0</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <strong style="font-size:13.5px;">입금 일정 및 수금 내역</strong>
+        <button class="btn btn-primary no-print" onclick="addPaymentRow()">+ 입금 항목 추가</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">구분</th>
+              <th style="width:130px;">약정일</th>
+              <th style="width:130px;">입금일</th>
+              <th style="width:140px;">입금금액 (원)</th>
+              <th style="width:110px;">상태</th>
+              <th style="width:120px;">결제수단</th>
+              <th>비고 (입금자명 등)</th>
+              <th class="no-print" style="width:64px;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="paymentBody"></tbody>
+          <tfoot>
+            <tr>
+              <td class="center" colspan="3">입금 합계</td>
+              <td class="right" id="payFootSum">0</td>
+              <td colspan="4"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
   </div>
 
   <div id="toast" class="modal-toast"></div>
@@ -1036,6 +1085,21 @@
         amountFormula: "",
         image: ""
       }));
+    }
+
+    function makeDefaultPayments() {
+      return [
+        { id: 1, stage: "계약금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" },
+        { id: 2, stage: "중도금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" },
+        { id: 3, stage: "잔금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" }
+      ];
+    }
+
+    function ensurePayments(site) {
+      if (!Array.isArray(site.payments)) {
+        site.payments = makeDefaultPayments();
+      }
+      return site.payments;
     }
 
     function normalizeReceipt(r) {
@@ -1140,7 +1204,8 @@
         fieldIncentive: null,
         fieldIncentiveFormula: "",
         siteIncentiveNote: "",
-        receipts: makeEmptyReceipts(15)
+        receipts: makeEmptyReceipts(15),
+        payments: makeDefaultPayments()
       };
     }
 
@@ -1321,6 +1386,7 @@
       btn.classList.add("active");
       document.getElementById("panel-" + tab).classList.add("active");
       if (tab === "settle") renderSettle();
+      if (tab === "payment") renderPayments();
     }
     function renderFilterBar(shownCount, totalCount) {
       const site = getSite();
@@ -2102,9 +2168,131 @@
       XLSX.utils.book_append_sheet(wb, ws1, "정산서");
       XLSX.utils.book_append_sheet(wb, ws2, "견적서_입력");
       XLSX.utils.book_append_sheet(wb, ws3, "영수증_사진첨부");
+      const paymentRows = [["구분", "약정일", "입금일", "입금금액(원)", "상태", "결제수단", "비고"]];
+      ensurePayments(site).forEach(p => {
+        paymentRows.push([p.stage, p.dueDate || "", p.paidDate || "", Number(p.amount) || 0, p.status || "미입금", p.method || "", p.memo || ""]);
+      });
+      const ws4 = XLSX.utils.aoa_to_sheet(paymentRows);
+      XLSX.utils.book_append_sheet(wb, ws4, "계약_입금관리");
       const safeName = site.name.replace(/[\\/:*?"<>|]/g, "_");
       XLSX.writeFile(wb, `자동_정산서_${safeName}_v12.xlsx`);
       showToast("엑셀 파일을 내보냈습니다.");
+    }
+
+
+    function getSiteTotalContractAmount(site) {
+      let totalEstimate = 0;
+      ESTIMATE_TRADES.forEach(t => {
+        totalEstimate += (Number(site.estimate[t]?.mat) || 0) + (Number(site.estimate[t]?.lab) || 0);
+      });
+      const overhead = calcOverhead(totalEstimate);
+      let total = 0;
+      ALL_TRADES.forEach(t => {
+        let cm = 0, cl = 0;
+        if (t === "공과잡비") { cm = overhead; cl = 0; }
+        else if (t === "할인") { cm = Number(site.discount?.mat) || 0; cl = Number(site.discount?.lab) || 0; }
+        else { cm = Number(site.estimate[t]?.mat) || 0; cl = Number(site.estimate[t]?.lab) || 0; }
+        const ex = Number(site.extra?.[t]) || 0;
+        total += cm + cl + ex;
+      });
+      return total;
+    }
+
+    function renderPayments() {
+      const site = getSite();
+      const payments = ensurePayments(site);
+      const totalContract = getSiteTotalContractAmount(site);
+      let totalPaid = 0;
+      payments.forEach(p => {
+        if (p.status === "입금완료" || (Number(p.amount) > 0 && p.paidDate)) {
+          totalPaid += Number(p.amount) || 0;
+        }
+      });
+      const remain = totalContract - totalPaid;
+
+      const tcEl = document.getElementById("payTotalContract");
+      const tpEl = document.getElementById("payTotalPaid");
+      const trEl = document.getElementById("payTotalRemain");
+      if (tcEl) tcEl.textContent = fmtZero(totalContract);
+      if (tpEl) tpEl.textContent = fmtZero(totalPaid);
+      if (trEl) trEl.textContent = fmtZero(remain);
+
+      const body = document.getElementById("paymentBody");
+      if (!body) return;
+      let sumAll = 0;
+      body.innerHTML = payments.map((p, idx) => {
+        const amt = Number(p.amount) || 0;
+        sumAll += amt;
+        return `
+          <tr>
+            <td class="input-cell">
+              <select style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13px; padding:4px;" onchange="updatePayment(${idx}, 'stage', this.value)">
+                ${["계약금","중도금","잔금","추가금","기타"].map(s => `<option value="${s}" ${p.stage === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </td>
+            <td class="input-cell">
+              <input type="date" value="${escapeHtml(p.dueDate || "")}" style="width:100%; border:none; background:transparent; font-family:inherit; font-size:12.5px; padding:4px;" onchange="updatePayment(${idx}, 'dueDate', this.value)" />
+            </td>
+            <td class="input-cell">
+              <input type="date" value="${escapeHtml(p.paidDate || "")}" style="width:100%; border:none; background:transparent; font-family:inherit; font-size:12.5px; padding:4px;" onchange="updatePayment(${idx}, 'paidDate', this.value)" />
+            </td>
+            <td class="input-cell">
+              <input class="num-input" type="text" value="${amt ? amt.toLocaleString("ko-KR") : ""}" placeholder="0" onblur="updatePayment(${idx}, 'amount', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />
+            </td>
+            <td class="input-cell">
+              <select style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13px; padding:4px; font-weight:600; color:${p.status === '입금완료' ? '#2E3D12' : '#9B2C2C'};" onchange="updatePayment(${idx}, 'status', this.value)">
+                <option value="미입금" ${p.status !== "입금완료" ? "selected" : ""}>미입금</option>
+                <option value="입금완료" ${p.status === "입금완료" ? "selected" : ""}>입금완료</option>
+              </select>
+            </td>
+            <td class="input-cell">
+              <select style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13px; padding:4px;" onchange="updatePayment(${idx}, 'method', this.value)">
+                ${["계좌이체","카드","현금","세금계산서","기타"].map(m => `<option value="${m}" ${p.method === m ? "selected" : ""}>${m}</option>`).join("")}
+              </select>
+            </td>
+            <td class="input-cell">
+              <input type="text" value="${escapeHtml(p.memo || "")}" placeholder="입금자명/메모" style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13px; padding:4px;" onchange="updatePayment(${idx}, 'memo', this.value)" />
+            </td>
+            <td class="center no-print">
+              <button class="btn-danger" style="border:1px solid #E2B4B4; border-radius:4px; font-size:11px; padding:2px 7px; cursor:pointer;" onclick="removePaymentRow(${idx})">삭제</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      const footSum = document.getElementById("payFootSum");
+      if (footSum) footSum.textContent = fmtZero(sumAll);
+    }
+
+    function updatePayment(idx, field, val) {
+      const payments = ensurePayments(getSite());
+      if (!payments[idx]) return;
+      if (field === "amount") {
+        payments[idx].amount = parseNum(val);
+      } else {
+        payments[idx][field] = val;
+        if (field === "paidDate" && val && payments[idx].status !== "입금완료") {
+          payments[idx].status = "입금완료";
+        }
+      }
+      saveState();
+      renderPayments();
+    }
+
+    function addPaymentRow() {
+      const payments = ensurePayments(getSite());
+      const nextId = payments.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
+      payments.push({ id: nextId, stage: "추가금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" });
+      saveState();
+      renderPayments();
+      showToast("입금 항목이 추가되었습니다.");
+    }
+
+    function removePaymentRow(idx) {
+      const payments = ensurePayments(getSite());
+      payments.splice(idx, 1);
+      saveState();
+      renderPayments();
+      showToast("입금 항목을 삭제했습니다.");
     }
 
     function renderAll() {
@@ -2113,6 +2301,7 @@
       renderEstimateInput();
       renderReceipts();
       renderSettle();
+      renderPayments();
     }
 
     loadState();
