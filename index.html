@@ -1950,30 +1950,62 @@
     }
 
     function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.sites) && parsed.sites.length > 0) {
-            state = parsed;
-            if (!state.sites.some(s => s.id === state.activeSiteId)) {
-              state.activeSiteId = state.sites[0].id;
-            }
-            saveState();
-            renderAll();
-            showToast("JSON 백업을 불러왔습니다.");
-          } else {
-            showToast("올바른 정산서 JSON 파일이 아닙니다.");
-          }
-        } catch (err) {
-          showToast("JSON 파일 읽기에 실패했습니다.");
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const incomingSites = Array.isArray(parsed?.sites)
+        ? parsed.sites
+        : Array.isArray(parsed)
+          ? parsed
+          : null;
+
+      if (!incomingSites || incomingSites.length === 0) {
+        showToast("올바른 정산서 JSON 파일이 아닙니다.");
+        return;
+      }
+
+      // 기존 state가 있으면 병합(추가/갱신), 없으면 초기화
+      if (!state || !Array.isArray(state.sites)) {
+        state = { sites: [], activeSiteId: incomingSites[0].id };
+      }
+
+      const siteMap = new Map(state.sites.map(s => [s.id, s]));
+      let addedCount = 0;
+      let updatedCount = 0;
+
+      for (const site of incomingSites) {
+        if (!site || !site.id) continue;
+        if (siteMap.has(site.id)) {
+          siteMap.set(site.id, site);
+          updatedCount++;
+        } else {
+          siteMap.set(site.id, site);
+          addedCount++;
         }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
+      }
+
+      state.sites = Array.from(siteMap.values());
+
+      // 새로 추가된 현장이 있으면 그쪽으로 선택하거나, 기존 활성 현장 유지
+      if (parsed.activeSiteId && siteMap.has(parsed.activeSiteId)) {
+        state.activeSiteId = parsed.activeSiteId;
+      } else if (!siteMap.has(state.activeSiteId)) {
+        state.activeSiteId = state.sites[0].id;
+      }
+
+      saveState();
+      renderAll();
+      showToast(`불러오기 완료 (추가 ${addedCount}건, 갱신 ${updatedCount}건)`);
+    } catch (err) {
+      showToast("JSON 파일 읽기에 실패했습니다.");
     }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
 
     function exportXLSX() {
       const site = getSite();
