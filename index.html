@@ -34,16 +34,12 @@
       padding: 16px;
       font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       font-size: 14px;
-      font-weight: 400;
       line-height: 1.5;
       background: var(--page-bg);
       color: var(--text-main);
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1280px; margin: 0 auto; }
 
     .app-header {
       background: var(--title-bg);
@@ -58,18 +54,8 @@
       gap: 12px;
       margin-bottom: 14px;
     }
-    .app-header h1 {
-      margin: 0;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .app-header h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -0.3px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .btn {
       border: 1px solid var(--border-accent);
@@ -84,23 +70,11 @@
       transition: background 0.15s;
     }
     .btn:hover { background: var(--header-bg); }
-    .btn-primary {
-      background: #FAF0CA;
-      border-color: #D9B650;
-      color: #4A3B18;
-    }
+    .btn-primary { background: #FAF0CA; border-color: #D9B650; color: #4A3B18; }
     .btn-primary:hover { background: #F5E1A4; }
-    .btn-green {
-      background: var(--incentive-bg);
-      border-color: var(--border-green);
-      color: var(--incentive-txt);
-    }
+    .btn-green { background: var(--incentive-bg); border-color: var(--border-green); color: var(--incentive-txt); }
     .btn-green:hover { background: #E3ECC0; }
-    .btn-danger {
-      background: #FDF2F2;
-      border-color: #E2B4B4;
-      color: #9B2C2C;
-    }
+    .btn-danger { background: #FDF2F2; border-color: #E2B4B4; color: #9B2C2C; }
     .btn-danger:hover { background: #FBE4E4; }
 
     .site-bar {
@@ -115,22 +89,16 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .site-bar-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .site-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 240px; }
     .site-select {
       padding: 7px 12px;
       border: 1px solid var(--border-accent);
       border-radius: 7px;
       background: var(--input-bg);
       font-size: 14px;
-      font-weight: 500;
       font-family: inherit;
       color: var(--text-main);
-      min-width: 240px;
+      min-width: 220px;
     }
     .site-name-input {
       padding: 7px 12px;
@@ -138,18 +106,13 @@
       border-radius: 7px;
       background: var(--input-bg);
       font-size: 14px;
-      font-weight: 500;
       font-family: inherit;
       color: var(--text-main);
-      min-width: 280px;
+      min-width: 240px;
+      flex: 1;
     }
 
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn {
       padding: 10px 20px;
       border: 1px solid var(--border-soft);
@@ -179,7 +142,7 @@
     .panel.active { display: block; }
 
     .note {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       margin: 0 0 12px 0;
       background: var(--zebra-bg);
@@ -199,19 +162,6 @@
       border: 1px solid var(--border-soft);
       border-radius: 8px;
     }
-    .filter-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      padding: 3px 8px;
-      border-radius: 14px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .filter-chip input { margin: 0; }
     .filter-toggle-btn {
       padding: 6px 14px;
       border: 1px solid var(--border-accent);
@@ -222,37 +172,21 @@
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .filter-toggle-btn:hover {
-      background: var(--header-bg);
-    }
-    .filter-toggle-btn.active {
-      background: var(--title-bg);
-      border-color: #D9B650;
-      color: var(--title-txt);
-      font-weight: 600;
-    }
+    .filter-toggle-btn.active { background: var(--title-bg); font-weight: 600; }
     .filter-count-badge {
       margin-left: auto;
       font-size: 13px;
-      font-weight: 500;
       color: var(--text-muted);
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
       padding: 4px 12px;
       border-radius: 12px;
     }
+
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    th, td {
-      border: 1px solid var(--border-soft);
-      padding: 7px 10px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border-soft); padding: 7px 10px; }
     thead th {
       background: var(--header-bg);
       color: var(--header-txt);
@@ -262,28 +196,11 @@
     }
     tbody tr:nth-child(even) { background: var(--zebra-bg); }
     td.center { text-align: center; }
-    td.right {
-      text-align: right;
-      font-size: 13.5px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
-    td.input-cell {
-      background: var(--input-bg);
-      padding: 3px 4px;
-    }
-    td.trade-name {
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-    }
-    td.bigo {
-      font-size: 12.5px;
-      color: #4A3F2B;
-      text-align: left;
-      min-width: 200px;
-      line-height: 1.45;
-    }
+    td.right { text-align: right; font-variant-numeric: tabular-nums; }
+    td.input-cell { background: var(--input-bg); padding: 3px 4px; }
+    td.trade-name { font-weight: 600; text-align: center; white-space: nowrap; }
+    td.bigo { font-size: 12.5px; color: #4A3F2B; text-align: left; min-width: 200px; }
+
     input.num-input {
       width: 100%;
       min-width: 88px;
@@ -291,68 +208,32 @@
       background: transparent;
       text-align: right;
       font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-main);
       font-family: inherit;
       padding: 4px 6px;
       font-variant-numeric: tabular-nums;
       outline: none;
     }
-    input.num-input:focus {
-      border-color: var(--border-accent);
-      background: #FFFFFF;
-      border-radius: 4px;
-    }
+    input.num-input:focus { border-color: var(--border-accent); background: #FFFFFF; border-radius: 4px; }
+
     tfoot td {
       background: var(--total-bg);
       color: var(--title-txt);
-      font-size: 14px;
       font-weight: 700;
       border-top: 2px solid var(--border-accent);
       border-bottom: 3px double var(--border-accent);
       padding: 9px 10px;
     }
 
-    .summary-box-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 14px;
-    }
-    .summary-box {
-      width: 100%;
-      max-width: 460px;
-      border-collapse: collapse;
-    }
-    .summary-box td {
-      padding: 9px 12px;
-      font-size: 14px;
-    }
-    .summary-box .lbl {
-      background: var(--header-bg);
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-      width: 42%;
-    }
-    .summary-box .val {
-      text-align: right;
-      font-size: 14px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .summary-box .desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      width: 28%;
-    }
+    .summary-box-wrap { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .summary-box { width: 100%; max-width: 480px; border-collapse: collapse; }
+    .summary-box td { padding: 9px 12px; font-size: 14px; }
+    .summary-box .lbl { background: var(--header-bg); font-weight: 600; text-align: center; width: 40%; }
+    .summary-box .val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .summary-box .desc { font-size: 12.5px; color: var(--text-muted); width: 30%; }
     .summary-box tr.incentive td {
       background: var(--incentive-bg);
       color: var(--incentive-txt);
       border: 2px solid var(--border-green);
-      font-weight: 700;
-    }
-    .summary-box tr.incentive .val {
-      font-size: 16px;
       font-weight: 700;
     }
     .summary-box tr.site-incentive td {
@@ -361,113 +242,40 @@
       border: 2px solid #D9B650;
       font-weight: 600;
     }
-    .summary-box tr.site-incentive .val {
-      font-size: 16px;
-      padding: 4px 6px;
-    }
-    .summary-box tr.site-incentive input.site-incentive-input {
+    .site-incentive-input, .site-incentive-note-input {
       width: 100%;
       border: 1px solid #DFC983;
       background: #FFFDF5;
       border-radius: 5px;
-      text-align: right;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      padding: 5px 7px;
-      font-variant-numeric: tabular-nums;
-      outline: none;
-    }
-    .summary-box tr.site-incentive input.site-incentive-input:focus {
-      background: #FFFFFF;
-      border-color: #C9A23C;
-    }
-    .summary-box tr.site-incentive input.site-incentive-note-input {
-      width: 100%;
-      border: 1px solid #DFC983;
-      background: #FFFDF5;
-      border-radius: 5px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-main);
+      font-size: 13px;
       padding: 5px 7px;
       outline: none;
     }
-    .summary-box tr.site-incentive input.site-incentive-note-input:focus {
-      background: #FFFFFF;
-      border-color: #C9A23C;
-    }
-    .summary-box tr.site-incentive .val {
-      font-size: 15px;
-      padding: 4px 6px;
-    }
-    .summary-box tr.site-incentive input.site-incentive-input {
-      width: 100%;
-      border: 1px solid #C9AD5E;
-      background: #FFFDF6;
-      border-radius: 5px;
-      text-align: right;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      color: #4A390E;
-      padding: 4px 6px;
-      font-variant-numeric: tabular-nums;
-      outline: none;
-    }
-    .summary-box tr.site-incentive input.site-incentive-input:focus {
-      background: #FFFFFF;
-      border-color: #A68635;
-    }
-    .summary-box tr.site-incentive input.site-incentive-note-input {
-      width: 100%;
-      border: 1px solid #C9AD5E;
-      background: #FFFDF6;
-      border-radius: 5px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      color: #4A390E;
-      padding: 4px 6px;
-      outline: none;
-    }
-    .summary-box tr.site-incentive input.site-incentive-note-input:focus {
-      background: #FFFFFF;
-      border-color: #A68635;
-    }
-    .summary-box tr.site-incentive .val {
-      font-size: 15px;
-    }
+    .site-incentive-input { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .paste-area {
       width: 100%;
-      min-height: 110px;
+      min-height: 92px;
       border: 1px dashed var(--border-accent);
       background: var(--input-bg);
       border-radius: 8px;
       padding: 10px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       margin-bottom: 10px;
       resize: vertical;
     }
 
-    .receipt-grid {
+    .receipt-grid, .pay-photo-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
-    @media (max-width: 960px) {
-      .receipt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .receipt-grid { grid-template-columns: 1fr; }
-    }
-    .receipt-card {
+    @media (max-width: 960px) { .receipt-grid, .pay-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .receipt-grid, .pay-photo-grid { grid-template-columns: 1fr; } }
+
+    .receipt-card, .pay-photo-card {
       border: 1px solid var(--border-accent);
       border-radius: 8px;
       overflow: hidden;
@@ -475,254 +283,35 @@
       display: flex;
       flex-direction: column;
     }
-    .receipt-card-header {
+    .receipt-card-header, .pay-photo-header {
       background: var(--header-bg);
       color: var(--header-txt);
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       padding: 8px 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       border-bottom: 1px solid var(--border-soft);
     }
-    .receipt-fields {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .receipt-fields th {
-      width: 34%;
-      background: var(--zebra-bg);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      padding: 6px 6px;
-      border: 1px solid var(--border-soft);
-    }
-    .receipt-fields td {
-      background: var(--input-bg);
-      padding: 3px 5px;
-      border: 1px solid var(--border-soft);
-    }
-    .receipt-fields select,
-    .receipt-fields input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--text-main);
-      padding: 4px;
-      outline: none;
-    }
-    .receipt-fields input.amt {
-      text-align: right;
-      font-size: 13.5px;
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-    }
-    .date-picker-row {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      padding: 2px;
-    }
-    .date-picker-row input[type="date"] {
-      flex: 1;
-      min-width: 0;
-      padding: 2px 4px;
-      border: 1px solid var(--border-soft);
-      border-radius: 4px;
-      background: #FFFFFF;
-      font-size: 11px;
-    }
-    .date-add-btn {
-      padding: 3px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid var(--border-accent);
-      border-radius: 4px;
-      background: var(--header-bg);
-      color: var(--title-txt);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .date-add-btn:hover {
-      background: var(--title-bg);
-    }
-    .date-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 3px 2px 2px;
-    }
-    .date-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: #FFF8DC;
-      border: 1px solid var(--border-accent);
-      color: var(--title-txt);
-      border-radius: 10px;
-      padding: 1px 6px;
-      font-size: 10.5px;
-      font-weight: 600;
-    }
-    .date-chip button {
-      border: none;
-      background: transparent;
-      color: #9B2C2C;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0 1px;
-      font-size: 11px;
-      line-height: 1;
-    }
 
-    /* 드래그 달력 모달 */
-    .cal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(44, 62, 80, 0.35);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9998;
-      padding: 16px;
+    .receipt-fields { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .receipt-fields th { width: 32%; background: var(--zebra-bg); text-align: center; padding: 6px; }
+    .receipt-fields td { background: var(--input-bg); padding: 3px 5px; }
+    .receipt-fields select, .receipt-fields input {
+      width: 100%; border: none; background: transparent; font-family: inherit; font-size: 13px; padding: 4px; outline: none;
     }
-    .cal-overlay.open { display: flex; }
-    .cal-modal {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-accent);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 12px 32px rgba(74, 59, 24, 0.18);
-      overflow: hidden;
-      user-select: none;
+    .receipt-fields input.amt { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .date-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px 2px; }
+    .date-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #FFF8DC; border: 1px solid var(--border-accent); border-radius: 10px;
+      padding: 1px 6px; font-size: 11px; font-weight: 600;
     }
-    .cal-header {
-      background: var(--title-bg);
-      color: var(--title-txt);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-accent);
-    }
-    .cal-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .cal-nav {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
-    .cal-nav button {
-      border: 1px solid var(--border-accent);
-      background: #FFFFFF;
-      color: var(--title-txt);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cal-nav button:hover { background: var(--header-bg); }
-    .cal-body { padding: 12px 14px; }
-    .cal-tip {
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--zebra-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      padding: 6px 8px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-    .cal-weekdays div {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--header-txt);
-      padding: 4px 0;
-    }
-    .cal-weekdays div:first-child { color: #C0392B; }
-    .cal-weekdays div:last-child { color: #2980B9; }
-    .cal-day {
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: #FFFFFF;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-main);
-      cursor: pointer;
-      touch-action: none;
-      transition: background 0.1s, border-color 0.1s;
-    }
-    .cal-day:hover { background: var(--zebra-bg); }
-    .cal-day.empty {
-      border-color: transparent;
-      background: transparent;
-      cursor: default;
-    }
-    .cal-day.sun { color: #C0392B; }
-    .cal-day.sat { color: #2980B9; }
-    .cal-day.today {
-      border-color: #D9B650;
-      box-shadow: inset 0 0 0 1px #D9B650;
-    }
-    .cal-day.selected {
-      background: var(--title-bg);
-      color: var(--title-txt);
-      border-color: #D9B650;
-      font-weight: 700;
-    }
-    .cal-day.preview-add {
-      background: #FCE8A6;
-      border-color: #D9B650;
-    }
-    .cal-day.preview-rem {
-      background: #FDE8E8;
-      border-color: #E2B4B4;
-      color: #9B2C2C;
-    }
-    .cal-preview {
-      margin-top: 10px;
-      padding: 8px 10px;
-      background: #FFFDF2;
-      border: 1px solid #EFE3B8;
-      border-radius: 8px;
-      font-size: 12px;
-      color: var(--title-txt);
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .cal-preview strong { font-size: 12px; }
-    .cal-footer {
-      padding: 10px 14px;
-      background: var(--zebra-bg);
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .date-chip button { border: none; background: transparent; color: #9B2C2C; font-weight: 700; cursor: pointer; }
+
     .photo-box {
       margin: 8px;
       border: 1.5px dashed var(--photo-border);
@@ -739,81 +328,30 @@
       position: relative;
       overflow: hidden;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
-    .photo-box:focus,
-    .photo-box.drag-over {
-      border-color: #D9B650;
-      background: #FAF0CA;
-    }
-    .photo-box img {
-      max-width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-    .photo-placeholder {
-      font-size: 12.5px;
-      color: #5C4E30;
-      line-height: 1.5;
-    }
+    .photo-box:focus, .photo-box.drag-over { border-color: #D9B650; background: #FAF0CA; }
+    .photo-box img { max-width: 100%; max-height: 220px; object-fit: contain; border-radius: 4px; }
+    .photo-placeholder { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
     .photo-remove {
       position: absolute;
       top: 6px;
       right: 6px;
       font-size: 11px;
       padding: 2px 7px;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       border: 1px solid #E2B4B4;
       border-radius: 4px;
       cursor: pointer;
       color: #9B2C2C;
+      font-weight: 600;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 10px;
-      font-weight: 700;
-      margin-left: 4px;
-    }
+    .badge { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
     .badge-mat { background: #FAF0CA; color: #52421C; }
     .badge-lab { background: #FCE8D2; color: #6E471B; }
+    .badge-done { background: var(--incentive-bg); color: var(--incentive-txt); border: 1px solid var(--border-green); }
+    .badge-wait { background: #FFFDF5; color: #9B2C2C; border: 1px solid #E2B4B4; }
 
-    .modal-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #5C4A1E;
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      box-shadow: 0 4px 12px rgba(92, 74, 30, 0.2);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 9999;
-    }
-    .modal-toast.show { opacity: 1; }
-
-    @media print {
-      @page { size: A4 landscape; margin: 10mm; }
-      body { background: #FFFFFF; padding: 0; }
-      .app-header .header-actions,
-      .site-bar,
-      .tabs,
-      .filter-bar,
-      .no-print { display: none !important; }
-      .panel { display: none !important; border: none; padding: 0; }
-      .panel.active { display: block !important; }
-      .receipt-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .photo-box { min-height: 130px; }
-      input.num-input { border: none !important; background: transparent !important; }
-    }
-
-    /* 4. 계약_입금관리 전용 스타일 */
     .contract-viewer-card {
       border: 1.5px solid var(--border-accent);
       border-radius: 10px;
@@ -835,8 +373,8 @@
       border-bottom: 1px solid var(--border-soft);
     }
     .contract-viewer-box {
-      min-height: 260px;
-      max-height: 520px;
+      min-height: 240px;
+      max-height: 500px;
       background: var(--photo-bg);
       display: flex;
       flex-direction: column;
@@ -846,138 +384,194 @@
       cursor: pointer;
       outline: none;
       overflow: auto;
-      position: relative;
-      transition: background 0.15s, border-color 0.15s;
     }
-    .contract-viewer-box:focus,
-    .contract-viewer-box.drag-over {
+    .contract-viewer-box:focus, .contract-viewer-box.drag-over {
       background: #FAF0CA;
       box-shadow: inset 0 0 0 2px var(--border-accent);
     }
-    .contract-viewer-box img {
-      max-width: 100%;
-      max-height: 480px;
-      object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-    }
-    .contract-viewer-box iframe {
-      width: 100%;
-      height: 460px;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      background: #FFFFFF;
-    }
-    .pay-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    @media (max-width: 960px) {
-      .pay-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .pay-photo-grid { grid-template-columns: 1fr; }
-    }
-    .pay-photo-card {
-      border: 1px solid var(--border-accent);
-      border-radius: 8px;
-      background: #FFFFFF;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .pay-photo-header {
-      background: var(--header-bg);
-      color: var(--header-txt);
-      padding: 8px 11px;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-soft);
-      gap: 6px;
-    }
-    .badge-done { background: var(--incentive-bg); color: var(--incentive-txt); border: 1px solid var(--border-green); }
-    .badge-wait { background: #FFFDF5; color: #9B2C2C; border: 1px solid #E2B4B4; }
+    .contract-viewer-box img { max-width: 100%; max-height: 460px; object-fit: contain; border-radius: 6px; }
+    .contract-viewer-box iframe { width: 100%; height: 440px; border: 1px solid var(--border-soft); border-radius: 6px; background: #FFFFFF; }
+
+    /* 확대/축소/원본크기 모달 */
     .contract-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(45, 38, 24, 0.72);
+      background: rgba(45, 38, 24, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 10000;
-      padding: 20px;
+      padding: 18px;
     }
     .contract-modal-overlay.open { display: flex; }
     .contract-modal-inner {
-      background: #FFFFFF;
+      background: var(--input-bg);
+      border: 2px solid var(--border-accent);
       border-radius: 12px;
-      max-width: 92vw;
+      width: 100%;
+      max-width: 980px;
       max-height: 92vh;
-      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      overflow: hidden;
+    }
+    .contract-modal-head {
+      background: var(--title-bg);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-accent);
+    }
+    .contract-modal-body {
+      flex: 1;
       overflow: auto;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--page-bg);
     }
-    .contract-modal-inner img {
-      max-width: 86vw;
-      max-height: 80vh;
+    .contract-modal-body img {
+      max-width: 100%;
+      max-height: 75vh;
       object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.14s ease;
     }
-    .contract-modal-inner iframe {
-      width: 82vw;
-      height: 78vh;
+    .contract-modal-body iframe { width: 100%; height: 74vh; border: 1px solid var(--border-soft); background: #FFFFFF; }
+
+    /* 달력 모달 */
+    .cal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 62, 80, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+    .cal-overlay.open { display: flex; }
+    .cal-modal {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-accent);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .cal-header {
+      background: var(--title-bg);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-accent);
+    }
+    .cal-title { font-size: 15px; font-weight: 700; }
+    .cal-nav { display: flex; gap: 4px; }
+    .cal-nav button {
+      border: 1px solid var(--border-accent);
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-body { padding: 12px 14px; }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-weekdays div { text-align: center; font-size: 13px; font-weight: 600; padding: 4px 0; }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
       border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cal-day.empty { border-color: transparent; background: transparent; cursor: default; }
+    .cal-day.selected { background: var(--title-bg); border-color: #D9B650; font-weight: 700; }
+    .cal-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #FFFDF2;
+      border: 1px solid #EFE3B8;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .cal-footer {
+      padding: 10px 14px;
+      background: var(--zebra-bg);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
 
+    .modal-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #5C4A1E;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 10001;
+    }
+    .modal-toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="app-header">
       <div>
-        <h1>강과장 정산서 <span id="syncStatusBadge" style="font-size:12px; font-weight:600; margin-left:8px; padding:2px 8px; border-radius:10px; background:#FFFDF2; border:1px solid #D9B650; vertical-align:middle;">로컬 사용 중</span></h1>
+        <h1>강과장 정산서</h1>
       </div>
-      <div class="header-actions no-print">
-        <button class="btn btn-primary" onclick="exportJSON()">JSON 백업 저장</button>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" onclick="exportJSON()">JSON 백업 저장</button>
         <label class="btn">
           JSON 불러오기
           <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
         </label>
-        <button class="btn btn-green" onclick="exportXLSX()">엑셀(.xlsx) 내보내기</button>
-        <button class="btn" onclick="window.print()">현재 탭 인쇄 / PDF</button>
+        <button type="button" class="btn btn-green" onclick="exportXLSX()">엑셀(.xlsx) 내보내기</button>
+        <button type="button" class="btn" onclick="window.print()">현재 탭 인쇄 / PDF</button>
       </div>
     </header>
 
-    <div class="site-bar no-print">
+    <div class="site-bar">
       <div class="site-bar-left">
         <strong style="font-size:12.5px;">현장 선택:</strong>
         <select id="siteSelect" class="site-select" onchange="switchSite(this.value)"></select>
         <input id="siteNameInput" class="site-name-input" type="text" placeholder="현장명 입력" oninput="renameCurrentSite(this.value)" />
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="duplicateSite()">+ 현재 현장 복제</button>
-        <button class="btn" onclick="createNewSite()">+ 빈 현장 추가</button>
-        <button class="btn btn-danger" onclick="deleteCurrentSite()">현장 삭제</button>
+        <button type="button" class="btn btn-primary" onclick="duplicateSite()">+ 현재 현장 복제</button>
+        <button type="button" class="btn" onclick="createNewSite()">+ 빈 현장 추가</button>
+        <button type="button" class="btn btn-danger" onclick="deleteCurrentSite()">현장 삭제</button>
       </div>
     </div>
 
-    <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('settle', this)">1. 정산서</button>
-      <button class="tab-btn" onclick="switchTab('input', this)">2. 견적서_입력</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">3. 영수증_사진첨부</button>
-      <button class="tab-btn" onclick="switchTab('payment', this)">4. 계약_입금관리</button>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('settle', this)">1. 정산서</button>
+      <button type="button" class="tab-btn" onclick="switchTab('input', this)">2. 견적서_입력</button>
+      <button type="button" class="tab-btn" onclick="switchTab('receipt', this)">3. 영수증_사진첨부</button>
+      <button type="button" class="tab-btn" onclick="switchTab('payment', this)">4. 계약_입금관리</button>
     </div>
 
     <!-- 1. 정산서 -->
     <section id="panel-settle" class="panel active">
-      <div class="filter-bar no-print" id="filterBar"></div>
-
+      <div class="filter-bar" id="filterBar"></div>
       <div class="table-wrap">
         <table id="settleTable">
           <thead>
@@ -1027,13 +621,13 @@
           <tr class="site-incentive">
             <td class="lbl" style="background:transparent;">현장인센 (10%)</td>
             <td class="val">
-              <input id="sumSiteIncentiveInput" class="site-incentive-input" type="text" placeholder=""
+              <input id="sumSiteIncentiveInput" class="site-incentive-input" type="text" placeholder="직접 입력 또는 수식"
                 onkeydown="if(event.key==='Enter'){event.preventDefault();updateFieldIncentive(this.value);this.blur();}"
                 onblur="updateFieldIncentive(this.value)"
                 onfocus="focusFieldIncentive(this)" />
             </td>
-            <td class="desc" style="color:#4A3B18; font-weight:700; padding:4px 6px;">
-              <input id="sumSiteIncentiveNoteInput" class="site-incentive-note-input" type="text" placeholder=""
+            <td class="desc" style="padding:4px 6px;">
+              <input id="sumSiteIncentiveNoteInput" class="site-incentive-note-input" type="text" placeholder="메모"
                 onkeydown="if(event.key==='Enter'){event.preventDefault();updateSiteIncentiveNote(this.value);this.blur();}"
                 onblur="updateSiteIncentiveNote(this.value)" />
             </td>
@@ -1044,15 +638,15 @@
 
     <!-- 2. 견적서_입력 -->
     <section id="panel-input" class="panel">
-      <div class="no-print" style="margin-bottom:14px;">
-        <textarea id="pasteBox" class="paste-area" placeholder="예:&#10;준비공사	100,000	220,000&#10;확장	-	-&#10;철거	440,000	11,959,000"></textarea>
+      <div style="margin-bottom:14px;">
+        <textarea id="pasteBox" class="paste-area" placeholder="예:&#10;준비공사	100,000	220,000&#10;철거	440,000	11,959,000"></textarea>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="applyPaste()">붙여넣기 적용</button>
+          <button type="button" class="btn btn-primary" onclick="applyPaste()">붙여넣기 적용</button>
           <label class="btn">
             엑셀/CSV 파일 불러오기
             <input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importEstimateFile(event)" />
           </label>
-          <button class="btn btn-danger" onclick="clearEstimate()">견적 금액 초기화</button>
+          <button type="button" class="btn btn-danger" onclick="clearEstimate()">견적 금액 초기화</button>
         </div>
       </div>
 
@@ -1082,27 +676,26 @@
     <!-- 3. 영수증_사진첨부 -->
     <section id="panel-receipt" class="panel">
       <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:10px;">
-        <button class="btn btn-primary no-print" onclick="addReceiptCard()">+ 영수증 카드 추가</button>
+        <button type="button" class="btn btn-primary" onclick="addReceiptCard()">+ 영수증 카드 추가</button>
       </div>
       <div id="receiptGrid" class="receipt-grid"></div>
     </section>
 
     <!-- 4. 계약_입금관리 -->
     <section id="panel-payment" class="panel">
-      <div class="note no-print">현재 선택된 현장의 <strong>계약서 사본</strong>과 <strong>입금 여부 / 입금 날짜</strong>를 관리합니다. 구분을 추가·수정·삭제하면 아래 증빙 사진 첨부 칸도 1:1로 자동 연동됩니다.</div>
+      <div class="note">현재 선택된 현장의 <strong>계약서 사본</strong>과 <strong>입금 여부 / 입금 날짜</strong>를 관리합니다. 구분을 추가·수정·삭제하면 아래 증빙 사진 첨부 칸도 1:1로 자동 연동됩니다.</div>
 
-      <!-- 1) 계약서 사본 큰 화면 뷰어 -->
       <div class="contract-viewer-card">
         <div class="contract-viewer-header">
           <span>📄 계약서 사본 (큰 화면 뷰어)</span>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <label style="font-size:12px; font-weight:600; color:#4A3B18; display:inline-flex; align-items:center; gap:5px;">
               계약일자
               <input id="contractDateInput" type="date"
                 style="border:1px solid #DFC983; border-radius:5px; background:#FFFFFF; font-family:inherit; font-size:12px; padding:3px 6px;"
                 onchange="updateContractDate(this.value)" />
             </label>
-            <button type="button" class="btn" style="padding:4px 10px; font-size:12px;" onclick="openContractModal()">🔍 크게 보기</button>
+            <button type="button" class="btn" style="padding:4px 10px; font-size:12px;" onclick="openContractModal()">🔍 확대</button>
             <button type="button" class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="triggerContractUpload()">파일 선택 / 교체</button>
             <button type="button" class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="removeContractDoc()">삭제</button>
             <input id="contractFileInput" type="file" accept="image/*,application/pdf" style="display:none" onchange="uploadContractFile(event)" />
@@ -1118,8 +711,7 @@
         </div>
       </div>
 
-      <!-- 1.5) 계약서 표 텍스트 붙여넣기 자동입력 -->
-      <div class="no-print" style="background:#FFFDF2; border:1px dashed var(--border-accent); border-radius:8px; padding:10px 12px; margin-bottom:14px;">
+      <div style="background:#FFFDF2; border:1px dashed var(--border-accent); border-radius:8px; padding:10px 12px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
           <strong style="font-size:13px;">📋 계약서 표 복사·붙여넣기 자동 채우기 (.docx 표 그대로 붙여넣기)</strong>
           <button type="button" class="btn btn-primary" style="padding:4px 12px; font-size:12px;" onclick="applyContractPasteText()">자동 채우기 적용</button>
@@ -1127,10 +719,9 @@
         <textarea id="contractPasteBox" class="paste-area" style="min-height:76px; margin-bottom:0;" placeholder="계약서 표(계약금 / 착수금 / 중도금 / 잔금)를 그대로 복사해서 붙여넣어 주세요.&#10;한글 금액, 납입일(2026. 12 . 29), 결제방식(입금/카드)을 자동으로 읽어 채워줍니다."></textarea>
       </div>
 
-      <!-- 2) 입금 구분별 관리 표 -->
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
         <strong style="font-size:14px;">💰 입금 여부 및 날짜 관리</strong>
-        <button type="button" class="btn btn-primary no-print" onclick="addPayStage()">+ 입금 구분 추가</button>
+        <button type="button" class="btn btn-primary" onclick="addPayStage()">+ 입금 구분 추가</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -1142,15 +733,14 @@
               <th style="width:130px;">결제수단</th>
               <th style="width:170px;">현금영수증 발행일</th>
               <th style="min-width:140px;">비고 (메모)</th>
-              <th style="width:68px;" class="no-print">삭제</th>
+              <th style="width:68px;">삭제</th>
             </tr>
           </thead>
           <tbody id="paymentBody"></tbody>
         </table>
       </div>
 
-      <!-- 3) 구분별 1:1 연동 증빙 사진 첨부 -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; margin-bottom:4px; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
         <strong style="font-size:14px;">🧾 입금 / 이체 증빙 사진 첨부 (구분과 자동 연동)</strong>
         <span style="font-size:12px; color:var(--text-muted);">카드 클릭 후 <strong>Ctrl+V</strong> 붙여넣기 또는 파일 선택</span>
       </div>
@@ -1158,21 +748,26 @@
     </section>
   </div>
 
-  <!-- 계약서 확대 모달 -->
-  <div id="contractModalOverlay" class="contract-modal-overlay no-print" onclick="if(event.target===this) closeContractModal()">
+  <!-- 확대/축소/원본크기 모달 -->
+  <div id="contractModalOverlay" class="contract-modal-overlay" onclick="if(event.target===this) closeContractModal()">
     <div class="contract-modal-inner">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong id="contractModalTitle">계약서 사본 크게 보기</strong>
-        <button type="button" class="btn" onclick="closeContractModal()">닫기</button>
+      <div class="contract-modal-head">
+        <strong id="contractModalTitle">사진 크게 보기</strong>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn" style="padding:4px 9px; font-size:12px;" onclick="adjustZoom(-0.25)">➖ 축소</button>
+          <span id="zoomPctLabel" style="font-size:12px; font-weight:700; min-width:48px; text-align:center;">100%</span>
+          <button type="button" class="btn" style="padding:4px 9px; font-size:12px;" onclick="adjustZoom(0.25)">➕ 확대</button>
+          <button type="button" class="btn btn-green" style="padding:4px 9px; font-size:12px;" onclick="resetZoom()">원본크기</button>
+          <button type="button" class="btn" style="padding:4px 9px; font-size:12px;" onclick="closeContractModal()">닫기</button>
+        </div>
       </div>
-      <div id="contractModalBody" style="text-align:center;"></div>
+      <div id="contractModalBody" class="contract-modal-body"></div>
     </div>
   </div>
-  <div id="toast" class="modal-toast"></div>
 
-  <!-- 드래그 작업일자 선택 달력 모달 -->
-  <div id="calOverlay" class="cal-overlay no-print" onclick="if(event.target===this) closeCalendarModal()">
-    <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+  <!-- 달력 모달 -->
+  <div id="calOverlay" class="cal-overlay" onclick="if(event.target===this) closeCalendarModal()">
+    <div class="cal-modal">
       <div class="cal-header">
         <div class="cal-title" id="calTitle">2026년 12월</div>
         <div class="cal-nav">
@@ -1182,17 +777,11 @@
         </div>
       </div>
       <div class="cal-body">
-        <div class="cal-tip">날짜를 <strong>클릭</strong>해서 여러 일자를 선택/해제하세요.</div>
-        <div class="cal-weekdays">
-          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
-        </div>
         <div id="calDays" class="cal-days"></div>
-        <div class="cal-preview">
-          <span>선택: <strong id="calPreviewText">없음</strong></span>
-        </div>
+        <div class="cal-preview">선택: <strong id="calPreviewText">없음</strong></div>
       </div>
       <div class="cal-footer">
-        <button type="button" class="btn btn-danger" onclick="clearCalendarSelection()">선택 초기화</button>
+        <button type="button" class="btn btn-danger" onclick="clearCalendarSelection()">초기화</button>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn" onclick="closeCalendarModal()">취소</button>
           <button type="button" class="btn btn-primary" onclick="applyCalendarSelection()">적용</button>
@@ -1200,6 +789,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" class="modal-toast"></div>
 
   <script>
     const ESTIMATE_TRADES = [
@@ -1209,76 +800,6 @@
     const ALL_TRADES = [...ESTIMATE_TRADES, "공과잡비", "할인"];
     const RECEIPT_TRADES = [...ESTIMATE_TRADES, "공과잡비"];
     const STORAGE_KEY = "lx_settlement_v12_sites";
-
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyHxEdgsgb6roEDPck4s6SA9AG_jegGAPltjS8JQK6vsY9G2uz8IleybQQVxPbNcSh8Aw/exec";
-    const CLOUD_TOKEN = ""; // 선택: Apps Script에서도 동일 토큰 검사 시 사용
-
-    let __cloudSaveTimer = null;
-    let __isApplyingCloud = false;
-
-    function setSyncStatus(statusText) {
-      const el = document.getElementById("syncStatusBadge");
-      if (el) el.textContent = statusText;
-    }
-
-    async function loadFromCloud() {
-      if (!GAS_URL) return;
-      setSyncStatus("동기화 중...");
-      try {
-        const url = CLOUD_TOKEN
-          ? `${GAS_URL}?token=${encodeURIComponent(CLOUD_TOKEN)}`
-          : GAS_URL;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-
-        if (data && Array.isArray(data.sites) && data.sites.length > 0) {
-          __isApplyingCloud = true;
-          state = data;
-          if (!state.sites.some(s => s.id === state.activeSiteId)) {
-            state.activeSiteId = state.sites[0].id;
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAll();
-          __isApplyingCloud = false;
-          setSyncStatus("드라이브 동기화됨");
-        } else {
-          setSyncStatus("로컬 사용 중");
-        }
-      } catch (err) {
-        __isApplyingCloud = false;
-        setSyncStatus("오프라인/로컬 캐시");
-        console.warn("클라우드 불러오기 실패:", err);
-      }
-    }
-
-    function saveToCloud() {
-      if (__isApplyingCloud) return;
-      if (!GAS_URL) return;
-      if (!state || !Array.isArray(state.sites) || state.sites.length === 0) return;
-
-      clearTimeout(__cloudSaveTimer);
-      setSyncStatus("저장 대기...");
-      __cloudSaveTimer = setTimeout(async () => {
-        setSyncStatus("드라이브 저장 중...");
-        try {
-          const payload = CLOUD_TOKEN
-            ? JSON.stringify({ token: CLOUD_TOKEN, state })
-            : JSON.stringify(state);
-
-          const res = await fetch(GAS_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: payload
-          });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          setSyncStatus("드라이브 저장됨");
-        } catch (err) {
-          setSyncStatus("저장 실패(로컬 보관)");
-          console.warn("클라우드 저장 실패:", err);
-        }
-      }, 800);
-    }
 
     const DEFAULT_ESTIMATE = {
       "준비공사": { mat: 100000, lab: 220000 },
@@ -1298,146 +819,50 @@
       "기타": { mat: 1150000, lab: 0 }
     };
 
-    function makeEmptyReceipts(count = 15) {
+    function makeEmptyReceipts(count = 6) {
       return Array.from({ length: count }, (_, i) => ({
-        id: i + 1,
-        trade: "",
-        costType: "",
-        worker: "",
-        dates: [],
-        info: "",
-        amount: 0,
-        amountFormula: "",
-        image: ""
+        id: i + 1, trade: "", costType: "", worker: "", dates: [], amount: 0, amountFormula: "", image: ""
       }));
-    }
-
-    function makeDefaultPayments() {
-      return [
-        { id: 1, stage: "계약금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" },
-        { id: 2, stage: "중도금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" },
-        { id: 3, stage: "잔금", dueDate: "", paidDate: "", amount: 0, status: "미입금", method: "계좌이체", memo: "" }
-      ];
-    }
-
-    function ensurePayments(site) {
-      if (!Array.isArray(site.payments)) {
-        site.payments = makeDefaultPayments();
-      }
-      return site.payments;
-    }
-
-    function normalizeReceipt(r) {
-      if (r.worker === undefined) {
-        r.worker = r.info ? String(r.info) : "";
-      }
-      if (!Array.isArray(r.dates)) {
-        r.dates = [];
-      }
-      return r;
-    }
-
-    function formatShortDate(isoDate) {
-      const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return String(isoDate || "");
-      return `${Number(m[2])}/${Number(m[3])}`;
-    }
-
-    function parseIsoDateUTC(isoDate) {
-      const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return null;
-      return {
-        iso: isoDate,
-        y: Number(m[1]),
-        m: Number(m[2]),
-        d: Number(m[3]),
-        ms: Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
-      };
-    }
-
-    function getDateRangeGroups(dates) {
-      if (!Array.isArray(dates) || dates.length === 0) return [];
-      const unique = [...new Set(dates)].sort();
-      const parsed = unique.map(parseIsoDateUTC).filter(Boolean);
-      if (parsed.length === 0) {
-        return unique.map(u => ({ label: u, isos: [u] }));
-      }
-
-      const groups = [];
-      let start = parsed[0];
-      let end = parsed[0];
-      let isos = [parsed[0].iso];
-      const ONE_DAY_MS = 86400000;
-
-      for (let i = 1; i < parsed.length; i++) {
-        const cur = parsed[i];
-        if (Math.round((cur.ms - end.ms) / ONE_DAY_MS) === 1) {
-          end = cur;
-          isos.push(cur.iso);
-        } else {
-          groups.push({ start, end, isos });
-          start = cur;
-          end = cur;
-          isos = [cur.iso];
-        }
-      }
-      groups.push({ start, end, isos });
-
-      return groups.map(({ start: s, end: e, isos: groupIsos }) => {
-        let label;
-        if (s.iso === e.iso) label = `${s.m}월 ${s.d}일`;
-        else if (s.y === e.y && s.m === e.m) label = `${s.m}월 ${s.d}일~${e.d}일`;
-        else if (s.y === e.y) label = `${s.m}월 ${s.d}일~${e.m}월 ${e.d}일`;
-        else label = `${s.iso}~${e.iso}`;
-        return { label, isos: groupIsos };
-      });
-    }
-
-    function formatDateRanges(dates) {
-      return getDateRangeGroups(dates).map(g => g.label).join(", ");
-    }
-
-    function formatReceiptDates(dates) {
-      return formatDateRanges(dates);
     }
 
     function createSiteObject(name, cloneEstimate = null) {
       const estimate = {};
       ESTIMATE_TRADES.forEach(t => {
-        if (cloneEstimate && cloneEstimate[t]) {
-          estimate[t] = { mat: Number(cloneEstimate[t].mat) || 0, lab: Number(cloneEstimate[t].lab) || 0 };
-        } else {
-          estimate[t] = { mat: 0, lab: 0 };
-        }
+        estimate[t] = cloneEstimate && cloneEstimate[t]
+          ? { mat: Number(cloneEstimate[t].mat) || 0, lab: Number(cloneEstimate[t].lab) || 0 }
+          : { mat: 0, lab: 0 };
       });
       const extra = {};
-      const manualAct = {};
-      const visible = {};
-      ALL_TRADES.forEach(t => {
-        extra[t] = 0;
-        manualAct[t] = { mat: 0, lab: 0 };
-        visible[t] = true;
-      });
+      ALL_TRADES.forEach(t => { extra[t] = 0; });
       return {
         id: "site_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         name,
         estimate,
         discount: { mat: 0, lab: 0 },
         extra,
-        visible,
         hideZero: false,
         fieldIncentive: null,
         fieldIncentiveFormula: "",
         siteIncentiveNote: "",
-        receipts: makeEmptyReceipts(15),
-        payments: makeDefaultPayments()
+        receipts: makeEmptyReceipts(6),
+        contractDoc: "",
+        contractDocType: "",
+        contractDocName: "",
+        contractDate: "",
+        payStages: [
+          { id: "ps_1", label: "계약금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_2", label: "착수금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_3", label: "중도금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_4", label: "잔금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" }
+        ]
       };
     }
 
-    let state = {
-      activeSiteId: "",
-      sites: []
-    };
+    let state = { activeSiteId: "", sites: [] };
+    let activeReceiptIdx = 0;
+    let activePayPasteTarget = null;
+    let currentZoom = 1;
+    let modalIsPdf = false;
 
     function loadState() {
       try {
@@ -1446,9 +871,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.sites) && parsed.sites.length > 0) {
             state = parsed;
-            if (!state.sites.some(s => s.id === state.activeSiteId)) {
-              state.activeSiteId = state.sites[0].id;
-            }
+            if (!state.sites.some(s => s.id === state.activeSiteId)) state.activeSiteId = state.sites[0].id;
             return;
           }
         }
@@ -1459,74 +882,40 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        saveToCloud();
-      } catch (e) {
-        showToast("브라우저 저장 용량이 가득 찼습니다. JSON 백업 후 오래된 사진/현장을 정리하세요.");
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { showToast("브라우저 저장 용량이 가득 찼습니다."); }
     }
 
     function getSite() {
       return state.sites.find(s => s.id === state.activeSiteId) || state.sites[0];
     }
 
-    function fmt(n) {
-      const num = Number(n) || 0;
-      if (num === 0) return "-";
-      return Math.round(num).toLocaleString("ko-KR");
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function fmtZero(n) {
-      const num = Number(n) || 0;
-      return Math.round(num).toLocaleString("ko-KR");
-    }
-
-    function parseNum(str) {
-      if (str === null || str === undefined) return 0;
-      const cleaned = String(str)
-        .replace(/1\s*페\s*이\s*지/g, "")
-        .replace(/,/g, "")
-        .replace(/\s+/g, "")
-        .replace(/원/g, "")
-        .trim();
-      if (!cleaned || cleaned === "-" || cleaned === "—") return 0;
-      const n = Number(cleaned);
-      return Number.isFinite(n) ? n : 0;
-    }
+    function fmt(n) { const num = Number(n) || 0; return num === 0 ? "-" : Math.round(num).toLocaleString("ko-KR"); }
+    function fmtZero(n) { return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
 
     function normalizeFormulaExpr(str) {
-      return String(str || "")
-        .replace(/[＝]/g, "=")
-        .replace(/[＋]/g, "+")
-        .replace(/[－−–—]/g, "-")
-        .replace(/[×＊]/g, "*")
-        .replace(/[÷／]/g, "/")
-        .replace(/,/g, "")
-        .replace(/원/g, "")
-        .replace(/\s+/g, "")
-        .trim();
+      return String(str || "").replace(/[＝]/g, "=").replace(/[＋]/g, "+").replace(/[－−–—]/g, "-").replace(/[×＊]/g, "*").replace(/[÷／]/g, "/").replace(/,/g, "").replace(/원/g, "").replace(/\s+/g, "").trim();
     }
 
     function evalFormula(str) {
-      if (str === null || str === undefined) return 0;
       let expr = normalizeFormulaExpr(str);
       if (!expr || expr === "-") return 0;
-      const startsEq = expr.startsWith("=");
-      if (startsEq) expr = expr.slice(1);
-      const hasOp = /[+\-*/()]/.test(expr.replace(/^-/, ""));
-      if (startsEq || hasOp) {
-        if (/^[0-9.+\-*/()]+$/.test(expr)) {
-          try {
-            const result = Function('"use strict"; return (' + expr + ')')();
-            if (typeof result === "number" && Number.isFinite(result)) {
-              return Math.round(result);
-            }
-          } catch (e) {}
-        }
+      if (expr.startsWith("=")) expr = expr.slice(1);
+      if (/^[0-9.+\-*/()]+$/.test(expr) && /[+\-*/()]/.test(expr.replace(/^-/, ""))) {
+        try {
+          const r = Function('"use strict"; return (' + expr + ')')();
+          if (typeof r === "number" && Number.isFinite(r)) return Math.round(r);
+        } catch (e) {}
       }
-      return parseNum(expr);
+      const n = Number(expr.replace(/원/g, ""));
+      return Number.isFinite(n) ? n : 0;
     }
+
+    function parseNum(str) { return evalFormula(str); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1542,68 +931,69 @@
       return Math.round(Math.min(totalEstimate * 0.025, 3000000));
     }
 
+    function getTodayIsoLocal() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function parseIsoDateUTC(isoDate) {
+      const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return { iso: isoDate, y: Number(m[1]), m: Number(m[2]), d: Number(m[3]), ms: Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) };
+    }
+
+    function getDateRangeGroups(dates) {
+      if (!Array.isArray(dates) || dates.length === 0) return [];
+      const unique = [...new Set(dates)].sort();
+      const parsed = unique.map(parseIsoDateUTC).filter(Boolean);
+      if (!parsed.length) return unique.map(u => ({ label: u, isos: [u] }));
+      const groups = [];
+      let s = parsed[0], e = parsed[0], isos = [parsed[0].iso];
+      for (let i = 1; i < parsed.length; i++) {
+        const cur = parsed[i];
+        if (Math.round((cur.ms - e.ms) / 86400000) === 1) { e = cur; isos.push(cur.iso); }
+        else { groups.push({ s, e, isos }); s = cur; e = cur; isos = [cur.iso]; }
+      }
+      groups.push({ s, e, isos });
+      return groups.map(g => ({
+        label: g.s.iso === g.e.iso ? `${g.s.m}월 ${g.s.d}일` : (g.s.y === g.e.y && g.s.m === g.e.m ? `${g.s.m}월 ${g.s.d}일~${g.e.d}일` : `${g.s.iso}~${g.e.iso}`),
+        isos: g.isos
+      }));
+    }
+
     function renderSiteBar() {
       const sel = document.getElementById("siteSelect");
-      sel.innerHTML = state.sites.map(s =>
-        `<option value="${s.id}" ${s.id === state.activeSiteId ? "selected" : ""}>${escapeHtml(s.name)}</option>`
-      ).join("");
+      sel.innerHTML = state.sites.map(s => `<option value="${s.id}" ${s.id === state.activeSiteId ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("");
       document.getElementById("siteNameInput").value = getSite().name;
     }
 
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function switchSite(id) {
-      state.activeSiteId = id;
-      saveState();
-      renderAll();
-    }
-
+    function switchSite(id) { state.activeSiteId = id; saveState(); renderAll(); }
     function renameCurrentSite(val) {
       const site = getSite();
       site.name = val || "이름 없는 현장";
       saveState();
-      const sel = document.getElementById("siteSelect");
-      const opt = sel.querySelector(`option[value="${site.id}"]`);
+      const opt = document.querySelector(`#siteSelect option[value="${site.id}"]`);
       if (opt) opt.textContent = site.name;
     }
-
     function duplicateSite() {
       const cur = getSite();
       const copy = JSON.parse(JSON.stringify(cur));
-      copy.id = "site_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      copy.id = "site_" + Date.now();
       copy.name = cur.name + " (사본)";
       state.sites.push(copy);
       state.activeSiteId = copy.id;
-      saveState();
-      renderAll();
-      showToast("현재 현장을 복제했습니다.");
+      saveState(); renderAll(); showToast("현재 현장을 복제했습니다.");
     }
-
     function createNewSite() {
       const s = createSiteObject(`신규 현장 ${state.sites.length + 1}`);
-      state.sites.push(s);
-      state.activeSiteId = s.id;
-      saveState();
-      renderAll();
-      showToast("새 현장이 추가되었습니다.");
+      state.sites.push(s); state.activeSiteId = s.id;
+      saveState(); renderAll(); showToast("새 현장이 추가되었습니다.");
     }
-
     function deleteCurrentSite() {
-      if (state.sites.length <= 1) {
-        showToast("최소 1개의 현장은 유지해야 합니다.");
-        return;
-      }
+      if (state.sites.length <= 1) { showToast("최소 1개의 현장은 유지해야 합니다."); return; }
       state.sites = state.sites.filter(s => s.id !== state.activeSiteId);
       state.activeSiteId = state.sites[0].id;
-      saveState();
-      renderAll();
-      showToast("현장을 삭제했습니다.");
+      saveState(); renderAll(); showToast("현장을 삭제했습니다.");
     }
 
     function switchTab(tab, btn) {
@@ -1614,896 +1004,338 @@
       if (tab === "settle") renderSettle();
       if (tab === "payment") renderPayments();
     }
-    function renderFilterBar(shownCount, totalCount) {
-      const site = getSite();
-      const hideZero = Boolean(site.hideZero);
-      const bar = document.getElementById("filterBar");
-      const sCount = typeof shownCount === "number" ? shownCount : ALL_TRADES.length;
-      const tCount = typeof totalCount === "number" ? totalCount : ALL_TRADES.length;
-      bar.innerHTML = `
-        <strong style="font-size:12px; margin-right:6px;">표시 공정:</strong>
-        <button type="button" class="filter-toggle-btn ${!hideZero ? "active" : ""}" onclick="setHideZero(false)">전체 표시</button>
-        <button type="button" class="filter-toggle-btn ${hideZero ? "active" : ""}" onclick="setHideZero(true)">빈공정 닫기</button>
-        <span class="filter-count-badge" id="filterCountBadge">표시 중: ${sCount} / ${tCount}개</span>
-      `;
-    }
-
-    function setHideZero(flag) {
-      getSite().hideZero = Boolean(flag);
-      saveState();
-      renderSettle();
-    }
-
-    function setAllTradesVisible(flag) {
-      const site = getSite();
-      ALL_TRADES.forEach(t => site.visible[t] = flag);
-      saveState();
-      renderFilterBar();
-      renderSettle();
-    }
 
     function computeTradeReceipts(site) {
       const map = {};
       ALL_TRADES.forEach(t => map[t] = { mat: 0, lab: 0, notes: [] });
-      site.receipts.forEach(raw => {
-        const r = normalizeReceipt(raw);
+      (site.receipts || []).forEach(r => {
         if (!r.trade || !map[r.trade]) return;
         const amt = Number(r.amount) || 0;
         if (r.costType === "자재비") map[r.trade].mat += amt;
         else if (r.costType === "인건비") map[r.trade].lab += amt;
-
         const parts = [];
         if (r.costType) parts.push(`[${r.costType}]`);
         if (r.worker) parts.push(r.worker);
-        const dateStr = formatReceiptDates(r.dates);
-        if (dateStr) parts.push(`(${dateStr})`);
+        const ds = getDateRangeGroups(r.dates).map(g => g.label).join(", ");
+        if (ds) parts.push(`(${ds})`);
         if (amt !== 0) parts.push(`(${Math.round(amt).toLocaleString("ko-KR")}원)`);
-        if (parts.length > 0) map[r.trade].notes.push(parts.join(" "));
+        if (parts.length) map[r.trade].notes.push(parts.join(" "));
       });
       return map;
     }
 
+    function renderFilterBar(shownCount = ALL_TRADES.length, totalCount = ALL_TRADES.length) {
+      const hideZero = Boolean(getSite().hideZero);
+      document.getElementById("filterBar").innerHTML = `
+        <strong style="font-size:12px; margin-right:6px;">표시 공정:</strong>
+        <button type="button" class="filter-toggle-btn ${!hideZero ? "active" : ""}" onclick="setHideZero(false)">전체 표시</button>
+        <button type="button" class="filter-toggle-btn ${hideZero ? "active" : ""}" onclick="setHideZero(true)">빈공정 닫기</button>
+        <span class="filter-count-badge">표시 중: ${shownCount} / ${totalCount}개</span>
+      `;
+    }
+    function setHideZero(flag) { getSite().hideZero = Boolean(flag); saveState(); renderSettle(); }
+
     function renderSettle() {
       const site = getSite();
       const recMap = computeTradeReceipts(site);
-
       let totalEstimate = 0;
-      ESTIMATE_TRADES.forEach(t => {
-        totalEstimate += (Number(site.estimate[t]?.mat) || 0) + (Number(site.estimate[t]?.lab) || 0);
-      });
+      ESTIMATE_TRADES.forEach(t => totalEstimate += (Number(site.estimate[t]?.mat) || 0) + (Number(site.estimate[t]?.lab) || 0));
       const overhead = calcOverhead(totalEstimate);
 
-      let totConMat = 0, totConLab = 0, totExtra = 0, totActMat = 0, totActLab = 0, totMargin = 0;
-      let shownCount = 0;
-      const hideZero = Boolean(site.hideZero);
-      const tbody = document.getElementById("settleBody");
+      let tcM = 0, tcL = 0, te = 0, taM = 0, taL = 0, tm = 0, shown = 0;
       const rows = [];
-
       ALL_TRADES.forEach(t => {
-        let conMat = 0, conLab = 0;
-        if (t === "공과잡비") {
-          conMat = overhead;
-          conLab = 0;
-        } else if (t === "할인") {
-          conMat = Number(site.discount?.mat) || 0;
-          conLab = Number(site.discount?.lab) || 0;
-        } else {
-          conMat = Number(site.estimate[t]?.mat) || 0;
-          conLab = Number(site.estimate[t]?.lab) || 0;
-        }
+        const conMat = t === "공과잡비" ? overhead : (t === "할인" ? (Number(site.discount?.mat) || 0) : (Number(site.estimate[t]?.mat) || 0));
+        const conLab = t === "공과잡비" ? 0 : (t === "할인" ? (Number(site.discount?.lab) || 0) : (Number(site.estimate[t]?.lab) || 0));
         const extra = Number(site.extra?.[t]) || 0;
-        const actMat = recMap[t].mat;
-        const actLab = recMap[t].lab;
-        const isAllZero = (conMat + conLab + extra + actMat + actLab) === 0;
-        if (hideZero && isAllZero) return;
-
-        shownCount++;
+        const actMat = recMap[t].mat, actLab = recMap[t].lab;
+        if (site.hideZero && (conMat + conLab + extra + actMat + actLab) === 0) return;
+        shown++;
         const margin = (conMat + conLab + extra) - (actMat + actLab);
-        const bigo = recMap[t].notes.join(", ");
-
-        totConMat += conMat;
-        totConLab += conLab;
-        totExtra += extra;
-        totActMat += actMat;
-        totActLab += actLab;
-        totMargin += margin;
-
-        const isManualDisc = t === "할인";
+        tcM += conMat; tcL += conLab; te += extra; taM += actMat; taL += actLab; tm += margin;
+        const isDisc = t === "할인";
         rows.push(`
           <tr>
             <td class="trade-name">${t}</td>
-            <td class="${isManualDisc ? "input-cell" : "right"}">
-              ${isManualDisc
-                ? `<input class="num-input" type="text" value="${conMat ? conMat.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateDiscount('mat', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />`
-                : fmt(conMat)}
-            </td>
-            <td class="${isManualDisc ? "input-cell" : "right"}">
-              ${isManualDisc
-                ? `<input class="num-input" type="text" value="${conLab ? conLab.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateDiscount('lab', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />`
-                : fmt(conLab)}
-            </td>
-            <td class="input-cell">
-              <input class="num-input" type="text" value="${extra ? extra.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateExtra('${t}', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />
-            </td>
+            <td class="${isDisc ? "input-cell" : "right"}">${isDisc ? `<input class="num-input" type="text" value="${conMat ? conMat.toLocaleString("ko-KR") : ""}" onblur="updateDiscount('mat', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />` : fmt(conMat)}</td>
+            <td class="${isDisc ? "input-cell" : "right"}">${isDisc ? `<input class="num-input" type="text" value="${conLab ? conLab.toLocaleString("ko-KR") : ""}" onblur="updateDiscount('lab', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />` : fmt(conLab)}</td>
+            <td class="input-cell"><input class="num-input" type="text" value="${extra ? extra.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateExtra('${t}', this.value)" onfocus="this.value=this.value.replace(/,/g,'')" /></td>
             <td class="right">${fmt(actMat)}</td>
             <td class="right">${fmt(actLab)}</td>
             <td class="right" style="font-weight:700;">${fmt(margin)}</td>
-            <td class="bigo">${escapeHtml(bigo)}</td>
+            <td class="bigo">${escapeHtml(recMap[t].notes.join(", "))}</td>
           </tr>
         `);
       });
-
-      tbody.innerHTML = rows.join("");
-      renderFilterBar(shownCount, ALL_TRADES.length);
-      document.getElementById("totConMat").textContent = fmtZero(totConMat);
-      document.getElementById("totConLab").textContent = fmtZero(totConLab);
-      document.getElementById("totExtra").textContent = fmtZero(totExtra);
-      document.getElementById("totActMat").textContent = fmtZero(totActMat);
-      document.getElementById("totActLab").textContent = fmtZero(totActLab);
-      document.getElementById("totMargin").textContent = fmtZero(totMargin);
-      document.getElementById("sumMargin").textContent = fmtZero(totMargin);
-      document.getElementById("sumIncentive").textContent = fmtZero(Math.round(totMargin * 0.07));
-      const fiInput = document.getElementById("sumSiteIncentiveInput");
-      if (fiInput) {
-        const hasVal = site.fieldIncentive !== null && site.fieldIncentive !== undefined && site.fieldIncentive !== "";
-        fiInput.value = hasVal ? Number(site.fieldIncentive).toLocaleString("ko-KR") : "";
-        fiInput.title = site.fieldIncentiveFormula || "";
-      }
-      const fiNoteInput = document.getElementById("sumSiteIncentiveNoteInput");
-      if (fiNoteInput) {
-        fiNoteInput.value = site.siteIncentiveNote || "";
-      }
+      document.getElementById("settleBody").innerHTML = rows.join("");
+      renderFilterBar(shown, ALL_TRADES.length);
+      document.getElementById("totConMat").textContent = fmtZero(tcM);
+      document.getElementById("totConLab").textContent = fmtZero(tcL);
+      document.getElementById("totExtra").textContent = fmtZero(te);
+      document.getElementById("totActMat").textContent = fmtZero(taM);
+      document.getElementById("totActLab").textContent = fmtZero(taL);
+      document.getElementById("totMargin").textContent = fmtZero(tm);
+      document.getElementById("sumMargin").textContent = fmtZero(tm);
+      document.getElementById("sumIncentive").textContent = fmtZero(Math.round(tm * 0.07));
+      const fi = document.getElementById("sumSiteIncentiveInput");
+      if (fi) fi.value = (site.fieldIncentive !== null && site.fieldIncentive !== undefined && site.fieldIncentive !== "") ? Number(site.fieldIncentive).toLocaleString("ko-KR") : "";
+      const fn = document.getElementById("sumSiteIncentiveNoteInput");
+      if (fn) fn.value = site.siteIncentiveNote || "";
     }
 
-    function updateSiteIncentiveNote(val) {
-      const site = getSite();
-      site.siteIncentiveNote = String(val || "").trim();
-      saveState();
-    }
-
-    function focusFieldIncentive(el) {
-      const site = getSite();
-      if (site.fieldIncentiveFormula) {
-        el.value = site.fieldIncentiveFormula;
-      } else if (el.value) {
-        el.value = el.value.replace(/,/g, "");
-      }
-    }
-
+    function updateDiscount(field, val) { getSite().discount[field] = parseNum(val); saveState(); renderSettle(); }
+    function updateExtra(trade, val) { getSite().extra[trade] = parseNum(val); saveState(); renderSettle(); }
+    function focusFieldIncentive(el) { const s = getSite(); el.value = s.fieldIncentiveFormula || (el.value ? el.value.replace(/,/g, "") : ""); }
     function updateFieldIncentive(val) {
-      const site = getSite();
-      const trimmed = String(val || "").trim();
-      if (!trimmed) {
-        site.fieldIncentive = null;
-        site.fieldIncentiveFormula = "";
-      } else {
-        const norm = normalizeFormulaExpr(trimmed);
-        const stripped = norm.startsWith("=") ? norm.slice(1) : norm;
-        const isFormula = norm.startsWith("=") || /[+\-*/()]/.test(stripped.replace(/^-/, ""));
-        site.fieldIncentiveFormula = isFormula ? ("=" + stripped) : "";
-        site.fieldIncentive = evalFormula(norm);
+      const s = getSite(), t = String(val || "").trim();
+      if (!t) { s.fieldIncentive = null; s.fieldIncentiveFormula = ""; }
+      else {
+        const norm = normalizeFormulaExpr(t);
+        const st = norm.startsWith("=") ? norm.slice(1) : norm;
+        s.fieldIncentiveFormula = (norm.startsWith("=") || /[+\-*/()]/.test(st.replace(/^-/, ""))) ? "=" + st : "";
+        s.fieldIncentive = evalFormula(norm);
       }
-      saveState();
-      renderSettle();
+      saveState(); renderSettle();
     }
-
-    function updateDiscount(field, val) {
-      if (!getSite().discount) getSite().discount = { mat: 0, lab: 0 };
-      getSite().discount[field] = parseNum(val);
-      saveState();
-      renderSettle();
-    }
-
-    function updateExtra(trade, val) {
-      const site = getSite();
-      if (!site.extra) site.extra = {};
-      site.extra[trade] = parseNum(val);
-      saveState();
-      renderSettle();
-    }
-
-    function addReceiptCard() {
-      const site = getSite();
-      if (!Array.isArray(site.receipts)) site.receipts = [];
-      const nextId = site.receipts.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
-      site.receipts.push({
-        id: nextId,
-        trade: "",
-        costType: "",
-        worker: "",
-        dates: [],
-        info: "",
-        amount: 0,
-        amountFormula: "",
-        image: ""
-      });
-      saveState();
-      renderReceipts();
-      showToast(`영수증 #${site.receipts.length} 카드가 추가되었습니다.`);
-    }
-
-    function removeReceiptCard(idx) {
-      const site = getSite();
-      if (!Array.isArray(site.receipts) || site.receipts.length <= 1) {
-        showToast("최소 1개의 영수증 카드는 유지해야 합니다.");
-        return;
-      }
-      site.receipts.splice(idx, 1);
-      saveState();
-      renderReceipts();
-      renderSettle();
-      showToast("영수증 카드를 삭제했습니다.");
-    }
+    function updateSiteIncentiveNote(val) { getSite().siteIncentiveNote = String(val || "").trim(); saveState(); }
 
     function renderEstimateInput() {
       const site = getSite();
-      let sumMat = 0, sumLab = 0;
-      const body = document.getElementById("inputBody");
-      body.innerHTML = ESTIMATE_TRADES.map(t => {
-        const m = Number(site.estimate[t]?.mat) || 0;
-        const l = Number(site.estimate[t]?.lab) || 0;
-        sumMat += m;
-        sumLab += l;
+      let sM = 0, sL = 0;
+      document.getElementById("inputBody").innerHTML = ESTIMATE_TRADES.map(t => {
+        const m = Number(site.estimate[t]?.mat) || 0, l = Number(site.estimate[t]?.lab) || 0;
+        sM += m; sL += l;
         return `
           <tr>
             <td class="trade-name">${t}</td>
-            <td class="input-cell">
-              <input class="num-input" type="text" value="${m ? m.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateEstimate('${t}','mat',this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />
-            </td>
-            <td class="input-cell">
-              <input class="num-input" type="text" value="${l ? l.toLocaleString("ko-KR") : ""}" placeholder="-" onblur="updateEstimate('${t}','lab',this.value)" onfocus="this.value=this.value.replace(/,/g,'')" />
-            </td>
+            <td class="input-cell"><input class="num-input" type="text" value="${m ? m.toLocaleString("ko-KR") : ""}" onblur="updateEstimate('${t}','mat',this.value)" onfocus="this.value=this.value.replace(/,/g,'')" /></td>
+            <td class="input-cell"><input class="num-input" type="text" value="${l ? l.toLocaleString("ko-KR") : ""}" onblur="updateEstimate('${t}','lab',this.value)" onfocus="this.value=this.value.replace(/,/g,'')" /></td>
             <td class="right" style="font-weight:700;">${fmt(m + l)}</td>
           </tr>
         `;
       }).join("");
-      document.getElementById("inTotMat").textContent = fmtZero(sumMat);
-      document.getElementById("inTotLab").textContent = fmtZero(sumLab);
-      document.getElementById("inTotAll").textContent = fmtZero(sumMat + sumLab);
+      document.getElementById("inTotMat").textContent = fmtZero(sM);
+      document.getElementById("inTotLab").textContent = fmtZero(sL);
+      document.getElementById("inTotAll").textContent = fmtZero(sM + sL);
     }
 
-    function updateEstimate(trade, field, val) {
-      getSite().estimate[trade][field] = parseNum(val);
-      saveState();
-      renderEstimateInput();
-      renderSettle();
-    }
-
+    function updateEstimate(t, f, v) { getSite().estimate[t][f] = parseNum(v); saveState(); renderEstimateInput(); renderSettle(); }
     function applyPaste() {
       const raw = document.getElementById("pasteBox").value;
-      if (!raw.trim()) {
-        showToast("붙여넣기 내용을 먼저 입력하세요.");
-        return;
-      }
+      if (!raw.trim()) { showToast("붙여넣기 내용을 입력하세요."); return; }
       const site = getSite();
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let applied = 0;
-
-      lines.forEach(line => {
-        const cleaned = line.replace(/1\s*페\s*이\s*지/g, "").trim();
-        let cols;
-        if (cleaned.includes("\t")) {
-          cols = cleaned.split("\t").map(c => c.trim()).filter(c => c !== "");
-        } else if (/\s{2,}/.test(cleaned)) {
-          cols = cleaned.split(/\s{2,}/).map(c => c.trim()).filter(c => c !== "");
-        } else {
-          cols = cleaned.split(/\s+/).map(c => c.trim()).filter(c => c !== "");
-        }
-        if (cols.length >= 2) {
-          const name = cols[0].replace(/\s+/g, "");
-          const matched = ESTIMATE_TRADES.find(t => t.replace(/\s+/g, "") === name);
-          if (matched) {
-            site.estimate[matched].mat = parseNum(cols[1]);
-            site.estimate[matched].lab = cols.length >= 3 ? parseNum(cols[2]) : 0;
-            applied++;
-          }
+      raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+        const cols = line.includes("\t") ? line.split("\t").map(c => c.trim()) : line.split(/\s{2,}|\s+/).map(c => c.trim());
+        const matched = ESTIMATE_TRADES.find(t => t.replace(/\s+/g, "") === (cols[0] || "").replace(/\s+/g, ""));
+        if (matched && cols.length >= 2) {
+          site.estimate[matched].mat = parseNum(cols[1]);
+          site.estimate[matched].lab = cols.length >= 3 ? parseNum(cols[2]) : 0;
+          applied++;
         }
       });
-
-      saveState();
-      renderEstimateInput();
-      renderSettle();
-      showToast(`${applied}개 공정이 반영되었습니다.`);
+      saveState(); renderEstimateInput(); renderSettle(); showToast(`${applied}개 공정이 반영되었습니다.`);
     }
-
     function importEstimateFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         const wb = XLSX.read(e.target.result, { type: "array" });
-        const sheetName = wb.SheetNames.includes("견적서_입력") ? "견적서_입력" : wb.SheetNames[0];
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: "" });
-        const site = getSite();
-        let applied = 0;
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
+        const site = getSite(); let applied = 0;
         rows.forEach(r => {
-          const name = String(r[0] || "").replace(/\s+/g, "");
-          const matched = ESTIMATE_TRADES.find(t => t.replace(/\s+/g, "") === name);
-          if (matched) {
-            site.estimate[matched].mat = parseNum(r[1]);
-            site.estimate[matched].lab = parseNum(r[2]);
-            applied++;
-          }
+          const matched = ESTIMATE_TRADES.find(t => t.replace(/\s+/g, "") === String(r[0] || "").replace(/\s+/g, ""));
+          if (matched) { site.estimate[matched].mat = parseNum(r[1]); site.estimate[matched].lab = parseNum(r[2]); applied++; }
         });
-        saveState();
-        renderEstimateInput();
-        renderSettle();
-        showToast(`파일에서 ${applied}개 공정을 불러왔습니다.`);
+        saveState(); renderEstimateInput(); renderSettle(); showToast(`${applied}개 공정을 불러왔습니다.`);
       };
-      reader.readAsArrayBuffer(file);
-      event.target.value = "";
+      reader.readAsArrayBuffer(file); event.target.value = "";
+    }
+    function clearEstimate() {
+      ESTIMATE_TRADES.forEach(t => getSite().estimate[t] = { mat: 0, lab: 0 });
+      saveState(); renderEstimateInput(); renderSettle(); showToast("견적 금액을 초기화했습니다.");
     }
 
-    function clearEstimate() {
+    function addReceiptCard() {
       const site = getSite();
-      ESTIMATE_TRADES.forEach(t => site.estimate[t] = { mat: 0, lab: 0 });
-      saveState();
-      renderEstimateInput();
-      renderSettle();
-      showToast("견적 금액을 초기화했습니다.");
+      site.receipts.push({ id: Date.now(), trade: "", costType: "", worker: "", dates: [], amount: 0, amountFormula: "", image: "" });
+      saveState(); renderReceipts(); showToast("영수증 카드가 추가되었습니다.");
+    }
+    function removeReceiptCard(idx) {
+      const site = getSite();
+      if (site.receipts.length <= 1) { showToast("최소 1개의 카드는 유지해야 합니다."); return; }
+      site.receipts.splice(idx, 1); saveState(); renderReceipts(); renderSettle();
     }
 
     function renderReceipts() {
       const site = getSite();
-      const grid = document.getElementById("receiptGrid");
-      grid.innerHTML = site.receipts.map((raw, idx) => {
-        const r = normalizeReceipt(raw);
-        const dateGroups = getDateRangeGroups(r.dates);
-        const badge = r.costType === "자재비"
-          ? `<span class="badge badge-mat">자재비</span>`
-          : (r.costType === "인건비" ? `<span class="badge badge-lab">인건비</span>` : "");
+      document.getElementById("receiptGrid").innerHTML = site.receipts.map((r, idx) => {
+        const groups = getDateRangeGroups(r.dates);
+        const badge = r.costType === "자재비" ? `<span class="badge badge-mat">자재비</span>` : (r.costType === "인건비" ? `<span class="badge badge-lab">인건비</span>` : "");
         return `
           <div class="receipt-card">
             <div class="receipt-card-header">
-              <span>영수증 / 세금계산서 #${idx + 1}${badge}</span>
-              ${site.receipts.length > 1 ? `<button class="btn-danger no-print" style="border:1px solid #E2B4B4; border-radius:4px; font-size:10px; padding:1px 6px; cursor:pointer;" onclick="removeReceiptCard(${idx})">삭제</button>` : ""}
+              <span>영수증 #${idx + 1} ${badge}</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn" style="padding:2px 7px; font-size:11px;" onclick="openZoomImage(getSite().receipts[${idx}].image, '영수증 #' + (${idx} + 1))">🔍 확대</button>
+                ${site.receipts.length > 1 ? `<button type="button" class="btn btn-danger" style="padding:2px 7px; font-size:11px;" onclick="removeReceiptCard(${idx})">삭제</button>` : ""}
+              </div>
             </div>
             <table class="receipt-fields">
-              <tr>
-                <th>공정</th>
-                <td>
-                  <select onchange="updateReceipt(${idx}, 'trade', this.value)">
-                    <option value="">선택</option>
-                    ${RECEIPT_TRADES.map(t => `<option value="${t}" ${r.trade === t ? "selected" : ""}>${t}</option>`).join("")}
-                  </select>
-                </td>
-              </tr>
-              <tr>
-                <th>비용구분</th>
-                <td>
-                  <select onchange="updateReceipt(${idx}, 'costType', this.value)">
-                    <option value="">선택</option>
-                    <option value="자재비" ${r.costType === "자재비" ? "selected" : ""}>자재비</option>
-                    <option value="인건비" ${r.costType === "인건비" ? "selected" : ""}>인건비</option>
-                  </select>
-                </td>
-              </tr>
-              <tr>
-                <th>작업자</th>
-                <td>
-                  <input type="text" value="${escapeHtml(r.worker)}" placeholder="예: 김반장" onchange="updateReceipt(${idx}, 'worker', this.value)" />
-                </td>
-              </tr>
+              <tr><th>공정</th><td><select onchange="updateReceipt(${idx},'trade',this.value)"><option value="">선택</option>${RECEIPT_TRADES.map(t => `<option value="${t}" ${r.trade===t?"selected":""}>${t}</option>`).join("")}</select></td></tr>
+              <tr><th>비용구분</th><td><select onchange="updateReceipt(${idx},'costType',this.value)"><option value="">선택</option><option value="자재비" ${r.costType==="자재비"?"selected":""}>자재비</option><option value="인건비" ${r.costType==="인건비"?"selected":""}>인건비</option></select></td></tr>
+              <tr><th>작업자</th><td><input type="text" value="${escapeHtml(r.worker)}" placeholder="예: 김반장" onchange="updateReceipt(${idx},'worker',this.value)" /></td></tr>
               <tr>
                 <th>작업 일자</th>
                 <td>
-                  <div class="date-picker-row no-print">
-                    <button type="button" class="date-add-btn" style="width:100%; padding:4px 8px;" onclick="openCalendarModal(${idx})">📅 달력 선택</button>
-                  </div>
-                  ${dateGroups.length > 0
-                    ? `<div class="date-chips">${dateGroups.map(g => {
-                        const encoded = escapeHtml(g.isos.join(","));
-                        return `<span class="date-chip">${escapeHtml(g.label)}<button type="button" class="no-print" title="일자 삭제" onclick="removeReceiptDateRange(${idx}, '${encoded}')">&times;</button></span>`;
-                      }).join("")}</div>`
-                    : `<div style="font-size:10.5px; color:#8A98A8; padding:2px 4px;">선택된 일자 없음</div>`}
+                  <button type="button" class="btn" style="width:100%; padding:4px 8px; font-size:11.5px;" onclick="openCalendarModal(${idx})">📅 달력 선택</button>
+                  ${groups.length ? `<div class="date-chips">${groups.map(g => `<span class="date-chip">${escapeHtml(g.label)}<button type="button" onclick="removeReceiptDateRange(${idx},'${g.isos.join(",")}')">&times;</button></span>`).join("")}</div>` : ""}
                 </td>
               </tr>
-              <tr>
-                <th>금액 (원)</th>
-                <td>
-                  <input class="amt" type="text" value="${r.amount ? Number(r.amount).toLocaleString("ko-KR") : ""}" placeholder="0" title="${r.amountFormula ? escapeHtml(r.amountFormula) : '숫자 또는 수식(=10000+5000) 입력 가능'}" onkeydown="if(event.key==='Enter'){event.preventDefault();updateReceipt(${idx},'amount',this.value);this.blur();}" onblur="updateReceipt(${idx}, 'amount', this.value)" onfocus="this.value = ${JSON.stringify(r.amountFormula || '')} || (this.value ? this.value.replace(/,/g,'') : '')" />
-                </td>
-              </tr>
+              <tr><th>금액 (원)</th><td><input class="amt" type="text" value="${r.amount ? Number(r.amount).toLocaleString("ko-KR") : ""}" placeholder="0" onblur="updateReceipt(${idx},'amount',this.value)" onfocus="this.value=${JSON.stringify(r.amountFormula || '')} || (this.value ? this.value.replace(/,/g,'') : '')" /></td></tr>
             </table>
-            <div class="photo-box" tabindex="0"
-                 onclick="activeReceiptIdx = ${idx}; this.focus();"
-                 ondblclick="activeReceiptIdx = ${idx}; triggerPhoto(${idx})"
-                 onfocus="activeReceiptIdx = ${idx}"
-                 onpaste="handlePhotoPaste(${idx}, event)"
-                 ondragover="event.preventDefault(); this.classList.add('drag-over')"
-                 ondragleave="this.classList.remove('drag-over')"
-                 ondrop="handlePhotoDrop(${idx}, event)">
+            <div class="photo-box" tabindex="0" onclick="activeReceiptIdx=${idx};this.focus();" onpaste="handlePhotoPaste(${idx},event)" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handlePhotoDrop(${idx},event)">
               ${r.image
-                ? `<img src="${r.image}" alt="영수증 #${idx + 1}" />
-                   <button class="photo-remove no-print" style="right:68px; border-color:#DFC983; color:#4A3B18;" onclick="event.stopPropagation(); openZoomImage(getSite().receipts[${idx}].image, '영수증 #' + (${idx} + 1));">🔍 확대</button>
-                   <button class="photo-remove no-print" onclick="event.stopPropagation(); removePhoto(${idx});">사진 삭제</button>`
-                : `<div class="photo-placeholder">클릭 후 <strong>Ctrl+V 붙여넣기</strong><br/>파일 선택은 <strong>더블클릭</strong> 또는 아래 버튼</div>`}
-              <button type="button" class="btn no-print" style="margin-top:6px; padding:3px 9px; font-size:11px;" onclick="event.stopPropagation(); activeReceiptIdx = ${idx}; triggerPhoto(${idx});">파일 선택</button>
-              <input id="photo-input-${idx}" type="file" accept="image/*" style="display:none" onchange="uploadPhoto(${idx}, event)" />
+                ? `<img src="${r.image}" alt="영수증 #${idx + 1}" /><button type="button" class="photo-remove" onclick="event.stopPropagation();removePhoto(${idx});">사진 삭제</button>`
+                : `<div class="photo-placeholder">클릭 후 <strong>Ctrl+V</strong> 붙여넣기<br/>또는 파일 선택 / 드래그</div>`}
+              <button type="button" class="btn" style="margin-top:6px; padding:3px 9px; font-size:11px;" onclick="event.stopPropagation();document.getElementById('photo-input-${idx}').click()">파일 선택</button>
+              <input id="photo-input-${idx}" type="file" accept="image/*" style="display:none" onchange="uploadPhoto(${idx},event)" />
             </div>
           </div>
         `;
       }).join("");
     }
 
-    let activeReceiptIdx = 0;
-
     function updateReceipt(idx, field, val) {
-      const r = normalizeReceipt(getSite().receipts[idx]);
+      const r = getSite().receipts[idx];
       if (field === "amount") {
         const norm = normalizeFormulaExpr(val);
-        const stripped = norm.startsWith("=") ? norm.slice(1) : norm;
-        const isFormula = norm.startsWith("=") || /[+\-*/()]/.test(stripped.replace(/^-/, ""));
-        r.amountFormula = isFormula ? ("=" + stripped) : "";
+        const st = norm.startsWith("=") ? norm.slice(1) : norm;
+        r.amountFormula = (norm.startsWith("=") || /[+\-*/()]/.test(st.replace(/^-/, ""))) ? "=" + st : "";
         r.amount = evalFormula(norm);
-      } else {
-        r[field] = val;
-      }
-      saveState();
-      renderReceipts();
-      renderSettle();
+      } else r[field] = val;
+      saveState(); renderReceipts(); renderSettle();
     }
 
-    function addReceiptDate(idx, dateVal) {
-      const d = String(dateVal || "").trim();
-      if (!d) return;
-      const r = normalizeReceipt(getSite().receipts[idx]);
-      if (!r.dates.includes(d)) {
-        r.dates.push(d);
-        r.dates.sort();
-        saveState();
-        renderReceipts();
-        renderSettle();
-      }
-    }
-
-    function addReceiptDateFromInput(idx) {
-      const el = document.getElementById("date-input-" + idx);
-      if (!el || !el.value) {
-        showToast("추가할 작업 일자를 먼저 선택하세요.");
-        return;
-      }
-      addReceiptDate(idx, el.value);
-    }
-
-    function removeReceiptDate(idx, dateVal) {
-      const r = normalizeReceipt(getSite().receipts[idx]);
-      r.dates = r.dates.filter(d => d !== dateVal);
-      saveState();
-      renderReceipts();
-      renderSettle();
-    }
-
-    function removeReceiptDateRange(idx, csvDates) {
-      const toRemove = new Set(String(csvDates || "").split(",").filter(Boolean));
-      const r = normalizeReceipt(getSite().receipts[idx]);
-      r.dates = r.dates.filter(d => !toRemove.has(d));
-      saveState();
-      renderReceipts();
-      renderSettle();
-    }
-
-    // 달력 모달 상태 및 제어 함수
-    let calState = {
-      idx: 0,
-      year: new Date().getFullYear(),
-      month: new Date().getMonth(),
-      selected: new Set()
-    };
-
-    function toIsoDate(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    }
-
-    function openCalendarModal(idx) {
-      const r = normalizeReceipt(getSite().receipts[idx]);
-      calState.idx = idx;
-      calState.selected = new Set(r.dates || []);
-      if (r.dates && r.dates.length > 0) {
-        const first = parseIsoDateUTC(r.dates[0]);
-        if (first) {
-          calState.year = first.y;
-          calState.month = first.m - 1;
-        }
-      } else {
-        const now = new Date();
-        calState.year = now.getFullYear();
-        calState.month = now.getMonth();
-      }
-      renderCalendar();
-      document.getElementById("calOverlay").classList.add("open");
-    }
-
-    function closeCalendarModal() {
-      document.getElementById("calOverlay").classList.remove("open");
-    }
-
-    function shiftCalendarMonth(delta) {
-      const dt = new Date(calState.year, calState.month + delta, 1);
-      calState.year = dt.getFullYear();
-      calState.month = dt.getMonth();
-      renderCalendar();
-    }
-
-    function goCalendarToday() {
-      const now = new Date();
-      calState.year = now.getFullYear();
-      calState.month = now.getMonth();
-      renderCalendar();
-    }
-
-    function toggleCalendarDate(iso) {
-      if (calState.selected.has(iso)) {
-        calState.selected.delete(iso);
-      } else {
-        calState.selected.add(iso);
-      }
-      renderCalendar();
-    }
-
-    function clearCalendarSelection() {
-      calState.selected.clear();
-      renderCalendar();
-    }
-
-    function applyCalendarSelection() {
-      const r = normalizeReceipt(getSite().receipts[calState.idx]);
-      r.dates = [...calState.selected].sort();
-      saveState();
-      renderReceipts();
-      renderSettle();
-      closeCalendarModal();
-    }
-
-    function renderCalendar() {
-      const { year, month, selected } = calState;
-      document.getElementById("calTitle").textContent = `${year}년 ${month + 1}월`;
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const lastDate = new Date(year, month + 1, 0).getDate();
-      const now = new Date();
-      const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const cells = [];
-      for (let i = 0; i < firstDay; i++) {
-        cells.push(`<div class="cal-day empty"></div>`);
-      }
-      for (let d = 1; d <= lastDate; d++) {
-        const iso = toIsoDate(year, month, d);
-        const dow = (firstDay + d - 1) % 7;
-        const classes = ["cal-day"];
-        if (dow === 0) classes.push("sun");
-        if (dow === 6) classes.push("sat");
-        if (iso === todayIso) classes.push("today");
-        if (selected.has(iso)) classes.push("selected");
-        cells.push(`<div class="${classes.join(" ")}" onclick="toggleCalendarDate('${iso}')">${d}</div>`);
-      }
-
-      document.getElementById("calDays").innerHTML = cells.join("");
-      const sorted = [...selected].sort();
-      document.getElementById("calPreviewText").textContent = sorted.length > 0 ? formatDateRanges(sorted) : "없음";
-    }
-
-    function triggerPhoto(idx) {
-      const el = document.getElementById("photo-input-" + idx);
-      if (el) el.click();
+    function removeReceiptDateRange(idx, csv) {
+      const rm = new Set(csv.split(",").filter(Boolean));
+      getSite().receipts[idx].dates = (getSite().receipts[idx].dates || []).filter(d => !rm.has(d));
+      saveState(); renderReceipts(); renderSettle();
     }
 
     function saveImageFileToReceipt(idx, file) {
-      if (!file || !file.type.startsWith("image/")) {
-        showToast("이미지 파일만 첨부할 수 있습니다.");
-        return;
-      }
+      if (!file || !file.type.startsWith("image/")) { showToast("이미지 파일만 첨부할 수 있습니다."); return; }
       const reader = new FileReader();
       reader.onload = e => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 900;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          getSite().receipts[idx].image = canvas.toDataURL("image/jpeg", 0.72);
-          saveState();
-          renderReceipts();
-          showToast(`영수증 #${idx + 1}에 사진이 첨부되었습니다.`);
+          const c = document.createElement("canvas");
+          const s = img.width > 900 ? 900 / img.width : 1;
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          getSite().receipts[idx].image = c.toDataURL("image/jpeg", 0.75);
+          saveState(); renderReceipts(); showToast(`영수증 #${idx + 1} 사진 첨부 완료`);
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
+    function uploadPhoto(idx, e) { if (e.target.files[0]) saveImageFileToReceipt(idx, e.target.files[0]); e.target.value = ""; }
+    function handlePhotoPaste(idx, e) {
+      const items = (e.clipboardData || window.clipboardData)?.items || [];
+      for (const it of items) if (it.type.startsWith("image/")) { e.preventDefault(); saveImageFileToReceipt(idx, it.getAsFile()); return; }
+    }
+    function handlePhotoDrop(idx, e) { e.preventDefault(); e.currentTarget.classList.remove("drag-over"); if (e.dataTransfer?.files?.[0]) saveImageFileToReceipt(idx, e.dataTransfer.files[0]); }
+    function removePhoto(idx) { getSite().receipts[idx].image = ""; saveState(); renderReceipts(); }
 
-    function uploadPhoto(idx, event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      saveImageFileToReceipt(idx, file);
+    /* 달력 모달 */
+    let calState = { idx: 0, year: 2026, month: 11, selected: new Set() };
+    function openCalendarModal(idx) {
+      const r = getSite().receipts[idx];
+      calState.idx = idx;
+      calState.selected = new Set(r.dates || []);
+      const now = new Date();
+      calState.year = now.getFullYear(); calState.month = now.getMonth();
+      renderCalendar();
+      document.getElementById("calOverlay").classList.add("open");
+    }
+    function closeCalendarModal() { document.getElementById("calOverlay").classList.remove("open"); }
+    function shiftCalendarMonth(d) { const dt = new Date(calState.year, calState.month + d, 1); calState.year = dt.getFullYear(); calState.month = dt.getMonth(); renderCalendar(); }
+    function goCalendarToday() { const now = new Date(); calState.year = now.getFullYear(); calState.month = now.getMonth(); renderCalendar(); }
+    function toggleCalendarDate(iso) { calState.selected.has(iso) ? calState.selected.delete(iso) : calState.selected.add(iso); renderCalendar(); }
+    function clearCalendarSelection() { calState.selected.clear(); renderCalendar(); }
+    function applyCalendarSelection() { getSite().receipts[calState.idx].dates = [...calState.selected].sort(); saveState(); renderReceipts(); renderSettle(); closeCalendarModal(); }
+    function renderCalendar() {
+      const { year, month, selected } = calState;
+      document.getElementById("calTitle").textContent = `${year}년 ${month + 1}월`;
+      const first = new Date(year, month, 1).getDay(), last = new Date(year, month + 1, 0).getDate();
+      const cells = Array.from({ length: first }, () => `<div class="cal-day empty"></div>`);
+      for (let d = 1; d <= last; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        cells.push(`<div class="cal-day ${selected.has(iso) ? "selected" : ""}" onclick="toggleCalendarDate('${iso}')">${d}</div>`);
+      }
+      document.getElementById("calDays").innerHTML = cells.join("");
+      const sorted = [...selected].sort();
+      document.getElementById("calPreviewText").textContent = sorted.length ? getDateRangeGroups(sorted).map(g => g.label).join(", ") : "없음";
     }
 
-    function handlePhotoPaste(idx, event) {
-      const items = (event.clipboardData || window.clipboardData)?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith("image/")) {
-          event.preventDefault();
-          const file = item.getAsFile();
-          saveImageFileToReceipt(idx, file);
-          return;
-        }
-      }
-    }
-
-    function handlePhotoDrop(idx, event) {
-      event.preventDefault();
-      event.currentTarget.classList.remove("drag-over");
-      const file = event.dataTransfer?.files?.[0];
-      if (file) saveImageFileToReceipt(idx, file);
-    }
-
-    document.addEventListener("paste", (event) => {
-      const receiptPanel = document.getElementById("panel-receipt");
-      if (!receiptPanel || !receiptPanel.classList.contains("active")) return;
-      const active = document.activeElement;
-      if (active && (active.tagName === "TEXTAREA" || (active.tagName === "INPUT" && active.type === "text" && !active.classList.contains("amt")))) return;
-      const items = (event.clipboardData || window.clipboardData)?.items;
-      const files = (event.clipboardData || window.clipboardData)?.files;
-      if (items) {
-        for (const item of items) {
-          if (item.type && item.type.startsWith("image/")) {
-            event.preventDefault();
-            const file = item.getAsFile();
-            if (file) {
-              saveImageFileToReceipt(activeReceiptIdx || 0, file);
-              return;
-            }
-          }
-        }
-      }
-      if (files && files.length > 0 && files[0].type && files[0].type.startsWith("image/")) {
-        event.preventDefault();
-        saveImageFileToReceipt(activeReceiptIdx || 0, files[0]);
-      }
-    });
-
-    function removePhoto(idx) {
-      getSite().receipts[idx].image = "";
-      saveState();
-      renderReceipts();
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      const safeName = getSite().name.replace(/[\\/:*?"<>|]/g, "_");
-      a.download = `정산서_백업_${safeName}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast("JSON 백업 파일을 저장했습니다.");
-    }
-
-    function importJSON(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      const incomingSites = Array.isArray(parsed?.sites)
-        ? parsed.sites
-        : Array.isArray(parsed)
-          ? parsed
-          : null;
-
-      if (!incomingSites || incomingSites.length === 0) {
-        showToast("올바른 정산서 JSON 파일이 아닙니다.");
-        return;
-      }
-
-      // 기존 state가 있으면 병합(추가/갱신), 없으면 초기화
-      if (!state || !Array.isArray(state.sites)) {
-        state = { sites: [], activeSiteId: incomingSites[0].id };
-      }
-
-      const siteMap = new Map(state.sites.map(s => [s.id, s]));
-      let addedCount = 0;
-      let updatedCount = 0;
-
-      for (const site of incomingSites) {
-        if (!site) continue;
-        if (!site.id) {
-          site.id = "site_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        }
-        if (siteMap.has(site.id)) {
-          siteMap.set(site.id, site);
-          updatedCount++;
-        } else {
-          siteMap.set(site.id, site);
-          addedCount++;
-        }
-      }
-
-      state.sites = Array.from(siteMap.values());
-
-      // 새로 추가된 현장이 있으면 그쪽으로 선택하거나, 기존 활성 현장 유지
-      if (parsed.activeSiteId && siteMap.has(parsed.activeSiteId)) {
-        state.activeSiteId = parsed.activeSiteId;
-      } else if (!siteMap.has(state.activeSiteId)) {
-        state.activeSiteId = state.sites[0].id;
-      }
-
-      saveState();
-      renderAll();
-      showToast(`불러오기 완료 (추가 ${addedCount}건, 갱신 ${updatedCount}건)`);
-    } catch (err) {
-      showToast("JSON 파일 읽기에 실패했습니다.");
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = "";
-}
-
-    function exportXLSX() {
-      const site = getSite();
-      const recMap = computeTradeReceipts(site);
-      let totalEstimate = 0;
-      ESTIMATE_TRADES.forEach(t => {
-        totalEstimate += (Number(site.estimate[t]?.mat) || 0) + (Number(site.estimate[t]?.lab) || 0);
-      });
-      const overhead = calcOverhead(totalEstimate);
-
-      const settleRows = [
-        ["정 산 서", "", "", "", "현장명", site.name, "", ""],
-        ["공정", "계약금(자재비)", "계약금(인건비)", "추가금", "실공사(자재비)", "실공사(인건비)", "마진금액", "비고"]
-      ];
-      let tcM=0, tcL=0, te=0, taM=0, taL=0, tm=0;
-      ALL_TRADES.forEach(t => {
-        const cm = t === "공과잡비" ? overhead : (t === "할인" ? (Number(site.discount?.mat)||0) : (Number(site.estimate[t]?.mat)||0));
-        const cl = t === "공과잡비" ? 0 : (t === "할인" ? (Number(site.discount?.lab)||0) : (Number(site.estimate[t]?.lab)||0));
-        const ex = Number(site.extra?.[t]) || 0;
-        const am = recMap[t].mat;
-        const al = recMap[t].lab;
-        const mg = (cm + cl + ex) - (am + al);
-        tcM+=cm; tcL+=cl; te+=ex; taM+=am; taL+=al; tm+=mg;
-        settleRows.push([t, cm, cl, ex, am, al, mg, recMap[t].notes.join(", ")]);
-      });
-      settleRows.push(["합 계", tcM, tcL, te, taM, taL, tm, ""]);
-      settleRows.push([]);
-      settleRows.push(["", "", "", "", "총 마진금액", "", tm, "정산서 합계 기준"]);
-      settleRows.push(["", "", "", "", "인센티브 (7%)", "", Math.round(tm * 0.07), "총 마진금액 × 7%"]);
-      const hasFI = site.fieldIncentive !== null && site.fieldIncentive !== undefined && site.fieldIncentive !== "";
-      const fiNote = site.siteIncentiveNote || "";
-      settleRows.push(["", "", "", "", "현장인센 (10%)", "", hasFI ? Number(site.fieldIncentive) : "", fiNote]);
-
-      const inputRows = [["명칭", "자재비", "인건비", "총계"]];
-      ESTIMATE_TRADES.forEach(t => {
-        const m = Number(site.estimate[t]?.mat) || 0;
-        const l = Number(site.estimate[t]?.lab) || 0;
-        inputRows.push([t, m, l, m + l]);
-      });
-      const receiptRows = [["번호", "공정", "비용구분", "작업자", "작업일자", "금액(원)"]];
-      site.receipts.forEach((raw, i) => {
-        const r = normalizeReceipt(raw);
-        receiptRows.push([i + 1, r.trade, r.costType, r.worker, formatDateRanges(r.dates), Number(r.amount) || 0]);
-      });
-
-      const wb = XLSX.utils.book_new();
-      const ws1 = XLSX.utils.aoa_to_sheet(settleRows);
-      const ws2 = XLSX.utils.aoa_to_sheet(inputRows);
-      const ws3 = XLSX.utils.aoa_to_sheet(receiptRows);
-      XLSX.utils.book_append_sheet(wb, ws1, "정산서");
-      XLSX.utils.book_append_sheet(wb, ws2, "견적서_입력");
-      XLSX.utils.book_append_sheet(wb, ws3, "영수증_사진첨부");
-      const paymentRows = [["구분", "입금 여부", "입금 날짜", "결제수단", "현금영수증 발행일", "비고"]];
-      ensurePayStages(site).forEach(st => {
-        paymentRows.push([
-          st.label || "",
-          st.done ? "입금완료" : "미입금",
-          st.date || "",
-          st.method || "계좌이체",
-          st.method === "카드" ? "" : (st.cashReceiptDate || ""),
-          st.memo || ""
-        ]);
-      });
-      const ws4 = XLSX.utils.aoa_to_sheet(paymentRows);
-      XLSX.utils.book_append_sheet(wb, ws4, "계약_입금관리");
-      const safeName = site.name.replace(/[\\/:*?"<>|]/g, "_");
-      XLSX.writeFile(wb, `자동_정산서_${safeName}_v12.xlsx`);
-      showToast("엑셀 파일을 내보냈습니다.");
-    }
-
-
-    let activePayPasteTarget = null; // 'contract' or stage index number
-
+    /* 4. 계약_입금관리 */
     function ensurePayStages(site) {
-      if (!Array.isArray(site.payStages)) {
+      if (!Array.isArray(site.payStages) || site.payStages.length === 0) {
         site.payStages = [
-          { id: "ps_" + Date.now() + "_1", label: "계약금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
-          { id: "ps_" + Date.now() + "_2", label: "착수금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
-          { id: "ps_" + Date.now() + "_3", label: "중도금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
-          { id: "ps_" + Date.now() + "_4", label: "잔금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" }
+          { id: "ps_1", label: "계약금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_2", label: "착수금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_3", label: "중도금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" },
+          { id: "ps_4", label: "잔금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" }
         ];
       }
-      if (site.contractDoc === undefined) site.contractDoc = "";
-      if (site.contractDocType === undefined) site.contractDocType = "";
-      if (site.contractDocName === undefined) site.contractDocName = "";
-      if (site.contractDate === undefined) site.contractDate = "";
       return site.payStages;
-    }
-
-    function getTodayIsoLocal() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
     }
 
     function renderContractViewer() {
       const site = getSite();
-      ensurePayStages(site);
-      const dateEl = document.getElementById("contractDateInput");
-      if (dateEl) dateEl.value = site.contractDate || "";
+      document.getElementById("contractDateInput").value = site.contractDate || "";
       const box = document.getElementById("contractViewerBox");
-      if (!box) return;
       if (!site.contractDoc) {
-        box.innerHTML = `
-          <div class="photo-placeholder" style="font-size:13.5px; line-height:1.7;">
-            클릭 후 <strong>Ctrl+V</strong>로 계약서 사진 붙여넣기<br/>
-            또는 파일을 여기로 <strong>드래그 앤 드롭</strong>하거나 상단 <strong>파일 선택 / 교체</strong> 버튼을 눌러주세요 (이미지 / PDF 지원)
-          </div>
-        `;
+        box.innerHTML = `<div class="photo-placeholder">클릭 후 <strong>Ctrl+V</strong>로 계약서 사진 붙여넣기<br/>또는 드래그 앤 드롭 / 상단 <strong>파일 선택 / 교체</strong> (이미지·PDF 지원)</div>`;
         return;
       }
-      if (site.contractDocType === "application/pdf") {
-        box.innerHTML = `<iframe src="${site.contractDoc}" title="계약서 PDF"></iframe>`;
-      } else {
-        box.innerHTML = `<img src="${site.contractDoc}" alt="계약서 사본" />`;
-      }
+      box.innerHTML = site.contractDocType === "application/pdf"
+        ? `<iframe src="${site.contractDoc}" title="계약서 PDF"></iframe>`
+        : `<img src="${site.contractDoc}" alt="계약서 사본" />`;
     }
 
-    function triggerContractUpload() {
-      const el = document.getElementById("contractFileInput");
-      if (el) el.click();
-    }
+    function triggerContractUpload() { document.getElementById("contractFileInput").click(); }
+    function updateContractDate(val) { getSite().contractDate = val || ""; saveState(); }
 
     function saveContractDataFile(file) {
       if (!file) return;
       const site = getSite();
+      const reader = new FileReader();
       if (file.type === "application/pdf") {
-        const reader = new FileReader();
         reader.onload = e => {
           site.contractDoc = e.target.result;
           site.contractDocType = "application/pdf";
           site.contractDocName = file.name || "계약서.pdf";
           if (!site.contractDate) site.contractDate = getTodayIsoLocal();
-          saveState();
-          renderContractViewer();
-          showToast("계약서 PDF가 첨부되었습니다.");
+          saveState(); renderContractViewer(); showToast("계약서 PDF가 첨부되고 계약일자가 기록되었습니다.");
         };
         reader.readAsDataURL(file);
         return;
       }
-      if (file.type.startsWith("image/")) {
-        const reader = new FileReader();
+      if (file.type && file.type.startsWith("image/")) {
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxW = 1400;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            site.contractDoc = canvas.toDataURL("image/jpeg", 0.78);
+            const c = document.createElement("canvas");
+            const s = img.width > 1400 ? 1400 / img.width : 1;
+            c.width = img.width * s; c.height = img.height * s;
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            site.contractDoc = c.toDataURL("image/jpeg", 0.8);
             site.contractDocType = "image/jpeg";
             site.contractDocName = file.name || "계약서.jpg";
             if (!site.contractDate) site.contractDate = getTodayIsoLocal();
-            saveState();
-            renderContractViewer();
-            showToast("계약서 사본 사진이 첨부되었습니다.");
+            saveState(); renderContractViewer(); showToast("계약서 사진이 첨부되고 계약일자가 기록되었습니다.");
           };
           img.src = e.target.result;
         };
@@ -2512,368 +1344,62 @@
       }
       showToast("이미지 또는 PDF 파일만 첨부할 수 있습니다.");
     }
-
-    function uploadContractFile(event) {
-      const file = event.target.files[0];
-      if (file) saveContractDataFile(file);
-      event.target.value = "";
+    function uploadContractFile(e) { if (e.target.files[0]) saveContractDataFile(e.target.files[0]); e.target.value = ""; }
+    function handleContractPaste(e) {
+      const items = (e.clipboardData || window.clipboardData)?.items || [];
+      for (const it of items) if (it.type.startsWith("image/")) { e.preventDefault(); saveContractDataFile(it.getAsFile()); return; }
     }
-
-    function handleContractPaste(event) {
-      const items = (event.clipboardData || window.clipboardData)?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith("image/")) {
-          event.preventDefault();
-          saveContractDataFile(item.getAsFile());
-          return;
-        }
-      }
-    }
-
-    function handleContractDrop(event) {
-      event.preventDefault();
-      event.currentTarget.classList.remove("drag-over");
-      const file = event.dataTransfer?.files?.[0];
-      if (file) saveContractDataFile(file);
-    }
-
+    function handleContractDrop(e) { e.preventDefault(); e.currentTarget.classList.remove("drag-over"); if (e.dataTransfer?.files?.[0]) saveContractDataFile(e.dataTransfer.files[0]); }
     function removeContractDoc() {
-      const site = getSite();
-      site.contractDoc = "";
-      site.contractDocType = "";
-      site.contractDocName = "";
-      saveState();
-      renderContractViewer();
-      showToast("계약서 사본을 삭제했습니다.");
+      const s = getSite(); s.contractDoc = ""; s.contractDocType = ""; s.contractDocName = "";
+      saveState(); renderContractViewer(); showToast("계약서 사본을 삭제했습니다.");
     }
 
     function openContractModal() {
       const site = getSite();
-      if (!site.contractDoc) {
-        showToast("먼저 계약서 사본을 첨부해 주세요.");
-        return;
-      }
+      if (!site.contractDoc) { showToast("먼저 계약서 사본을 첨부해 주세요."); return; }
+      openZoomModalContent(site.contractDoc, site.contractDocType === "application/pdf", `${site.name} - 계약서 사본`);
+    }
+    function openZoomImage(src, title) {
+      if (!src) { showToast("확대할 사진이 없습니다."); return; }
+      openZoomModalContent(src, false, title || "사진 크게 보기");
+    }
+    function openZoomModalContent(src, isPdf, title) {
+      currentZoom = 1; modalIsPdf = Boolean(isPdf);
+      document.getElementById("contractModalTitle").textContent = title;
       const body = document.getElementById("contractModalBody");
-      const title = document.getElementById("contractModalTitle");
-      if (title) title.textContent = `${site.name} - 계약서 사본`;
-      if (body) {
-        body.innerHTML = site.contractDocType === "application/pdf"
-          ? `<iframe src="${site.contractDoc}" title="계약서 PDF 확대"></iframe>`
-          : `<img src="${site.contractDoc}" alt="계약서 사본 확대" />`;
+      if (modalIsPdf) {
+        body.innerHTML = `<iframe src="${src}" title="PDF 확대"></iframe>`;
+        document.getElementById("zoomPctLabel").textContent = "PDF";
+      } else {
+        body.innerHTML = `<img id="zoomImgEl" src="${src}" alt="${escapeHtml(title)}" />`;
+        applyZoom();
       }
       document.getElementById("contractModalOverlay").classList.add("open");
     }
-
-    function closeContractModal() {
-      document.getElementById("contractModalOverlay").classList.remove("open");
+    function adjustZoom(delta) { if (modalIsPdf) return; currentZoom = Math.min(4, Math.max(0.4, +(currentZoom + delta).toFixed(2))); applyZoom(); }
+    function resetZoom() { if (modalIsPdf) return; currentZoom = 1; applyZoom(); }
+    function applyZoom() {
+      const el = document.getElementById("zoomImgEl");
+      if (el) el.style.transform = `scale(${currentZoom})`;
+      document.getElementById("zoomPctLabel").textContent = `${Math.round(currentZoom * 100)}%`;
     }
-
-    function renderPayments() {
-      const site = getSite();
-      const stages = ensurePayStages(site);
-      renderContractViewer();
-
-      const body = document.getElementById("paymentBody");
-      if (body) {
-        body.innerHTML = stages.map((st, idx) => {
-          const isTransfer = st.method !== "카드";
-          const bg = st.done ? "#EEF4D4" : "#FFFDF5";
-          const statusColor = st.done ? "#2E3D12" : "#9B2C2C";
-          return `
-            <tr>
-              <td class="input-cell">
-                <input type="text" value="${escapeHtml(st.label)}" placeholder="예: 착수금"
-                  style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13.5px; font-weight:600; text-align:center; padding:5px;"
-                  oninput="updatePayStageLabelLive(${idx}, this.value)"
-                  onchange="updatePayStageField(${idx}, 'label', this.value)" />
-              </td>
-              <td class="center" style="background:${bg};">
-                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; font-weight:600; color:${statusColor};">
-                  <input type="checkbox" ${st.done ? "checked" : ""} style="width:15px; height:15px; cursor:pointer;"
-                    onchange="togglePayStageDone(${idx}, this.checked)" />
-                  <span>${st.done ? "입금완료" : "미입금"}</span>
-                </label>
-              </td>
-              <td class="input-cell">
-                <input type="date" value="${escapeHtml(st.date || "")}"
-                  style="width:100%; border:1px solid #DFC983; border-radius:5px; background:#FFFFFF; font-family:inherit; font-size:12.5px; padding:4px 6px;"
-                  onchange="updatePayStageDate(${idx}, this.value)" />
-              </td>
-              <td class="input-cell">
-                <select style="width:100%; border:1px solid #DFC983; border-radius:5px; background:#FFFFFF; font-family:inherit; font-size:12.5px; padding:4px 6px;"
-                  onchange="updatePayStageField(${idx}, 'method', this.value)">
-                  <option value="계좌이체" ${isTransfer ? "selected" : ""}>계좌이체</option>
-                  <option value="카드" ${!isTransfer ? "selected" : ""}>카드</option>
-                </select>
-              </td>
-              <td class="${isTransfer ? "input-cell" : "center"}" style="${isTransfer ? "" : "color:#8A7E66; font-size:12px;"}">
-                ${isTransfer
-                  ? `<input type="date" value="${escapeHtml(st.cashReceiptDate || "")}"
-                       style="width:100%; border:1px solid #DFC983; border-radius:5px; background:#FFFFFF; font-family:inherit; font-size:12.5px; padding:4px 6px;"
-                       onchange="updatePayStageField(${idx}, 'cashReceiptDate', this.value)" />`
-                  : `해당 없음 (카드)`}
-              </td>
-              <td class="input-cell">
-                <input type="text" value="${escapeHtml(st.memo || "")}" placeholder="입금자명/메모"
-                  style="width:100%; border:none; background:transparent; font-family:inherit; font-size:13px; padding:5px;"
-                  onchange="updatePayStageField(${idx}, 'memo', this.value)" />
-              </td>
-              <td class="center no-print">
-                <button type="button" class="btn-danger" style="border:1px solid #E2B4B4; border-radius:5px; font-size:11.5px; padding:3px 8px; cursor:pointer;"
-                  onclick="removePayStage(${idx})">삭제</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      renderPayPhotoGrid();
-    }
-
-    function renderPayPhotoGrid() {
-      const site = getSite();
-      const stages = ensurePayStages(site);
-      const grid = document.getElementById("payPhotoGrid");
-      if (!grid) return;
-      grid.innerHTML = stages.map((st, idx) => {
-        const doneBadge = st.done
-          ? `<span class="badge badge-done">입금완료</span>`
-          : `<span class="badge badge-wait">미입금</span>`;
-        const methodBadge = `<span class="badge badge-mat">${escapeHtml(st.method || "계좌이체")}</span>`;
-        return `
-          <div class="pay-photo-card">
-            <div class="pay-photo-header">
-              <span id="pay-photo-title-${idx}">${escapeHtml(st.label || `구분 ${idx + 1}`)} 증빙</span>
-              <span style="display:flex; gap:3px;">${doneBadge}${methodBadge}</span>
-            </div>
-            <div class="photo-box" tabindex="0"
-                 onclick="activePayPasteTarget = ${idx}; this.focus();"
-                 ondblclick="activePayPasteTarget = ${idx}; triggerPayPhoto(${idx});"
-                 onfocus="activePayPasteTarget = ${idx};"
-                 onpaste="handlePayPhotoPaste(${idx}, event)"
-                 ondragover="event.preventDefault(); this.classList.add('drag-over')"
-                 ondragleave="this.classList.remove('drag-over')"
-                 ondrop="handlePayPhotoDrop(${idx}, event)">
-              ${st.proofImage
-                ? `<img src="${st.proofImage}" alt="${escapeHtml(st.label)} 증빙" />
-                   <button type="button" class="photo-remove no-print" style="right:68px; border-color:#DFC983; color:#4A3B18;" onclick="event.stopPropagation(); openZoomImage(ensurePayStages(getSite())[${idx}].proofImage, (ensurePayStages(getSite())[${idx}].label || '구분') + ' 증빙');">🔍 확대</button>
-                   <button type="button" class="photo-remove no-print" onclick="event.stopPropagation(); removePayPhoto(${idx});">사진 삭제</button>`
-                : `<div class="photo-placeholder">클릭 후 <strong>Ctrl+V 붙여넣기</strong><br/>파일 선택은 <strong>더블클릭</strong> 또는 아래 버튼</div>`}
-              <button type="button" class="btn no-print" style="margin-top:6px; padding:3px 9px; font-size:11px;"
-                onclick="event.stopPropagation(); activePayPasteTarget = ${idx}; triggerPayPhoto(${idx});">파일 선택</button>
-              <input id="pay-photo-input-${idx}" type="file" accept="image/*" style="display:none" onchange="uploadPayPhoto(${idx}, event)" />
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function updatePayStageLabelLive(idx, val) {
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      stages[idx].label = val;
-      const titleEl = document.getElementById(`pay-photo-title-${idx}`);
-      if (titleEl) {
-        titleEl.textContent = `${val || `구분 ${idx + 1}`} 증빙`;
-      }
-      saveState();
-    }
-
-    function updatePayStageField(idx, field, val) {
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      stages[idx][field] = val;
-      if (field === "method" && val === "카드") {
-        stages[idx].cashReceiptDate = "";
-      }
-      saveState();
-      renderPayments();
-    }
-
-    function togglePayStageDone(idx, isChecked) {
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      stages[idx].done = isChecked;
-      if (isChecked && !stages[idx].date) {
-        stages[idx].date = getTodayIsoLocal();
-      }
-      saveState();
-      renderPayments();
-    }
-
-    function updatePayStageDate(idx, dateVal) {
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      stages[idx].date = dateVal || "";
-      // 입금 여부는 체크박스로 별도 제어
-      saveState();
-      renderPayments();
-    }
-
-    function addPayStage() {
-      const stages = ensurePayStages(getSite());
-      stages.push({
-        id: "ps_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-        label: "착수금",
-        done: false,
-        date: "",
-        method: "계좌이체",
-        cashReceiptDate: "",
-        memo: "",
-        proofImage: ""
-      });
-      saveState();
-      renderPayments();
-      showToast("입금 구분과 증빙 사진 첨부 칸이 추가되었습니다.");
-    }
-
-    function removePayStage(idx) {
-      const stages = ensurePayStages(getSite());
-      if (stages.length <= 1) {
-        showToast("최소 1개의 구분은 유지해야 합니다.");
-        return;
-      }
-      stages.splice(idx, 1);
-      saveState();
-      renderPayments();
-      showToast("구분과 연결된 증빙 사진 칸을 삭제했습니다.");
-    }
-
-    function triggerPayPhoto(idx) {
-      const el = document.getElementById(`pay-photo-input-${idx}`);
-      if (el) el.click();
-    }
-
-    function savePayProofFile(idx, file) {
-      if (!file || !file.type.startsWith("image/")) {
-        showToast("이미지 파일만 첨부할 수 있습니다.");
-        return;
-      }
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 900;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          stages[idx].proofImage = canvas.toDataURL("image/jpeg", 0.72);
-          saveState();
-          renderPayPhotoGrid();
-          showToast(`${stages[idx].label || "구분"} 증빙 사진이 첨부되었습니다.`);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function uploadPayPhoto(idx, event) {
-      const file = event.target.files[0];
-      if (file) savePayProofFile(idx, file);
-      event.target.value = "";
-    }
-
-    function handlePayPhotoPaste(idx, event) {
-      const items = (event.clipboardData || window.clipboardData)?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith("image/")) {
-          event.preventDefault();
-          savePayProofFile(idx, item.getAsFile());
-          return;
-        }
-      }
-    }
-
-    function handlePayPhotoDrop(idx, event) {
-      event.preventDefault();
-      event.currentTarget.classList.remove("drag-over");
-      const file = event.dataTransfer?.files?.[0];
-      if (file) savePayProofFile(idx, file);
-    }
-
-    function removePayPhoto(idx) {
-      const stages = ensurePayStages(getSite());
-      if (!stages[idx]) return;
-      stages[idx].proofImage = "";
-      saveState();
-      renderPayPhotoGrid();
-    }
-
-    document.addEventListener("paste", (event) => {
-      const payPanel = document.getElementById("panel-payment");
-      if (!payPanel || !payPanel.classList.contains("active")) return;
-      const active = document.activeElement;
-      if (active && (active.tagName === "TEXTAREA" || (active.tagName === "INPUT" && active.type === "text"))) return;
-      const items = (event.clipboardData || window.clipboardData)?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type && item.type.startsWith("image/")) {
-          const file = item.getAsFile();
-          if (!file) return;
-          event.preventDefault();
-          if (activePayPasteTarget === "contract") {
-            saveContractDataFile(file);
-          } else if (typeof activePayPasteTarget === "number") {
-            savePayProofFile(activePayPasteTarget, file);
-          } else {
-            saveContractDataFile(file);
-          }
-          return;
-        }
-      }
-    });
-
-
-    function updateContractDate(val) {
-      const site = getSite();
-      site.contractDate = val || "";
-      saveState();
-    }
-
-    function openZoomImage(src, titleText) {
-      if (!src) {
-        showToast("확대할 사진이 없습니다.");
-        return;
-      }
-      const body = document.getElementById("contractModalBody");
-      const title = document.getElementById("contractModalTitle");
-      if (title) title.textContent = titleText || "사진 크게 보기";
-      if (body) {
-        body.innerHTML = `<img src="${src}" alt="${escapeHtml(titleText || "확대 사진")}" />`;
-      }
-      document.getElementById("contractModalOverlay").classList.add("open");
-    }
+    function closeContractModal() { document.getElementById("contractModalOverlay").classList.remove("open"); }
 
     function parseKoreanAmount(str) {
       if (!str) return 0;
       const s = String(str).replace(/,/g, "").replace(/\s+/g, "").replace(/^금/, "").replace(/원정?$/, "");
-      const numMatch = s.match(/^\d+$/);
-      if (numMatch) return Number(numMatch[0]);
+      if (/^\d+$/.test(s)) return Number(s);
       const digits = { "일": 1, "이": 2, "삼": 3, "사": 4, "오": 5, "육": 6, "칠": 7, "팔": 8, "구": 9 };
-      const smallUnits = { "십": 10, "백": 100, "천": 1000 };
-      const bigUnits = { "만": 10000, "억": 100000000 };
-      let total = 0, section = 0, current = 0;
+      const small = { "십": 10, "백": 100, "천": 1000 };
+      const big = { "만": 10000, "억": 100000000 };
+      let total = 0, sec = 0, cur = 0;
       for (const ch of s) {
-        if (digits[ch] !== undefined) {
-          current = digits[ch];
-        } else if (smallUnits[ch]) {
-          section += (current || 1) * smallUnits[ch];
-          current = 0;
-        } else if (bigUnits[ch]) {
-          section += current;
-          total += (section || 1) * bigUnits[ch];
-          section = 0;
-          current = 0;
-        }
+        if (digits[ch] !== undefined) cur = digits[ch];
+        else if (small[ch]) { sec += (cur || 1) * small[ch]; cur = 0; }
+        else if (big[ch]) { sec += cur; total += (sec || 1) * big[ch]; sec = 0; cur = 0; }
       }
-      return total + section + current;
+      return total + sec + cur;
     }
 
     function normalizeKorDate(str) {
@@ -2885,67 +1411,29 @@
     function parseContractPaymentText(raw) {
       const text = String(raw || "").trim();
       if (!text) return null;
-      const lines = text.split(/
-?
-/).map(l => l.trimEnd());
+      const lines = text.split(/\r?\n/).map(l => l.trimEnd());
       const headerIdx = lines.findIndex(l => l.includes("계약금") && l.includes("잔금"));
-      const stageNames = headerIdx >= 0
-        ? lines[headerIdx].split("	").map(s => s.trim()).filter(Boolean)
-        : ["계약금", "착수금", "중도금", "잔금"];
-
-      const amountRow = headerIdx >= 0 && lines[headerIdx + 1]
-        ? lines[headerIdx + 1].split("	").map(s => s.trim())
-        : [];
-
-      const dateMatches = [...text.matchAll(/(\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2})/g)]
-        .map(m => normalizeKorDate(m[1]))
-        .filter(Boolean);
-
-      let method = "계좌이체";
-      if (/카드/.test(text) && !/입금|계좌|농협|국민|신한|우리|하나|기업|카카오|토스/.test(text)) {
-        method = "카드";
-      }
-
-      const items = stageNames.map((label, i) => {
+      const stageNames = headerIdx >= 0 ? lines[headerIdx].split("\t").map(s => s.trim()).filter(Boolean) : ["계약금", "착수금", "중도금", "잔금"];
+      const amountRow = headerIdx >= 0 && lines[headerIdx + 1] ? lines[headerIdx + 1].split("\t").map(s => s.trim()) : [];
+      const dates = [...text.matchAll(/(\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2})/g)].map(m => normalizeKorDate(m[1])).filter(Boolean);
+      const method = (/카드/.test(text) && !/입금|계좌|농협|국민|신한|우리|하나|기업|카카오|토스/.test(text)) ? "카드" : "계좌이체";
+      let dIdx = 0;
+      const stages = stageNames.map((label, i) => {
         const amtText = amountRow[i] || "";
         const amt = parseKoreanAmount(amtText);
-        return { label, amtText, amt };
+        const hasInfo = amt > 0 || amtText.trim() !== "";
+        return { label, date: hasInfo && dIdx < dates.length ? dates[dIdx++] : "", method, memo: amt > 0 ? `${amt.toLocaleString("ko-KR")}원` : "" };
       });
-
-      let dIdx = 0;
-      const stages = items.map(it => {
-        const hasInfo = it.amt > 0 || (it.amtText && it.amtText.trim() !== "");
-        const date = hasInfo && dIdx < dateMatches.length ? dateMatches[dIdx++] : "";
-        return {
-          label: it.label,
-          date,
-          method,
-          memo: it.amt > 0 ? `${it.amt.toLocaleString("ko-KR")}원` : ""
-        };
-      });
-
-      return {
-        contractDate: dateMatches[0] || getTodayIsoLocal(),
-        stages
-      };
+      return { contractDate: dates[0] || getTodayIsoLocal(), stages };
     }
 
     function applyContractPasteText() {
       const box = document.getElementById("contractPasteBox");
-      if (!box || !box.value.trim()) {
-        showToast("먼저 계약서 표 내용을 붙여넣어 주세요.");
-        return;
-      }
       const parsed = parseContractPaymentText(box.value);
-      if (!parsed || !parsed.stages || parsed.stages.length === 0) {
-        showToast("인식 가능한 구분(계약금/착수금/중도금/잔금)을 찾지 못했습니다.");
-        return;
-      }
+      if (!parsed || !parsed.stages.length) { showToast("인식 가능한 계약서 표를 찾지 못했습니다."); return; }
       const site = getSite();
       const existing = ensurePayStages(site);
-      if (parsed.contractDate) {
-        site.contractDate = parsed.contractDate;
-      }
+      site.contractDate = parsed.contractDate;
       site.payStages = parsed.stages.map((st, idx) => {
         const prev = existing.find(e => e.label === st.label) || existing[idx] || {};
         return {
@@ -2953,16 +1441,176 @@
           label: st.label,
           done: Boolean(prev.done),
           date: st.date || prev.date || "",
-          method: st.method || prev.method || "계좌이체",
+          method: st.method || "계좌이체",
           cashReceiptDate: prev.cashReceiptDate || "",
           memo: st.memo || prev.memo || "",
           proofImage: prev.proofImage || ""
         };
       });
-      saveState();
-      renderPayments();
-      showToast("계약일자·납입일·구분·금액 메모가 자동 적용되었습니다!");
+      saveState(); renderPayments(); showToast("계약일자·납입일·구분·금액 메모가 자동 적용되었습니다.");
     }
+
+    function renderPayments() {
+      const site = getSite();
+      const stages = ensurePayStages(site);
+      renderContractViewer();
+      document.getElementById("paymentBody").innerHTML = stages.map((st, idx) => {
+        const isTransfer = st.method !== "카드";
+        return `
+          <tr>
+            <td class="input-cell"><input type="text" value="${escapeHtml(st.label)}" style="width:100%;border:none;background:transparent;font-weight:600;text-align:center;padding:5px;" oninput="updatePayStageLabelLive(${idx},this.value)" onchange="updatePayStageField(${idx},'label',this.value)" /></td>
+            <td class="center" style="background:${st.done ? "#EEF4D4" : "#FFFDF5"};">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:${st.done ? "#2E3D12" : "#9B2C2C"};">
+                <input type="checkbox" ${st.done ? "checked" : ""} onchange="togglePayStageDone(${idx},this.checked)" />
+                <span>${st.done ? "입금완료" : "미입금"}</span>
+              </label>
+            </td>
+            <td class="input-cell"><input type="date" value="${escapeHtml(st.date || "")}" style="width:100%;border:1px solid #DFC983;border-radius:5px;padding:4px 6px;" onchange="updatePayStageDate(${idx},this.value)" /></td>
+            <td class="input-cell">
+              <select style="width:100%;border:1px solid #DFC983;border-radius:5px;padding:4px 6px;" onchange="updatePayStageField(${idx},'method',this.value)">
+                <option value="계좌이체" ${isTransfer ? "selected" : ""}>계좌이체</option>
+                <option value="카드" ${!isTransfer ? "selected" : ""}>카드</option>
+              </select>
+            </td>
+            <td class="${isTransfer ? "input-cell" : "center"}" style="${isTransfer ? "" : "color:#8A7E66;font-size:12px;"}">
+              ${isTransfer ? `<input type="date" value="${escapeHtml(st.cashReceiptDate || "")}" style="width:100%;border:1px solid #DFC983;border-radius:5px;padding:4px 6px;" onchange="updatePayStageField(${idx},'cashReceiptDate',this.value)" />` : "해당 없음 (카드)"}
+            </td>
+            <td class="input-cell"><input type="text" value="${escapeHtml(st.memo || "")}" placeholder="입금자명/금액 메모" style="width:100%;border:none;background:transparent;padding:5px;" onchange="updatePayStageField(${idx},'memo',this.value)" /></td>
+            <td class="center"><button type="button" class="btn btn-danger" style="padding:3px 8px;font-size:11.5px;" onclick="removePayStage(${idx})">삭제</button></td>
+          </tr>
+        `;
+      }).join("");
+      renderPayPhotoGrid();
+    }
+
+    function renderPayPhotoGrid() {
+      const stages = ensurePayStages(getSite());
+      document.getElementById("payPhotoGrid").innerHTML = stages.map((st, idx) => `
+        <div class="pay-photo-card">
+          <div class="pay-photo-header">
+            <span id="pay-photo-title-${idx}">${escapeHtml(st.label || `구분 ${idx + 1}`)} 증빙</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span class="badge ${st.done ? "badge-done" : "badge-wait"}">${st.done ? "입금완료" : "미입금"}</span>
+              <button type="button" class="btn" style="padding:2px 7px;font-size:11px;" onclick="openZoomImage(ensurePayStages(getSite())[${idx}].proofImage,(ensurePayStages(getSite())[${idx}].label||'구분')+' 증빙')">🔍 확대</button>
+            </div>
+          </div>
+          <div class="photo-box" tabindex="0" onclick="activePayPasteTarget=${idx};this.focus();" onpaste="handlePayPhotoPaste(${idx},event)" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handlePayPhotoDrop(${idx},event)">
+            ${st.proofImage
+              ? `<img src="${st.proofImage}" alt="${escapeHtml(st.label)} 증빙" /><button type="button" class="photo-remove" onclick="event.stopPropagation();removePayPhoto(${idx});">사진 삭제</button>`
+              : `<div class="photo-placeholder">클릭 후 <strong>Ctrl+V</strong> 붙여넣기<br/>또는 파일 선택 / 드래그</div>`}
+            <button type="button" class="btn" style="margin-top:6px;padding:3px 9px;font-size:11px;" onclick="event.stopPropagation();document.getElementById('pay-photo-input-${idx}').click()">파일 선택</button>
+            <input id="pay-photo-input-${idx}" type="file" accept="image/*" style="display:none" onchange="uploadPayPhoto(${idx},event)" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updatePayStageLabelLive(idx, val) {
+      const stages = ensurePayStages(getSite());
+      if (!stages[idx]) return;
+      stages[idx].label = val;
+      const el = document.getElementById(`pay-photo-title-${idx}`);
+      if (el) el.textContent = `${val || `구분 ${idx + 1}`} 증빙`;
+      saveState();
+    }
+    function updatePayStageField(idx, field, val) {
+      const stages = ensurePayStages(getSite());
+      stages[idx][field] = val;
+      if (field === "method" && val === "카드") stages[idx].cashReceiptDate = "";
+      saveState(); renderPayments();
+    }
+    function togglePayStageDone(idx, checked) {
+      const st = ensurePayStages(getSite())[idx];
+      st.done = checked;
+      if (checked && !st.date) st.date = getTodayIsoLocal();
+      saveState(); renderPayments();
+    }
+    function updatePayStageDate(idx, val) {
+      const st = ensurePayStages(getSite())[idx];
+      st.date = val || "";
+      saveState(); renderPayments();
+    }
+    function addPayStage() {
+      const stages = ensurePayStages(getSite());
+      stages.push({ id: "ps_" + Date.now(), label: "추가금", done: false, date: "", method: "계좌이체", cashReceiptDate: "", memo: "", proofImage: "" });
+      saveState(); renderPayments(); showToast("입금 구분과 증빙 카드가 추가되었습니다.");
+    }
+    function removePayStage(idx) {
+      const stages = ensurePayStages(getSite());
+      if (stages.length <= 1) { showToast("최소 1개의 구분은 유지해야 합니다."); return; }
+      stages.splice(idx, 1); saveState(); renderPayments();
+    }
+    function uploadPayPhoto(idx, e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { ensurePayStages(getSite())[idx].proofImage = ev.target.result; saveState(); renderPayPhotoGrid(); };
+      reader.readAsDataURL(file); e.target.value = "";
+    }
+    function handlePayPhotoPaste(idx, e) {
+      const items = (e.clipboardData || window.clipboardData)?.items || [];
+      for (const it of items) if (it.type.startsWith("image/")) {
+        e.preventDefault();
+        const reader = new FileReader();
+        reader.onload = ev => { ensurePayStages(getSite())[idx].proofImage = ev.target.result; saveState(); renderPayPhotoGrid(); showToast("증빙 사진이 붙여넣어졌습니다."); };
+        reader.readAsDataURL(it.getAsFile());
+        return;
+      }
+    }
+    function handlePayPhotoDrop(idx, e) {
+      e.preventDefault(); e.currentTarget.classList.remove("drag-over");
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = ev => { ensurePayStages(getSite())[idx].proofImage = ev.target.result; saveState(); renderPayPhotoGrid(); };
+        reader.readAsDataURL(file);
+      }
+    }
+    function removePayPhoto(idx) { ensurePayStages(getSite())[idx].proofImage = ""; saveState(); renderPayPhotoGrid(); }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `정산서_백업_${getSite().name.replace(/[\\/:*?"<>|]/g, "_")}.json`;
+      a.click(); URL.revokeObjectURL(a.href);
+      showToast("JSON 백업 파일을 저장했습니다.");
+    }
+    function importJSON(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = Array.isArray(parsed?.sites) ? parsed.sites : (Array.isArray(parsed) ? parsed : null);
+          if (!incoming?.length) { showToast("올바른 JSON 파일이 아닙니다."); return; }
+          const map = new Map((state.sites || []).map(s => [s.id, s]));
+          incoming.forEach(s => { if (s) map.set(s.id || ("site_" + Math.random()), s); });
+          state.sites = [...map.values()];
+          state.activeSiteId = parsed.activeSiteId && map.has(parsed.activeSiteId) ? parsed.activeSiteId : state.sites[0].id;
+          saveState(); renderAll(); showToast("JSON 데이터를 불러왔습니다.");
+        } catch (err) { showToast("JSON 읽기에 실패했습니다."); }
+      };
+      reader.readAsText(file); event.target.value = "";
+    }
+    function exportXLSX() {
+      const site = getSite(), recMap = computeTradeReceipts(site);
+      let estSum = 0;
+      ESTIMATE_TRADES.forEach(t => estSum += (Number(site.estimate[t]?.mat) || 0) + (Number(site.estimate[t]?.lab) || 0));
+      const overhead = calcOverhead(estSum);
+      const settleRows = [["공정", "계약금(자재비)", "계약금(인건비)", "추가금", "실공사(자재비)", "실공사(인건비)", "마진금액", "비고"]];
+      ALL_TRADES.forEach(t => {
+        const cm = t === "공과잡비" ? overhead : (t === "할인" ? (Number(site.discount?.mat) || 0) : (Number(site.estimate[t]?.mat) || 0));
+        const cl = t === "공과잡비" ? 0 : (t === "할인" ? (Number(site.discount?.lab) || 0) : (Number(site.estimate[t]?.lab) || 0));
+        const ex = Number(site.extra?.[t]) || 0;
+        settleRows.push([t, cm, cl, ex, recMap[t].mat, recMap[t].lab, (cm + cl + ex) - (recMap[t].mat + recMap[t].lab), recMap[t].notes.join(", ")]);
+      });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(settleRows), "정산서");
+      XLSX.writeFile(wb, `자동_정산서_${site.name.replace(/[\\/:*?"<>|]/g, "_")}_v6.xlsx`);
+      showToast("엑셀 파일을 내보냈습니다.");
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeContractModal(); closeCalendarModal(); } });
 
     function renderAll() {
       renderSiteBar();
@@ -2975,7 +1623,6 @@
 
     loadState();
     renderAll();
-    loadFromCloud();
   </script>
 </body>
 </html>
