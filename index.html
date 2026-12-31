@@ -935,6 +935,183 @@
       border: 1px solid var(--border-soft);
     }
 
+
+    /* 모바일 버전 모드 & 반응형 스타일 */
+    .mobile-toggle-btn.active {
+      background: #2D2618;
+      color: #FFFDF2;
+      border-color: #2D2618;
+    }
+
+    body.mobile-view {
+      padding: 8px;
+      font-size: 13px;
+    }
+    body.mobile-view .app-header {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+    body.mobile-view .app-header h1 {
+      font-size: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    body.mobile-view .header-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    body.mobile-view .header-actions .btn,
+    body.mobile-view .header-actions label.btn {
+      text-align: center;
+      padding: 8px 8px;
+      font-size: 12px;
+      width: 100%;
+    }
+    body.mobile-view .site-bar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    body.mobile-view .site-bar-left,
+    body.mobile-view .site-select,
+    body.mobile-view .site-name-input {
+      width: 100%;
+      min-width: 0;
+    }
+    body.mobile-view .site-bar > div:last-child {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    body.mobile-view .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 4px;
+      padding-bottom: 2px;
+    }
+    body.mobile-view .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+    body.mobile-view .panel {
+      padding: 12px;
+      border-radius: 10px;
+    }
+    body.mobile-view table {
+      font-size: 12px;
+    }
+    body.mobile-view th,
+    body.mobile-view td {
+      padding: 6px 6px;
+    }
+    body.mobile-view #settleTable th:first-child,
+    body.mobile-view #settleTable td.trade-name {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #FAF0CA;
+      box-shadow: 2px 0 4px rgba(45, 38, 24, 0.08);
+    }
+    body.mobile-view #settleTable tbody tr:nth-child(even) td.trade-name {
+      background: #F6ECC8;
+    }
+    body.mobile-view td.bigo {
+      min-width: 160px;
+      font-size: 11.5px;
+    }
+    body.mobile-view .summary-box-wrap {
+      justify-content: stretch;
+    }
+    body.mobile-view .summary-box {
+      max-width: 100%;
+    }
+    body.mobile-view .receipt-grid,
+    body.mobile-view .pay-photo-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    body.mobile-view .contract-viewer-box {
+      min-height: 200px;
+      max-height: 320px;
+    }
+    body.mobile-view .contract-viewer-box iframe {
+      height: 280px;
+    }
+    body.mobile-view .filter-count-badge {
+      margin-left: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 8px;
+        font-size: 13px;
+      }
+      .app-header {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .app-header h1 {
+        font-size: 18px;
+      }
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .header-actions .btn,
+      .header-actions label.btn {
+        text-align: center;
+        padding: 8px 8px;
+        font-size: 12px;
+        width: 100%;
+      }
+      .site-bar {
+        padding: 10px 12px;
+      }
+      .site-bar-left,
+      .site-select,
+      .site-name-input {
+        width: 100%;
+        min-width: 0;
+      }
+      .site-bar > div:last-child {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tab-btn {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+      .panel {
+        padding: 12px;
+      }
+      .receipt-grid,
+      .pay-photo-grid {
+        grid-template-columns: 1fr;
+      }
+      .contract-viewer-box iframe {
+        height: 280px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -944,6 +1121,7 @@
         <h1>강과장 정산서 <span id="syncStatusBadge" style="font-size:12px; font-weight:600; margin-left:8px; padding:2px 8px; border-radius:10px; background:#FFFDF2; border:1px solid #D9B650; vertical-align:middle;">로컬 사용 중</span></h1>
       </div>
       <div class="header-actions no-print">
+        <button id="mobileToggleBtn" type="button" class="btn mobile-toggle-btn" onclick="toggleMobileView()">📱 모바일 버전</button>
         <button class="btn btn-primary" onclick="exportJSON()">JSON 백업 저장</button>
         <label class="btn">
           JSON 불러오기
@@ -1211,7 +1389,6 @@
     const STORAGE_KEY = "lx_settlement_v12_sites";
 
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyHxEdgsgb6roEDPck4s6SA9AG_jegGAPltjS8JQK6vsY9G2uz8IleybQQVxPbNcSh8Aw/exec";
-
     const CLOUD_TOKEN = ""; // 선택: Apps Script에서도 동일 토큰 검사 시 사용
 
     let __cloudSaveTimer = null;
@@ -2973,8 +3150,40 @@
     }
 
     loadState();
+    initMobileView();
     renderAll();
     loadFromCloud();
+
+    const MOBILE_VIEW_KEY = "lx_settlement_mobile_view";
+
+    function applyMobileView(isMobile) {
+      document.body.classList.toggle("mobile-view", Boolean(isMobile));
+      const btn = document.getElementById("mobileToggleBtn");
+      if (btn) {
+        btn.classList.toggle("active", Boolean(isMobile));
+        btn.textContent = isMobile ? "💻 PC 버전" : "📱 모바일 버전";
+      }
+    }
+
+    function toggleMobileView() {
+      const next = !document.body.classList.contains("mobile-view");
+      try { localStorage.setItem(MOBILE_VIEW_KEY, next ? "1" : "0"); } catch (e) {}
+      applyMobileView(next);
+      showToast(next ? "모바일 버전으로 전환했습니다." : "PC 버전으로 전환했습니다.");
+    }
+
+    function initMobileView() {
+      let saved = null;
+      try { saved = localStorage.getItem(MOBILE_VIEW_KEY); } catch (e) {}
+      if (saved === "1") {
+        applyMobileView(true);
+      } else if (saved === "0") {
+        applyMobileView(false);
+      } else {
+        applyMobileView(window.innerWidth <= 768);
+      }
+    }
+
   </script>
 </body>
 </html>
